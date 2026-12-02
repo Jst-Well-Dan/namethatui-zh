@@ -26,6 +26,9 @@ jobs:
 
       - name: 抓取并比对上游
         id: check
+        env:
+          # 上游对云主机 IP 返回 403，直接走代理
+          UPSTREAM_FORCE_PROXY: '1'
         run: |
           set +e
           node tools/upstream-watch.mjs --markdown upstream-report.md --json upstream-report.json --update

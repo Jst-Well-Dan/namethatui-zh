@@ -33,22 +33,46 @@ const opt = (name, def = '') => {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchText(url, { attempts = 3, timeout = 90_000 } = {}) {
+let proxyNoted = false;
+
+/**
+ * 上游站点对云主机 IP 会返回 403（Cloudflare），所以直连失败时自动改走 r.jina.ai 代理。
+ * 代理用 x-return-format: html，返回的是原始 HTML/XML，正则解析照旧。
+ * 设置 UPSTREAM_FORCE_PROXY=1 可跳过直连（在 Actions 里直连必失败，省一轮等待）。
+ */
+async function fetchOnce(url, { viaProxy, timeout }) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const headers = { 'user-agent': UA, accept: 'text/html,application/xml,*/*' };
+    if (viaProxy) headers['x-return-format'] = 'html';
+    const res = await fetch(viaProxy ? `https://r.jina.ai/${url}` : url, { headers, signal: ctl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    if (!text || text.length < 40) throw new Error('空响应');
+    if (!viaProxy && !proxyNoted) {
+      // 直连成功，什么都不用做
+    }
+    return text;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchText(url, { attempts = 2, timeout = 90_000 } = {}) {
+  const modes = process.env.UPSTREAM_FORCE_PROXY === '1' ? [true] : [false, true];
   let lastErr;
-  for (let i = 0; i < attempts; i++) {
-    try {
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), timeout);
-      const res = await fetch(url, {
-        headers: { 'user-agent': UA, accept: 'text/html,application/xml,*/*' },
-        signal: ctl.signal,
-      });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.text();
-    } catch (e) {
-      lastErr = e;
-      if (i < attempts - 1) await sleep(3000 * (i + 1));
+  for (const viaProxy of modes) {
+    for (let i = 0; i < attempts; i++) {
+      try {
+        return await fetchOnce(url, { viaProxy, timeout });
+      } catch (e) {
+        lastErr = e;
+        if (i < attempts - 1) await sleep(2000 * (i + 1));
+      }
+    }
+    if (!viaProxy) {
+      console.log(`[upstream] 直连失败（${lastErr?.message || lastErr}），改用 r.jina.ai 代理`);
     }
   }
   throw lastErr;
