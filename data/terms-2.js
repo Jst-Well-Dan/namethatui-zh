@@ -60,7 +60,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/data-table",
@@ -147,7 +149,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 72,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/date-picker",
@@ -222,7 +226,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 64,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/dialog-drawer-sheet",
@@ -293,7 +299,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 96,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/divider",
@@ -369,7 +377,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/drag-and-drop",
@@ -452,7 +462,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/easing",
@@ -509,7 +521,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/empty-state",
@@ -565,7 +579,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 62,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/floating-buttons",
@@ -649,7 +665,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/floating-pill-bar",
@@ -724,7 +742,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/focus-ring-web",
@@ -784,7 +804,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/form-field",
@@ -872,7 +894,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 76,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/hamburger-menu",
@@ -936,7 +960,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/header-navbar",
@@ -1009,7 +1035,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/hover-card",
@@ -1074,7 +1102,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  }
 ]
 );

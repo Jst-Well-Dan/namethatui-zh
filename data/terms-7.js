@@ -61,7 +61,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/sheet",
@@ -119,7 +121,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/sidebar",
@@ -195,7 +199,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 74,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/slider",
@@ -274,7 +280,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/split-view",
@@ -346,7 +354,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/stepper",
@@ -414,7 +424,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/token-field",
@@ -473,7 +485,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/toolbar",
@@ -549,7 +563,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/traffic-lights",
@@ -615,7 +631,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 84,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/vibrancy",
@@ -676,7 +694,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/window",
@@ -773,7 +793,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  }
 ]
 );

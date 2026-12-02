@@ -96,41 +96,62 @@ python build.py
 | 悬停解剖条目 | 左侧 demo 中对应部件亮起紫色描边并浮出编号标签 |
 | 主题按钮 | 浅色 / 深色切换，首次跟随系统，之后记住选择 |
 
-## 上游更新监控
+## 上游自动同步
 
-namethatui.com 会持续新增词条。仓库里有一个每天运行的 workflow（`.github/workflows/upstream-watch.yml`）来盯这件事：
+上游新增词条后，GitHub Actions 会自动翻译、生成、提交并上线，不需要人工搬砖。
 
-- **数据源**：上游的 `sitemap.xml`（全量 URL，含词条/对比页/风格图鉴）和 `feed.xml`（RSS，新词条带日期与英文描述）。
-- **比对基准**：`tools/upstream-snapshot.json`（已提交的基线，101 词条 + 39 个非词条页面）。
-- **抓取**：上游对云主机 IP 会返回 403（Cloudflare），脚本直连失败会自动改走 `r.jina.ai` 代理；workflow 里设 `UPSTREAM_FORCE_PROXY=1` 直接走代理。
-- **触发条件**：新增词条、上游移除、RSS 标题变化、非词条新页面。每天 09:17（北京时间）跑一次，也可在 Actions 页手动 `workflow_dispatch`。
-- **通知**：
-  1. 在仓库里建（或复用）一个 `upstream` 标签的 issue，把报告作为评论追加，并 `@` 仓库所有者 —— **不需要任何配置，GitHub 会把 issue 通知发到邮箱**；
-  2. 可选：配置 Resend 后直接发邮件（见下）。
-- **报告内容**：新增词条的英文标题、API、解剖部件、代码名称对照，以及一段可直接粘贴进 `content/chunk-*.json` 的 JSON 骨架，省掉手工抓资料。
-- **跑完会自动**把新快照提交回 main（`[skip ci]`），所以同一条新增只会报告一次。
+流程（`.github/workflows/upstream-autosync.yml`，每天 09:17 北京时间，也可手动触发）：
 
-本地手动跑：
+1. 抓 `sitemap.xml` + `feed.xml`（云主机 IP 被 Cloudflare 403 时自动走 `r.jina.ai` 代理）；
+2. 与 `tools/upstream-snapshot.json` 比对，取出新增 slug；
+3. 抓词条详情页，拿到英文标题、API、解剖部件、代码名称对照；
+4. 调 LLM（任何 OpenAI 兼容端点）生成中文词条：注入 101 条已有译名做术语表，校验长度、条数、部件一一对应、禁用译法，不合格重试一次；
+5. 写入 `content/chunk-auto.json` + `content/_ref.json`，跑 `build.py` 重新生成 `data/terms-*.js`；
+6. 提交推送 → Pages 自动重建。详情页会标注「由 AI 自动补全，欢迎提 PR 修订」。
+
+### 启用（一次性配置）
+
+在仓库 Settings → Secrets and variables → Actions 添加：
+
+| Secret | 必填 | 说明 |
+| --- | --- | --- |
+| `LLM_API_KEY` | 是 | 供应商的 API key；没有它，检测到新增时 workflow 会红叉提示，不会改站点 |
+| `LLM_BASE_URL` | 否 | OpenAI 兼容端点，默认 `https://api.deepseek.com/v1` |
+| `LLM_MODEL` | 否 | 默认 `deepseek-chat` |
+
+常见组合：
+
+| 供应商 | `LLM_BASE_URL` | `LLM_MODEL` |
+| --- | --- | --- |
+| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` |
+| Moonshot | `https://api.moonshot.cn/v1` | `moonshot-v1-8k` |
+| 通义（兼容模式） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
+
+成本很低：只在检测到新词条时才调用，一条词条一次请求（约 5k 输入 / 1.5k 输出 token）。
+
+### 本地预演
 
 ```bash
-node tools/upstream-watch.mjs                      # 只检查
-node tools/upstream-watch.mjs --update             # 检查并推进基线
-node tools/upstream-watch.mjs --markdown r.md      # 顺便产出报告
-# 退出码：0 无变化 / 2 有变化 / 3 抓取失败
+node tools/upstream-watch.mjs                                  # 只检测，出报告
+LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --dry          # 只翻译，打印结果不落盘
+LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --max 8        # 最多处理 8 条
+LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --only web/foo # 只处理指定词条
 ```
 
-### 想收邮件
+退出码：`0` 无变化或全部成功 · `2` 部分失败（报告写进 issue）· `3` 抓取或构建失败 · `4` 检测到新增但未配置 key。
 
-1. 注册 [Resend](https://resend.com)（免费额度每天 100 封），拿一个 API key；
-2. 在仓库 Settings → Secrets and variables → Actions 里加三个 secret：
-   - `RESEND_API_KEY`
-   - `MAIL_TO`（多个用逗号分隔）
-   - `MAIL_FROM`（没验证域名时用 `NameThatUI Watch <onboarding@resend.dev>`，此时只能发给注册邮箱；验证自有域名后随便填）
-3. 没有这三个 secret 时，邮件步骤会安静跳过，issue 照常创建。
+### 质量守门
 
-### 最省事的订阅方式
+- **术语表注入**：把已有 101 条的中英对照和同平台部件叫法塞进 prompt，新词条不会自成一套。
+- **结构化校验**：`zh ≤ 28 字`、`tag 6–40`、`def 40–380`、`phrases 2–5`、`parts 必须与原文部件数一一对应`、禁用译法黑名单（如「折叠的祖先」「附窗」）。
+- **不编造 API**：`api`、代码名称、部件里的代码符号全部来自抓取结果，模型只写中文与释义。
+- **失败不污染**：校验不过重试一次，仍失败就不写入，报告进 issue；自动条目带 `auto: true` 标记，详情页可见。
+- **人工优先**：想手改直接编辑 `content/chunk-auto.json`（或把条目挪进 `content/chunk-1..7.json`），删掉 `auto` 字段就不再显示自动标注。
 
-不想依赖 Actions 的话，任何 RSS 阅读器订阅 <https://namethatui.com/feed.xml> 即可，新词条会直接出现在阅读器里。
+### 只想要通知、不想自动写
+
+`node tools/upstream-watch.mjs --markdown r.md` 只检测出报告；或者直接订阅上游 RSS：<https://namethatui.com/feed.xml>。
 
 ## 术语取舍
 

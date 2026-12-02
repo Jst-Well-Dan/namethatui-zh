@@ -60,7 +60,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/scroll-effects",
@@ -137,7 +139,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/scrollspy",
@@ -211,7 +215,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/selection-toolbar",
@@ -287,7 +293,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/sign-in-form",
@@ -357,7 +365,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/skeleton-spinner",
@@ -426,7 +436,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 60,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/spring",
@@ -482,7 +494,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/status-dot",
@@ -562,7 +576,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/steps",
@@ -649,7 +665,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/sticky-fixed",
@@ -711,7 +729,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/switch-checkbox-radio",
@@ -784,7 +804,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 82,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/tabs",
@@ -854,7 +876,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 94,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/text-animations",
@@ -930,7 +954,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/text-scramble",
@@ -986,7 +1012,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/three-dots",
@@ -1062,7 +1090,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  }
 ]
 );

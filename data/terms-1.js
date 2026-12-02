@@ -66,7 +66,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 88,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/account-menu",
@@ -141,7 +143,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/alert-callout-banner",
@@ -231,7 +235,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/avatar-group",
@@ -311,7 +317,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 80,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/badge-chip-pill",
@@ -383,7 +391,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 68,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/bento-grid",
@@ -446,7 +456,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/bottom-navigation",
@@ -537,7 +549,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/breadcrumbs",
@@ -606,7 +620,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 70,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/card",
@@ -685,7 +701,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/carousel",
@@ -753,7 +771,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 86,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/cascading-menus",
@@ -834,7 +854,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/chat-bubble",
@@ -915,7 +937,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/choice-cards",
@@ -986,7 +1010,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/combobox",
@@ -1067,7 +1093,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "web/command-palette",
@@ -1138,7 +1166,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "panel",
   "hot": 78,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  }
 ]
 );

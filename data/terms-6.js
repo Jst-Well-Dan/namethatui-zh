@@ -54,7 +54,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/inspector",
@@ -120,7 +122,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/level-indicator",
@@ -187,7 +191,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/menu-bar",
@@ -275,7 +281,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/menu-bar-extra",
@@ -341,7 +349,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/outline-view",
@@ -404,7 +414,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/panel",
@@ -469,7 +481,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/path-bar",
@@ -539,7 +553,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": true
+  "isNew": true,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/pointer",
@@ -615,7 +631,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/popover",
@@ -676,7 +694,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/popup-pulldown-combo",
@@ -748,7 +768,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/rule-editor",
@@ -827,7 +849,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/save-panel",
@@ -889,7 +913,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/scroll-view",
@@ -960,7 +986,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  },
  {
   "slug": "macos/search-field",
@@ -1022,7 +1050,9 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "kind": "window",
   "hot": 0,
-  "isNew": false
+  "isNew": false,
+  "auto": false,
+  "addedAt": ""
  }
 ]
 );

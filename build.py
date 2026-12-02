@@ -45,6 +45,8 @@ for cn in content:
         'kind': cn.get('kind', 'window' if e['platform'] == 'macos' else 'panel'),
         'hot': cn.get('hot', 0),
         'isNew': bool(cn.get('isNew')),
+        'auto': bool(cn.get('auto')),
+        'addedAt': cn.get('addedAt') or '',
     })
 
 NEW = ['web/scroll-edge-fade','web/comparison-slider','web/floating-pill-bar','macos/path-bar','web/otp-input','web/account-menu','web/number-animations','web/selection-toolbar','web/choice-cards','web/waffle-menu','web/command-palette','macos/menu-bar-extra']

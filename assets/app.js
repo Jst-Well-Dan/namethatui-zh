@@ -108,7 +108,13 @@
   function listTerms() {
     let arr = TERMS.filter((t) => (state.platform === 'all' ? true : t.platform === state.platform));
     arr = arr.filter((t) => match(t, state.q));
-    if (state.sort === 'new') arr = arr.slice().sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+    if (state.sort === 'new')
+      arr = arr.slice().sort((a, b) => {
+        const ax = a.addedAt || '';
+        const bx = b.addedAt || '';
+        if (ax !== bx) return ax < bx ? 1 : -1; // 自动收录的按时间倒序排在前面
+        return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+      });
     if (state.sort === 'hot') arr = arr.slice().sort((a, b) => (b.hot || 0) - (a.hot || 0));
     if (state.sort === 'random') arr = arr.slice().sort(() => Math.random() - 0.5);
     return arr;
@@ -230,6 +236,7 @@
             <h1>${esc(t.zh)}<span class="term-en">${esc(t.en)}</span></h1>
             <div class="term-api"><span class="slash">/</span>${esc(t.api)}<span class="slash">/</span></div>
             ${t.aka && t.aka.length ? `<div class="term-aka">也叫 <b>${t.aka.map(esc).join('</b>、<b>')}</b></div>` : ''}
+            ${t.auto ? `<div class="term-auto">这条是上游新增后由 AI 自动补全的，欢迎在 GitHub 提 PR 修订中文。</div>` : ''}
           </div>
 
           <p class="term-def">${esc(t.def)}</p>
@@ -772,9 +779,10 @@
           ).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
         : '未知';
       const gap = remote - local;
+      const autoCount = TERMS.filter((t) => t.auto).length;
       el.innerHTML = `<span class="dot-ok"></span>上游同步：<b>${when}</b> 检查 · 上游 ${remote} 条 · 本地 ${local} 条${
         gap > 0 ? ` · <b style="color:var(--marker)">缺 ${gap} 条</b>` : ' · 已对齐'
-      }`;
+      }${autoCount ? ` · 其中自动收录 ${autoCount} 条` : ''}`;
       el.hidden = false;
     } catch (e) {
       /* 本地 file:// 打开时读不到 JSON，忽略 */
