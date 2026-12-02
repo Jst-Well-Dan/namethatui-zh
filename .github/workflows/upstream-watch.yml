@@ -53,14 +53,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh label create upstream --color FFA500 --description "上游站点更新" 2>/dev/null || true
-          number=$(gh issue list --label upstream --state open --limit 1 --json number --jq '.[0].number')
+          number=$(gh issue list --label upstream --state open --limit 1 --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then
             gh issue comment "$number" --body-file upstream-report.md
             echo "已把报告追加到 #$number"
           else
             printf '%s\n\n' "由 \`upstream-watch\` workflow 自动维护：每次检测到 namethatui.com 新增词条或页面，就把报告以评论形式追加到这里。@${{ github.repository_owner }}" > /tmp/issue.md
-            gh issue create --title "上游更新追踪（namethatui.com）" --label upstream --body-file /tmp/issue.md
-            number=$(gh issue list --label upstream --state open --limit 1 --json number --jq '.[0].number')
+            url=$(gh issue create --title "上游更新追踪（namethatui.com）" --label upstream --body-file /tmp/issue.md)
+            number="${url##*/}"
             gh issue comment "$number" --body-file upstream-report.md
             echo "已创建 #$number"
           fi

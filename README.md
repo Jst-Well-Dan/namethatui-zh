@@ -102,6 +102,7 @@ namethatui.com 会持续新增词条。仓库里有一个每天运行的 workflo
 
 - **数据源**：上游的 `sitemap.xml`（全量 URL，含词条/对比页/风格图鉴）和 `feed.xml`（RSS，新词条带日期与英文描述）。
 - **比对基准**：`tools/upstream-snapshot.json`（已提交的基线，101 词条 + 39 个非词条页面）。
+- **抓取**：上游对云主机 IP 会返回 403（Cloudflare），脚本直连失败会自动改走 `r.jina.ai` 代理；workflow 里设 `UPSTREAM_FORCE_PROXY=1` 直接走代理。
 - **触发条件**：新增词条、上游移除、RSS 标题变化、非词条新页面。每天 09:17（北京时间）跑一次，也可在 Actions 页手动 `workflow_dispatch`。
 - **通知**：
   1. 在仓库里建（或复用）一个 `upstream` 标签的 issue，把报告作为评论追加，并 `@` 仓库所有者 —— **不需要任何配置，GitHub 会把 issue 通知发到邮箱**；

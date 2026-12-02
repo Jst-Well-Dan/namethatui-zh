@@ -126,12 +126,11 @@ async function fetchTermRefs(slug) {
     const aka = akaM ? strip(akaM[1]) : '';
 
     let api = '';
-    const afterH1 = html.slice(html.indexOf('</h1>'), html.indexOf('</h1>') + 1600);
-    if (afterH1) {
-      const txt = strip(afterH1).slice(0, 400);
-      const m = txt.match(/\/\s*([^/<>]{2,140}?)\s*\//) || txt.match(/\/\s*([^/<>]{2,140}?)\s*\//);
-      if (m) api = m[1].trim();
-    }
+    const h1end = html.indexOf('</h1>');
+    const txt = h1end > 0 ? strip(html.slice(h1end, h1end + 1200)).slice(0, 420) : '';
+    // 面包屑里的 `/ role="status" · Toaster /`；允许 < >，因为转义后的代码符号会带尖括号
+    const m = txt.match(/\/\s*([^/\n]{2,140}?)\s*\//);
+    if (m) api = m[1].trim();
 
     const parts = [...html.matchAll(/<li id="part-[^"]*"([\s\S]*?)<\/li>/g)].map((m) => {
       const b = m[1];
