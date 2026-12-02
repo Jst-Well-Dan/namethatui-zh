@@ -5,3 +5,8 @@ node_modules/
 .chrome-*/
 *.png
 !assets/**/*.png
+
+# 本地抓取临时文件
+sitemap.tmp.xml
+upstream-report.md
+upstream-report.json
