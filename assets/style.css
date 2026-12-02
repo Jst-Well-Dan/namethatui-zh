@@ -747,6 +747,27 @@ button { font: inherit; color: inherit; }
   color: var(--muted-fg);
 }
 
+.sync-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 11.5px;
+  color: var(--muted-fg);
+}
+.sync-line b { color: var(--fg); font-weight: 500; }
+.sync-line .dot-ok {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.14);
+}
+
 .policy {
   border: 1px solid var(--border);
   border-radius: 10px;

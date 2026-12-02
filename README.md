@@ -96,6 +96,41 @@ python build.py
 | 悬停解剖条目 | 左侧 demo 中对应部件亮起紫色描边并浮出编号标签 |
 | 主题按钮 | 浅色 / 深色切换，首次跟随系统，之后记住选择 |
 
+## 上游更新监控
+
+namethatui.com 会持续新增词条。仓库里有一个每天运行的 workflow（`.github/workflows/upstream-watch.yml`）来盯这件事：
+
+- **数据源**：上游的 `sitemap.xml`（全量 URL，含词条/对比页/风格图鉴）和 `feed.xml`（RSS，新词条带日期与英文描述）。
+- **比对基准**：`tools/upstream-snapshot.json`（已提交的基线，101 词条 + 39 个非词条页面）。
+- **触发条件**：新增词条、上游移除、RSS 标题变化、非词条新页面。每天 09:17（北京时间）跑一次，也可在 Actions 页手动 `workflow_dispatch`。
+- **通知**：
+  1. 在仓库里建（或复用）一个 `upstream` 标签的 issue，把报告作为评论追加，并 `@` 仓库所有者 —— **不需要任何配置，GitHub 会把 issue 通知发到邮箱**；
+  2. 可选：配置 Resend 后直接发邮件（见下）。
+- **报告内容**：新增词条的英文标题、API、解剖部件、代码名称对照，以及一段可直接粘贴进 `content/chunk-*.json` 的 JSON 骨架，省掉手工抓资料。
+- **跑完会自动**把新快照提交回 main（`[skip ci]`），所以同一条新增只会报告一次。
+
+本地手动跑：
+
+```bash
+node tools/upstream-watch.mjs                      # 只检查
+node tools/upstream-watch.mjs --update             # 检查并推进基线
+node tools/upstream-watch.mjs --markdown r.md      # 顺便产出报告
+# 退出码：0 无变化 / 2 有变化 / 3 抓取失败
+```
+
+### 想收邮件
+
+1. 注册 [Resend](https://resend.com)（免费额度每天 100 封），拿一个 API key；
+2. 在仓库 Settings → Secrets and variables → Actions 里加三个 secret：
+   - `RESEND_API_KEY`
+   - `MAIL_TO`（多个用逗号分隔）
+   - `MAIL_FROM`（没验证域名时用 `NameThatUI Watch <onboarding@resend.dev>`，此时只能发给注册邮箱；验证自有域名后随便填）
+3. 没有这三个 secret 时，邮件步骤会安静跳过，issue 照常创建。
+
+### 最省事的订阅方式
+
+不想依赖 Actions 的话，任何 RSS 阅读器订阅 <https://namethatui.com/feed.xml> 即可，新词条会直接出现在阅读器里。
+
 ## 术语取舍
 
 中文 UI 叫法不统一，同一个东西常有三种说法。这里的顺序是：

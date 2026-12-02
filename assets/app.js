@@ -716,6 +716,8 @@
         <div class="crumbs"><a href="#/">索引</a><span class="slash">/</span><span>使用说明</span></div>
         <h1 style="font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;margin:0">一个能说出「那个东西」的词典</h1>
         <p class="term-def">这是 namethatui.com 的中文版复刻：把界面上那些说得出感觉、说不出名字的零件，一个个正名、拆开、标上代码里的叫法，并配一段能让 AI 直接照做的 Prompt。中文词条与英文原名并排出现，方便你在英文文档、设计稿和代码之间对上号。</p>
+        <div class="sync-line" id="sync-status" hidden></div>
+
         <div class="section">
           <h2 class="section-label">三种用法</h2>
           <ol class="anatomy">
@@ -751,6 +753,32 @@
         </div>
       </div>`;
     window.scrollTo({ top: 0 });
+    loadSyncStatus();
+  }
+
+  async function loadSyncStatus() {
+    const el = $('#sync-status');
+    if (!el) return;
+    try {
+      const res = await fetch('tools/upstream-snapshot.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const snap = await res.json();
+      const remote = Object.keys(snap.terms || {}).length;
+      const local = TERMS.length;
+      const d = snap.lastChecked ? new Date(snap.lastChecked) : null;
+      const when = d
+        ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(
+            d.getHours()
+          ).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+        : '未知';
+      const gap = remote - local;
+      el.innerHTML = `<span class="dot-ok"></span>上游同步：<b>${when}</b> 检查 · 上游 ${remote} 条 · 本地 ${local} 条${
+        gap > 0 ? ` · <b style="color:var(--marker)">缺 ${gap} 条</b>` : ' · 已对齐'
+      }`;
+      el.hidden = false;
+    } catch (e) {
+      /* 本地 file:// 打开时读不到 JSON，忽略 */
+    }
   }
 
   /* ------------------------------ 启动 ------------------------------ */
