@@ -74,7 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/chunk-auto.json content/_ref.json data tools/upstream-snapshot.json
+          git add -A -- content data tools/upstream-snapshot.json
           if git diff --cached --quiet; then
             echo "没有需要提交的改动"
             exit 0
