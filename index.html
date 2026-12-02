@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NameThatUI 中文版 — 这个 UI 元素叫什么？</title>
+<meta name="description" content="UI 的视觉词典（中文版）。用大白话描述界面上的零件，拿到它的真名、对应的 API 符号，以及可直接粘给 AI 编程助手的 Prompt。覆盖 Web 与 macOS 共 101 个控件。">
+<link rel="stylesheet" href="assets/style.css?v=20261202">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a6cff'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='600' fill='white' text-anchor='middle'%3Eui%3C/text%3E%3C/svg%3E">
+</head>
+<body data-view="home">
+
+<div class="sponsor-strip">
+  <span class="dot"></span>
+  <b>非官方中文版</b>
+  <span class="sep">·</span>
+  <span>词条结构与英文术语来自 namethatui.com，中文释义与 Prompt 按中文习惯重写</span>
+  <a href="https://namethatui.com/" target="_blank" rel="noreferrer">访问原站 ↗</a>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#/">
+      <span class="logo-mark">ui</span>
+      <span>name that ui</span>
+      <span class="logo-zh">中文</span>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="elements">元素</a>
+      <a href="#/about" data-nav="about">使用说明</a>
+    </nav>
+    <div class="header-right">
+      <button class="search-trigger" id="search-trigger" aria-label="搜索词条">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span class="label">描述那个东西…</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="切换主题"></button>
+    </div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#/"><span class="logo-mark">ui</span><span>name that ui</span></a>
+      <span>UI 的视觉词典 · 中文版</span>
+    </div>
+    <div class="footer-links">
+      <a href="#/about">使用说明</a>
+      <a href="#/">全部词条</a>
+      <a href="#/macos/window">macOS 控件</a>
+      <a href="https://namethatui.com/" target="_blank" rel="noreferrer">原站 namethatui.com ↗</a>
+    </div>
+    <div class="footer-note">新词条持续补充中</div>
+  </div>
+</footer>
+
+<!-- 命令面板 -->
+<div class="overlay" id="palette-overlay" data-open="false">
+  <div class="palette" role="dialog" aria-label="搜索词条">
+    <div class="palette-field">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input id="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="打字描述那个零件，或者直接写 API 名…">
+      <span class="kbd">esc</span>
+    </div>
+    <div class="palette-list" id="palette-list"></div>
+    <div class="palette-foot">
+      <span><span class="kbd">↑</span> <span class="kbd">↓</span> 移动</span>
+      <span><span class="kbd">↵</span> 打开</span>
+      <span style="margin-left:auto">共 101 个词条</span>
+    </div>
+  </div>
+</div>
+
+<div class="glossary-pop" id="glossary-pop" data-open="false"></div>
+<div class="mini-toast" id="mini-toast" data-open="false" role="status" aria-live="polite"></div>
+
+<!-- 词条数据 -->
+<script src="data/terms-1.js"></script>
+<script src="data/terms-2.js"></script>
+<script src="data/terms-3.js"></script>
+<script src="data/terms-4.js"></script>
+<script src="data/terms-5.js"></script>
+<script src="data/terms-6.js"></script>
+<script src="data/terms-7.js"></script>
+<script>window.NTUI_TERMS = (window.NTUI_TERMS || []);</script>
+<script src="assets/demos-extra.js?v=20261202"></script>
+<script src="assets/demos.js?v=20261202"></script>
+<script src="assets/app.js?v=20261202"></script>
+</body>
+</html>
