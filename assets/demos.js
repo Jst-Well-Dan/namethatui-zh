@@ -741,18 +741,16 @@
 
   D['dialog-drawer-sheet'] = () => `
     <div class="dm" style="position:relative">
-      <div class="dm-card" style="width:60%;padding:9px;display:grid;gap:5px;opacity:.5">
-        <span class="bar w40" style="height:5px"></span><span class="bar" style="height:5px"></span>
+      <div class="dm-card" style="width:72%;padding:10px;display:grid;gap:6px;opacity:.55">
+        <span class="bar w40" style="height:6px"></span><span class="bar" style="height:6px"></span><span class="bar w60" style="height:6px"></span>
       </div>
-      <div style="position:absolute;inset:0;background:rgba(10,12,16,.28);border-radius:6px"></div>
-      <div class="dm-card" style="position:absolute;padding:10px;width:62%;display:grid;gap:6px" ${P(2)}>
-        <div style="font-size:10px;font-weight:600">确认发布？</div>
-        <div style="font-size:9px;color:var(--muted-fg)">发布后所有成员都会收到通知。</div>
-        <div style="display:flex;gap:5px;justify-content:flex-end"><button class="dm-btn sm">取消</button><button class="dm-btn sm primary">发布</button></div>
-      </div>
-      <div class="dm-card" style="position:absolute;right:0;top:0;bottom:0;width:34%;border-radius:6px 0 0 6px;padding:8px" ${P(3)}>
-        <div style="font-size:9px;font-weight:600">筛选</div>
-        <div class="bar" style="height:5px;margin-top:6px"></div><div class="bar w40" style="height:5px;margin-top:4px"></div>
+      <div style="position:absolute;inset:0;background:rgba(10,12,16,.3);border-radius:6px"></div>
+      <div class="dm-card" style="position:absolute;left:10%;right:10%;bottom:0;padding:11px;display:grid;gap:7px;border-radius:9px 9px 0 0" ${P(3)}>
+        <div style="width:26px;height:3px;border-radius:2px;background:var(--border-strong);margin:0 auto 1px"></div>
+        <div style="font-size:10px;font-weight:600">筛选</div>
+        <div style="height:5px;border-radius:3px;background:var(--border-strong);width:100%"></div>
+        <div style="height:5px;border-radius:3px;background:var(--border-strong);width:62%"></div>
+        <div style="display:flex;gap:5px;justify-content:flex-end;margin-top:2px"><button class="dm-btn sm">取消</button><button class="dm-btn sm primary">应用</button></div>
       </div>
     </div>`;
 

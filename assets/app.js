@@ -75,13 +75,37 @@
   /* ------------------------------ 首页 ------------------------------ */
   const state = { platform: 'all', sort: 'new', q: '', limit: 0 };
 
+  /* 大白话 → 词条里真实用到的说法。
+     用户说「滑上来的」「灰方块」时，字面上和词条对不上，这里补一层同义扩展。 */
+  const PLAIN = [
+    [/滑上|滑出|升上|从下(面|方)|底部弹出/, ['底部面板', '抽屉', 'sheet']],
+    [/灰(色)?(方块|块)|骨架/, ['骨架屏', 'skeleton']],
+    [/转圈|加载|loading/, ['加载', 'spinner', '进度']],
+    [/红点|小红点|角标/, ['徽标', 'badge', '圆点', '标记']],
+    [/弹(出|窗)|浮层|浮起来/, ['浮层', '弹窗', '模态', 'popover', 'dialog']],
+    [/左右拖|拖动|拖拽|拉着/, ['滑块', '拖放', 'resize', 'drag']],
+    [/验证码|短信码|六位/, ['验证码', 'otp']],
+    [/空白|没内容|空空的|啥也没有/, ['空状态', 'empty']],
+    [/侧边|左边栏|右边栏|侧栏/, ['侧边栏', 'sidebar', '抽屉']],
+    [/吸顶|固定在上|顶(部|上)那条/, ['吸顶', 'sticky']],
+    [/折叠|展开|收起/, ['折叠面板', '展开三角', 'disclosure']],
+    [/打勾|勾选|开关|切换/, ['复选框', '开关', '切换组', 'checkbox']],
+  ];
+  function plainExtras(q) {
+    const out = [];
+    for (const [re, words] of PLAIN) if (re.test(q)) out.push(...words);
+    return out;
+  }
+
   function match(term, q) {
     if (!q) return true;
     const hay = [term.zh, term.en, term.api, term.tag, (term.aka || []).join(' '), (term.phrases || []).join(' '), term.slug]
       .join(' ')
       .toLowerCase();
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return words.every((w) => hay.includes(w));
+    const ql = q.toLowerCase();
+    const words = ql.split(/\s+/).filter(Boolean);
+    if (words.every((w) => hay.includes(w))) return true;
+    return plainExtras(ql).some((w) => hay.includes(w));
   }
 
   function score(term, q) {
@@ -101,6 +125,10 @@
     else if (aka.some((a) => a.includes(ql))) s = 40;
     else if (rest.includes(ql)) s = 24;
     else if ((term.slug || '').includes(ql)) s = 18;
+    if (!s) {
+      const hay = [zh, en, aka.join(' '), rest].join(' ');
+      if (plainExtras(ql).some((w) => hay.includes(w))) s = 22; // 大白话兜底
+    }
     if (!s) return 0;
     return s + (term.hot || 0) / 1000;
   }
