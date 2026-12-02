@@ -1,5 +1,7 @@
 # NameThatUI 中文版
 
+**线上地址：<https://jst-well-dan.github.io/namethatui-zh/>**
+
 namethatui.com 的中文复刻：**UI 的视觉词典**。用大白话描述界面上的那个零件，就能拿到它的真名、对应的 API 符号，以及一段可以直接粘给 AI 编程助手的 Prompt。
 
 - 101 个词条（Web 66 · macOS 35），中英对照
