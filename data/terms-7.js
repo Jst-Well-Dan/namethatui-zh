@@ -796,6 +796,82 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   "isNew": false,
   "auto": false,
   "addedAt": ""
+ },
+ {
+  "slug": "web/selftest-waffle",
+  "platform": "web",
+  "zh": "临时自测条目",
+  "en": "Selftest Waffle (temporary)",
+  "api": "<button aria-expanded aria-controls>",
+  "tag": "一列标题，点开就地展开内容，下面的模块跟着往下让",
+  "aka": [
+   "展开收起面板",
+   "折叠菜单",
+   "disclosure",
+   "expander",
+   "手风琴",
+   "Collapse"
+  ],
+  "def": "手风琴是一列纵向堆叠的标题，每个标题负责展开或收起自己那片内容；展开时列表就地变长，下方的区块整体下移。允许同时开一个还是一直开多个，取决于你选的是「手风琴」还是「独立折叠板」两种模式。原生 details + summary 就自带这套展开语义和键盘行为，不需要自己写状态。",
+  "phrases": [
+   "点一下标题下面就长出来的那块",
+   "能展开收起的问答列表",
+   "每次只能开一个的那种折叠列表"
+  ],
+  "parts": [
+   {
+    "n": "展开触发器（Disclosure trigger）",
+    "c": "<button aria-expanded>",
+    "g": "整行可点的标题，点它切换展开状态；键盘上 Enter 和空格同样有效。"
+   },
+   {
+    "n": "展开指示器（Disclosure indicator）",
+    "c": "<div popover>",
+    "g": "标题旁边那个小三角或加号，只表示「这里能开」，方向随状态旋转。"
+   },
+   {
+    "n": "展开面板（Disclosure panel）",
+    "c": "",
+    "g": "被展开的内容区，收起时应该从无障碍树里一并隐藏，而不只是视觉上高度为 0。"
+   }
+  ],
+  "prompt": "用 <details>/<summary> 实现手风琴：点击标题就地展开或收起内容面板，展开时下方内容顺次下移；需要「同时只开一个」时给 details 加上相同的 name 属性；指示三角随展开状态旋转，展开面板保留在 DOM 中以便搜索引擎抓取。",
+  "debug": "排查我的手风琴（details/summary 或 Radix Accordion）：重点看收起的面板是否只是 height:0 但仍能被 Tab 和读屏访问；动画是否因为 height:auto 无法过渡而突然跳变；同一组内是否漏了 name/type=\"single\" 导致多个同时展开；点击标题时是否被内部链接抢走事件。现象是：",
+  "code": [
+   {
+    "k": "HTML",
+    "v": "<button aria-expanded aria-controls>"
+   },
+   {
+    "k": "HTML",
+    "v": "<div popover>"
+   },
+   {
+    "k": "Material Symbols",
+    "v": "apps"
+   },
+   {
+    "k": "Fluent UI",
+    "v": "WaffleIcon"
+   },
+   {
+    "k": "Atlassian",
+    "v": "<AppSwitcher>"
+   }
+  ],
+  "rel": [
+   "web/three-dots",
+   "web/hamburger-menu",
+   "web/popover-dropdown-tooltip",
+   "web/header-navbar",
+   "web/bento-grid",
+   "web/account-menu"
+  ],
+  "kind": "panel",
+  "hot": 0,
+  "isNew": false,
+  "auto": true,
+  "addedAt": "2026-12-02T09:00:00Z"
  }
 ]
 );

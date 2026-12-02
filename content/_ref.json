@@ -1,4909 +1,4955 @@
 [
- {
-  "slug": "macos/alert",
-  "platform": "macos",
-  "title": "Alert",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSAlert"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".alert(_:isPresented:actions:message:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSAlert.messageText"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSAlert.informativeText"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSAlert.showsSuppressionButton"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSAlert.addButton(withTitle:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSAlert.alertStyle"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSAlert.beginSheetModal(for:completionHandler:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Badged app icon",
-    "code": "NSAlert.icon"
-   },
-   {
-    "name": "Message text",
-    "code": "NSAlert.messageText"
-   },
-   {
-    "name": "Informative text",
-    "code": "NSAlert.informativeText"
-   },
-   {
-    "name": "Suppression checkbox",
-    "code": "NSAlert.showsSuppressionButton"
-   },
-   {
-    "name": "Default button",
-    "code": "NSAlert.addButton(withTitle:)"
-   }
-  ],
-  "related": [
-   "macos/sheet",
-   "macos/save-panel",
-   "macos/panel",
-   "web/dialog-drawer-sheet",
-   "web/alert-callout-banner"
-  ]
- },
- {
-  "slug": "macos/color-well",
-  "platform": "macos",
-  "title": "Color Well",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSColorWell"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "ColorPicker"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSColorWell.colorWellStyle"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSColorWell.color"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSColorSampler"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSColorWell.supportsAlpha"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Color swatch",
-    "code": "NSColorWell.color"
-   },
-   {
-    "name": "Color-panel button",
-    "code": "NSColorWell.Style.expanded"
-   },
-   {
-    "name": "Quick color popover",
-    "code": "NSColorWell.colorWellStyle"
-   },
-   {
-    "name": "Eyedropper (color sampler)",
-    "code": "NSColorSampler"
-   }
-  ],
-  "related": [
-   "macos/popover",
-   "macos/popup-pulldown-combo",
-   "macos/panel"
-  ]
- },
- {
-  "slug": "macos/column-view",
-  "platform": "macos",
-  "title": "Column View (Browser)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSBrowser"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSBrowserCell"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "NavigationSplitView"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Path column",
-    "code": "NSBrowser"
-   },
-   {
-    "name": "Branch indicator",
-    "code": "NSBrowserCell.isLeaf"
-   },
-   {
-    "name": "Selected path",
-    "code": "NSBrowser.path()"
-   }
-  ],
-  "related": [
-   "macos/outline-view",
-   "macos/sidebar",
-   "macos/scroll-view",
-   "macos/disclosure-triangle",
-   "web/data-table",
-   "macos/path-bar"
-  ]
- },
- {
-  "slug": "macos/combo-button",
-  "platform": "macos",
-  "title": "Combo Button",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSComboButton"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSComboButton.Style.split"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Button + Menu"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Primary action region",
-    "code": "NSComboButton.action"
-   },
-   {
-    "name": "Menu disclosure region",
-    "code": "NSComboButton.menu"
-   },
-   {
-    "name": "Split divider",
-    "code": "NSComboButton.Style.split"
-   }
-  ],
-  "related": [
-   "macos/popup-pulldown-combo",
-   "macos/toolbar",
-   "macos/context-menu"
-  ]
- },
- {
-  "slug": "macos/context-menu",
-  "platform": "macos",
-  "title": "Context Menu",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSMenu"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.contextMenu(menuItems:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSView.menu"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSMenuItem"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Selection highlight",
-    "code": "NSMenuItem"
-   },
-   {
-    "name": "Separator item",
-    "code": "NSMenuItem.separator()"
-   },
-   {
-    "name": "Key equivalent",
-    "code": "NSMenuItem.keyEquivalent"
-   },
-   {
-    "name": "Submenu indicator",
-    "code": "NSMenuItem.submenu"
-   }
-  ],
-  "related": [
-   "macos/popover",
-   "macos/popup-pulldown-combo",
-   "macos/menu-bar-extra",
-   "macos/focus-ring",
-   "web/cascading-menus",
-   "macos/dock",
-   "web/selection-toolbar"
-  ]
- },
- {
-  "slug": "macos/disclosure-triangle",
-  "platform": "macos",
-  "title": "Disclosure Triangle",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSOutlineView"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "DisclosureGroup"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSButton.BezelStyle.disclosure"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Disclosure indicator",
-    "code": "NSButton.BezelStyle.disclosure"
-   },
-   {
-    "name": "Collapsed state",
-    "code": "DisclosureGroup(isExpanded:content:label:)"
-   },
-   {
-    "name": "Expanded state",
-    "code": "DisclosureGroup(isExpanded:content:label:)"
-   }
-  ],
-  "related": [
-   "macos/sidebar",
-   "web/accordion",
-   "macos/context-menu"
-  ]
- },
- {
-  "slug": "macos/dock-badge",
-  "platform": "macos",
-  "title": "Dock Badge",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSDockTile.badgeLabel"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplication.dockTile"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplication.requestUserAttention(_:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplication.RequestUserAttentionType"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Badge label",
-    "code": "NSDockTile.badgeLabel"
-   },
-   {
-    "name": "Attention bounce",
-    "code": "NSApplication.requestUserAttention(_:)"
-   }
-  ],
-  "related": [
-   "macos/dock",
-   "web/badge-chip-pill",
-   "macos/menu-bar-extra",
-   "web/toast"
-  ]
- },
- {
-  "slug": "macos/dock",
-  "platform": "macos",
-  "title": "Dock",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSDockTile"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplication.dockTile"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplicationDelegate.applicationDockMenu(_:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplication.ActivationPolicy.accessory"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Open-app indicator (the dot)",
-    "code": ""
-   },
-   {
-    "name": "Divider (separator line)",
-    "code": ""
-   },
-   {
-    "name": "Recent apps section",
-    "code": ""
-   },
-   {
-    "name": "Stack (folder in the Dock)",
-    "code": ""
-   }
-  ],
-  "related": [
-   "macos/dock-badge",
-   "macos/menu-bar",
-   "macos/context-menu",
-   "macos/traffic-lights",
-   "macos/menu-bar-extra"
-  ]
- },
- {
-  "slug": "macos/focus-ring",
-  "platform": "macos",
-  "title": "Focus Ring",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSView.focusRingType"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.makeFirstResponder(_:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSFocusRingType"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.focusable(_:)"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "FocusState"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "First responder",
-    "code": "NSWindow.firstResponder"
-   }
-  ],
-  "related": [
-   "macos/segmented-control",
-   "macos/stepper",
-   "macos/traffic-lights",
-   "web/focus-ring-web"
-  ]
- },
- {
-  "slug": "macos/insertion-caret",
-  "platform": "macos",
-  "title": "Insertion Caret (Insertion Point)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSTextView.insertionPointColor"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTextView.selectedRange"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTextView.drawInsertionPoint(in:color:turnedOn:)"
-   },
-   {
-    "k": "CSS",
-    "v": "caret-color"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Insertion caret",
-    "code": "NSTextView.insertionPointColor"
-   }
-  ],
-  "related": [
-   "macos/pointer",
-   "web/text-animations",
-   "web/otp-input"
-  ]
- },
- {
-  "slug": "macos/inspector",
-  "platform": "macos",
-  "title": "Inspector",
-  "api": "",
-  "code": [
-   {
-    "k": "SwiftUI",
-    "v": "View.inspector(isPresented:content:)"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.inspectorColumnWidth(min:ideal:max:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSplitViewController"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSplitViewItem"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Inspector column",
-    "code": "View.inspector(isPresented:content:)"
-   },
-   {
-    "name": "Inspector section disclosure",
-    "code": "DisclosureGroup"
-   },
-   {
-    "name": "Inspector column divider",
-    "code": "NSSplitViewItem"
-   }
-  ],
-  "related": [
-   "macos/sidebar",
-   "macos/toolbar",
-   "macos/vibrancy",
-   "macos/disclosure-triangle"
-  ]
- },
- {
-  "slug": "macos/level-indicator",
-  "platform": "macos",
-  "title": "Level Indicator",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSLevelIndicator"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSLevelIndicator.Style"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Gauge"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Filled level",
-    "code": "NSLevelIndicator.doubleValue"
-   },
-   {
-    "name": "Warning threshold",
-    "code": "NSLevelIndicator.warningValue"
-   },
-   {
-    "name": "Critical threshold",
-    "code": "NSLevelIndicator.criticalValue"
-   },
-   {
-    "name": "Rating symbol",
-    "code": "NSLevelIndicator.Style.rating"
-   }
-  ],
-  "related": [
-   "macos/segmented-control",
-   "macos/focus-ring",
-   "web/badge-chip-pill",
-   "web/pie-donut-chart"
-  ]
- },
- {
-  "slug": "macos/menu-bar-extra",
-  "platform": "macos",
-  "title": "Menu Bar Extra (Status Item)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSStatusItem"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "MenuBarExtra"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSStatusBar.system.statusItem(withLength:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSStatusBarButton.isHighlighted"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Template icon",
-    "code": "NSImage.isTemplate"
-   },
-   {
-    "name": "Highlighted state",
-    "code": "NSStatusBarButton.isHighlighted"
-   },
-   {
-    "name": "Attached menu or popover",
-    "code": "NSStatusItem.menu"
-   }
-  ],
-  "related": [
-   "macos/popover",
-   "macos/context-menu",
-   "macos/vibrancy",
-   "macos/dock"
-  ]
- },
- {
-  "slug": "macos/menu-bar",
-  "platform": "macos",
-  "title": "Menu Bar",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSApp.mainMenu"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSStatusBar.system"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "MenuBarExtra"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "App menus (main menu)",
-    "code": "NSApp.mainMenu"
-   },
-   {
-    "name": "Menu bar extra (status item)",
-    "code": "NSStatusItem"
-   },
-   {
-    "name": "Template icon",
-    "code": "NSImage.isTemplate"
-   },
-   {
-    "name": "Highlighted state",
-    "code": "NSStatusBarButton.isHighlighted"
-   },
-   {
-    "name": "Menu",
-    "code": "NSMenu"
-   },
-   {
-    "name": "Selection highlight (menu item)",
-    "code": "NSMenuItem"
-   },
-   {
-    "name": "Separator item",
-    "code": "NSMenuItem.separator()"
-   },
-   {
-    "name": "Key equivalent",
-    "code": "NSMenuItem.keyEquivalent"
-   }
-  ],
-  "related": [
-   "macos/menu-bar-extra",
-   "macos/context-menu",
-   "macos/vibrancy",
-   "web/header-navbar",
-   "macos/dock"
-  ]
- },
- {
-  "slug": "macos/outline-view",
-  "platform": "macos",
-  "title": "Outline View",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSOutlineView"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "OutlineGroup"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "List"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Disclosure triangle",
-    "code": "NSOutlineView"
-   },
-   {
-    "name": "Indentation level",
-    "code": "NSOutlineView.level(forItem:)"
-   },
-   {
-    "name": "Row selection highlight",
-    "code": "NSTableRowView.isSelected"
-   }
-  ],
-  "related": [
-   "macos/disclosure-triangle",
-   "macos/sidebar",
-   "macos/column-view",
-   "macos/scroll-view",
-   "web/data-table"
-  ]
- },
- {
-  "slug": "macos/panel",
-  "platform": "macos",
-  "title": "Panel (Floating Window / HUD)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSPanel"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.StyleMask.nonactivatingPanel"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.StyleMask.hudWindow"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.Level.floating"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPanel.becomesKeyOnlyIfNeeded"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Floating window level",
-    "code": "NSWindow.Level.floating"
-   },
-   {
-    "name": "HUD chrome",
-    "code": "NSWindow.StyleMask.hudWindow"
-   }
-  ],
-  "related": [
-   "macos/sheet",
-   "macos/popover",
-   "macos/vibrancy",
-   "web/command-palette"
-  ]
- },
- {
-  "slug": "macos/path-bar",
-  "platform": "macos",
-  "title": "Path Bar vs. Status Bar",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSPathControl"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.setContentBorderThickness(_:for:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPathControl.Style.standard"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPathControlItem"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".safeAreaInset(edge: .bottom)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Path bar",
-    "code": "NSPathControl"
-   },
-   {
-    "name": "Path item",
-    "code": "NSPathControlItem"
-   },
-   {
-    "name": "Status bar",
-    "code": "NSWindow.setContentBorderThickness(_:for:)"
-   }
-  ],
-  "related": [
-   "web/breadcrumbs",
-   "macos/window",
-   "macos/column-view",
-   "macos/toolbar"
-  ]
- },
- {
-  "slug": "macos/pointer",
-  "platform": "macos",
-  "title": "Pointer (Cursor)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSCursor"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSCursor.iBeam"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSView.addCursorRect(_:cursor:)"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.pointerStyle(_:)"
-   },
-   {
-    "k": "CSS",
-    "v": "cursor: text"
-   }
-  ],
-  "anatomy": [],
-  "related": [
-   "macos/insertion-caret",
-   "macos/search-field",
-   "macos/context-menu",
-   "macos/split-view",
-   "macos/focus-ring"
-  ]
- },
- {
-  "slug": "macos/popover",
-  "platform": "macos",
-  "title": "Popover",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSPopover"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPopover.show(relativeTo:of:preferredEdge:)"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.popover(isPresented:attachmentAnchor:arrowEdge:content:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPopover.Behavior"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Anchor arrow",
-    "code": "NSPopover.show(relativeTo:of:preferredEdge:)"
-   },
-   {
-    "name": "Positioning rect",
-    "code": "NSPopover.show(relativeTo:of:preferredEdge:)"
-   }
-  ],
-  "related": [
-   "macos/menu-bar-extra",
-   "macos/context-menu",
-   "macos/vibrancy",
-   "web/popover-dropdown-tooltip"
-  ]
- },
- {
-  "slug": "macos/popup-pulldown-combo",
-  "platform": "macos",
-  "title": "Pop-Up Button vs. Pull-Down Button vs. Combo Box",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSPopUpButton"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSComboBox"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPopUpButton.pullsDown"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Picker"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Current-value label",
-    "code": "NSPopUpButton.titleOfSelectedItem"
-   },
-   {
-    "name": "Pull-down indicator",
-    "code": "NSPopUpButton.pullsDown"
-   },
-   {
-    "name": "Editable value field",
-    "code": "NSComboBox"
-   },
-   {
-    "name": "Selected-item checkmark",
-    "code": "NSMenuItem.state"
-   }
-  ],
-  "related": [
-   "macos/context-menu",
-   "web/combobox",
-   "macos/segmented-control",
-   "web/popover-dropdown-tooltip",
-   "macos/rule-editor"
-  ]
- },
- {
-  "slug": "macos/rule-editor",
-  "platform": "macos",
-  "title": "Rule Editor (Predicate Editor)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSPredicateEditor"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSRuleEditor"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSPredicateEditorRowTemplate"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSRuleEditor.NestingMode.compound"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "NSViewRepresentable"
-   },
-   {
-    "k": "react-querybuilder",
-    "v": "<QueryBuilder>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Compound row (All / Any of the following)",
-    "code": "NSRuleEditor.RowType.compound"
-   },
-   {
-    "name": "Add and remove buttons (− +)",
-    "code": "NSRuleEditor.addRow(_:)"
-   },
-   {
-    "name": "Criteria row (condition)",
-    "code": "NSPredicateEditorRowTemplate"
-   },
-   {
-    "name": "Nested rows (indented group)",
-    "code": "NSRuleEditor.NestingMode.compound"
-   }
-  ],
-  "related": [
-   "macos/popup-pulldown-combo",
-   "macos/sheet",
-   "macos/search-field",
-   "web/data-table"
-  ]
- },
- {
-  "slug": "macos/save-panel",
-  "platform": "macos",
-  "title": "Save Panel",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSSavePanel"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.fileExporter(isPresented:document:contentType:defaultFilename:onCompletion:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSavePanel.beginSheetModal(for:completionHandler:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Name field",
-    "code": "NSSavePanel.nameFieldStringValue"
-   },
-   {
-    "name": "Disclosure expansion button",
-    "code": "NSSavePanel.isExpanded"
-   },
-   {
-    "name": "Format pop-up",
-    "code": "NSSavePanel.allowedContentTypes"
-   }
-  ],
-  "related": [
-   "macos/sheet",
-   "macos/sidebar",
-   "macos/disclosure-triangle",
-   "macos/popup-pulldown-combo"
-  ]
- },
- {
-  "slug": "macos/scroll-view",
-  "platform": "macos",
-  "title": "Scroll View (Scroller)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSScrollView"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSScroller"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "ScrollView"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSClipView"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Scroller",
-    "code": "NSScroller"
-   },
-   {
-    "name": "Scroller knob (thumb)",
-    "code": "NSScroller.knobProportion"
-   },
-   {
-    "name": "Knob slot (track)",
-    "code": "NSScroller.drawKnobSlot(in:highlight:)"
-   },
-   {
-    "name": "Overlay vs. legacy scroller",
-    "code": "NSScroller.Style"
-   }
-  ],
-  "related": [
-   "macos/sidebar",
-   "macos/outline-view",
-   "macos/column-view",
-   "web/scroll-edge-fade"
-  ]
- },
- {
-  "slug": "macos/search-field",
-  "platform": "macos",
-  "title": "Search Field",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSSearchField"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.searchable(text:placement:prompt:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSearchFieldCell"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Search button",
-    "code": "NSSearchFieldCell.searchButtonCell"
-   },
-   {
-    "name": "Cancel button",
-    "code": "NSSearchFieldCell.cancelButtonCell"
-   },
-   {
-    "name": "Recent-searches menu",
-    "code": "NSSearchFieldCell.searchMenuTemplate"
-   }
-  ],
-  "related": [
-   "macos/toolbar",
-   "macos/combo-button",
-   "macos/popup-pulldown-combo",
-   "macos/rule-editor"
-  ]
- },
- {
-  "slug": "macos/segmented-control",
-  "platform": "macos",
-  "title": "Segmented Control",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSSegmentedControl"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "PickerStyle.segmented"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSegmentedControl.trackingMode"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.pickerStyle(_:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Selected segment",
-    "code": "NSSegmentedControl.selectedSegment"
-   },
-   {
-    "name": "Segment divider",
-    "code": "NSSegmentedControl"
-   }
-  ],
-  "related": [
-   "macos/toolbar",
-   "web/tabs",
-   "web/toggle-group",
-   "macos/focus-ring",
-   "web/choice-cards"
-  ]
- },
- {
-  "slug": "macos/sheet",
-  "platform": "macos",
-  "title": "Sheet",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSWindow.beginSheet(_:completionHandler:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.endSheet(_:returnCode:)"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.sheet(isPresented:onDismiss:content:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSApplication.runModal(for:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Dimming layer",
-    "code": "View.sheet(isPresented:content:)"
-   }
-  ],
-  "related": [
-   "macos/alert",
-   "macos/panel",
-   "web/scrim",
-   "web/dialog-drawer-sheet",
-   "macos/focus-ring",
-   "macos/rule-editor"
-  ]
- },
- {
-  "slug": "macos/sidebar",
-  "platform": "macos",
-  "title": "Sidebar (Source List)",
-  "api": "",
-  "code": [
-   {
-    "k": "SwiftUI",
-    "v": "NavigationSplitView"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSplitViewController"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSplitViewItem(sidebarWithViewController:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTableView.Style.sourceList"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "ListStyle.sidebar"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Source-list style",
-    "code": "NSTableView.Style.sourceList"
-   },
-   {
-    "name": "Section header",
-    "code": "NSOutlineViewDelegate.outlineView(_:isGroupItem:)"
-   },
-   {
-    "name": "Selection pill",
-    "code": "NSTableRowView.isSelected"
-   },
-   {
-    "name": "Sidebar toggle toolbar button",
-    "code": "NSSplitViewController.toggleSidebar(_:)"
-   }
-  ],
-  "related": [
-   "macos/inspector",
-   "macos/toolbar",
-   "macos/vibrancy",
-   "macos/disclosure-triangle"
-  ]
- },
- {
-  "slug": "macos/slider",
-  "platform": "macos",
-  "title": "Slider",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSSlider"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Slider(value:in:step:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSlider.numberOfTickMarks"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSlider.allowsTickMarkValuesOnly"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSlider.tickMarkPosition"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSlider.isContinuous"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Knob (thumb)",
-    "code": "NSSlider.knobThickness"
-   },
-   {
-    "name": "Filled track",
-    "code": "Slider + .tint"
-   },
-   {
-    "name": "Track",
-    "code": "NSSlider.SliderType.linear"
-   },
-   {
-    "name": "Tick marks",
-    "code": "NSSlider.numberOfTickMarks"
-   }
-  ],
-  "related": [
-   "macos/stepper",
-   "macos/level-indicator",
-   "macos/segmented-control",
-   "web/comparison-slider"
-  ]
- },
- {
-  "slug": "macos/split-view",
-  "platform": "macos",
-  "title": "Split View",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSSplitView"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSplitViewItem"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "NavigationSplitView"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSSplitViewController"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Pane (split-view item)",
-    "code": "NSSplitViewItem"
-   },
-   {
-    "name": "Split-view divider (splitter)",
-    "code": "NSSplitView.dividerThickness"
-   },
-   {
-    "name": "Sidebar collapse behavior",
-    "code": "NSSplitViewItem.collapseBehavior"
-   },
-   {
-    "name": "Tracking separator toolbar item",
-    "code": "NSTrackingSeparatorToolbarItem"
-   }
-  ],
-  "related": [
-   "macos/sidebar",
-   "macos/inspector",
-   "macos/toolbar",
-   "macos/window",
-   "web/comparison-slider"
-  ]
- },
- {
-  "slug": "macos/stepper",
-  "platform": "macos",
-  "title": "Stepper",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSStepper"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Stepper"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSStepper.increment"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSStepper.minValue"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSStepper.maxValue"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Increment button",
-    "code": "NSStepper.increment"
-   },
-   {
-    "name": "Decrement button",
-    "code": "NSStepper.increment"
-   }
-  ],
-  "related": [
-   "macos/slider",
-   "macos/focus-ring",
-   "macos/segmented-control",
-   "macos/popup-pulldown-combo",
-   "web/steps",
-   "web/time-pickers",
-   "web/number-animations"
-  ]
- },
- {
-  "slug": "macos/token-field",
-  "platform": "macos",
-  "title": "Token Field",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSTokenField"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTokenField.TokenStyle"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTokenFieldDelegate"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Token capsule",
-    "code": "NSTokenField.TokenStyle"
-   },
-   {
-    "name": "Selected token",
-    "code": "NSTokenField"
-   }
-  ],
-  "related": [
-   "macos/search-field",
-   "macos/popup-pulldown-combo",
-   "web/badge-chip-pill",
-   "web/multi-select"
-  ]
- },
- {
-  "slug": "macos/toolbar",
-  "platform": "macos",
-  "title": "Toolbar (Unified Title Bar)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSToolbar"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSToolbarItem"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.ToolbarStyle.unified"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.titlebarSeparatorStyle"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "View.toolbar(content:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Toolbar item",
-    "code": "NSToolbarItem"
-   },
-   {
-    "name": "Toolbar item label",
-    "code": "NSToolbarItem.label"
-   },
-   {
-    "name": "Overflow chevron",
-    "code": "NSToolbarItem.visibilityPriority"
-   },
-   {
-    "name": "Title-bar separator styles",
-    "code": "NSWindow.titlebarSeparatorStyle"
-   }
-  ],
-  "related": [
-   "macos/traffic-lights",
-   "macos/sidebar",
-   "macos/segmented-control",
-   "macos/inspector",
-   "macos/path-bar"
-  ]
- },
- {
-  "slug": "macos/traffic-lights",
-  "platform": "macos",
-  "title": "Traffic Lights (Window Controls)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSWindow.standardWindowButton(_:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.ButtonType"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindow.toggleFullScreen(_:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Close button",
-    "code": "NSWindow.ButtonType.closeButton"
-   },
-   {
-    "name": "Minimize button",
-    "code": "NSWindow.ButtonType.miniaturizeButton"
-   },
-   {
-    "name": "Zoom / full-screen button",
-    "code": "NSWindow.ButtonType.zoomButton"
-   },
-   {
-    "name": "Dirty-document dot",
-    "code": "NSWindow.isDocumentEdited"
-   }
-  ],
-  "related": [
-   "macos/toolbar",
-   "macos/focus-ring",
-   "macos/panel",
-   "macos/dock"
-  ]
- },
- {
-  "slug": "macos/vibrancy",
-  "platform": "macos",
-  "title": "Visual Effect Material (Vibrancy)",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSVisualEffectView"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSVisualEffectView.Material"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSVisualEffectView.BlendingMode"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Material"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Material layer",
-    "code": "NSVisualEffectView.Material"
-   },
-   {
-    "name": "Vibrant foreground",
-    "code": "NSVisualEffectView.allowsVibrancy"
-   }
-  ],
-  "related": [
-   "macos/sidebar",
-   "macos/panel",
-   "macos/popover",
-   "macos/menu-bar-extra"
-  ]
- },
- {
-  "slug": "macos/window",
-  "platform": "macos",
-  "title": "Mac Window",
-  "api": "",
-  "code": [
-   {
-    "k": "AppKit",
-    "v": "NSWindow"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "WindowGroup"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Window"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSWindowController"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Title bar",
-    "code": "NSWindow.titleVisibility"
-   },
-   {
-    "name": "Window drag region",
-    "code": "NSWindow.isMovableByWindowBackground"
-   },
-   {
-    "name": "Window title",
-    "code": "NSWindow.title"
-   },
-   {
-    "name": "Unified toolbar",
-    "code": "NSWindow.ToolbarStyle.unified"
-   },
-   {
-    "name": "Toolbar item",
-    "code": "NSToolbarItem"
-   },
-   {
-    "name": "Title-bar accessory",
-    "code": "NSTitlebarAccessoryViewController"
-   },
-   {
-    "name": "Title-bar separator",
-    "code": "NSWindow.titlebarSeparatorStyle"
-   },
-   {
-    "name": "Window tabs",
-    "code": "NSWindowTabGroup"
-   },
-   {
-    "name": "Resize edge / corner",
-    "code": "NSWindow.StyleMask.resizable"
-   }
-  ],
-  "related": [
-   "macos/traffic-lights",
-   "macos/toolbar",
-   "macos/split-view",
-   "macos/sidebar",
-   "macos/path-bar"
-  ]
- },
- {
-  "slug": "web/accordion",
-  "platform": "web",
-  "title": "Accordion (Disclosure)",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<details>"
-   },
-   {
-    "k": "HTML",
-    "v": "<summary>"
-   },
-   {
-    "k": "HTML",
-    "v": "name"
-   },
-   {
-    "k": "Radix",
-    "v": "Accordion"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Disclosure trigger",
-    "code": "<summary>"
-   },
-   {
-    "name": "Disclosure indicator",
-    "code": "<summary>::marker"
-   },
-   {
-    "name": "Disclosure panel",
-    "code": "<details>"
-   }
-  ],
-  "related": [
-   "web/tabs",
-   "macos/disclosure-triangle",
-   "macos/sidebar"
-  ]
- },
- {
-  "slug": "web/account-menu",
-  "platform": "web",
-  "title": "Account Menu (User Menu)",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "<button aria-haspopup=\"menu\" aria-expanded>"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"menu\""
-   },
-   {
-    "k": "Radix",
-    "v": "<DropdownMenu.Content align=\"end\">"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "<DropdownMenuLabel>"
-   },
-   {
-    "k": "Material UI",
-    "v": "<Menu> + <Avatar>"
-   },
-   {
-    "k": "Clerk",
-    "v": "<UserButton />"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Avatar button",
-    "code": "<button aria-haspopup=\"menu\">"
-   },
-   {
-    "name": "Menu panel",
-    "code": "role=\"menu\""
-   },
-   {
-    "name": "Identity block",
-    "code": "<DropdownMenuLabel>"
-   }
-  ],
-  "related": [
-   "web/avatar-group",
-   "web/popover-dropdown-tooltip",
-   "web/hover-card",
-   "web/header-navbar",
-   "web/waffle-menu"
-  ]
- },
- {
-  "slug": "web/alert-callout-banner",
-  "platform": "web",
-  "title": "Inline Alert vs. Callout vs. Banner",
-  "api": "",
-  "code": [
-   {
-    "k": "Material UI",
-    "v": "<Alert severity=\"warning\">"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Alert type=\"warning\" />"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"alert\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"status\""
-   },
-   {
-    "k": "Markdown",
-    "v": "> [!WARNING]"
-   },
-   {
-    "k": "USWDS",
-    "v": ".usa-site-alert"
-   },
-   {
-    "k": "CSS",
-    "v": "border-inline-start"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Accent border",
-    "code": "border-inline-start"
-   },
-   {
-    "name": "Severity surface",
-    "code": "variant=\"standard\""
-   },
-   {
-    "name": "Severity indicator",
-    "code": "severity=\"warning\""
-   },
-   {
-    "name": "Dismiss control",
-    "code": "onClose"
-   },
-   {
-    "name": "Alert action",
-    "code": "action"
-   }
-  ],
-  "related": [
-   "web/toast",
-   "web/dialog-drawer-sheet",
-   "web/badge-chip-pill",
-   "web/header-navbar",
-   "macos/alert"
-  ]
- },
- {
-  "slug": "web/avatar-group",
-  "platform": "web",
-  "title": "Avatar Group",
-  "api": "",
-  "code": [
-   {
-    "k": "Material UI",
-    "v": "AvatarGroup"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "AvatarGroupCount"
-   },
-   {
-    "k": "CSS",
-    "v": "margin-inline-start"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "stacking"
-   },
-   {
-    "k": "Ant Design",
-    "v": "Avatar.Group"
-   },
-   {
-    "k": "Fluent UI React v8",
-    "v": "Facepile"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Avatar stack (the overlap)",
-    "code": "margin-inline-start: -10px"
-   },
-   {
-    "name": "Separation ring",
-    "code": "border"
-   },
-   {
-    "name": "Fallback initials",
-    "code": "AvatarFallback"
-   },
-   {
-    "name": "Overflow avatar (+N)",
-    "code": "AvatarGroupCount"
-   }
-  ],
-  "related": [
-   "web/badge-chip-pill",
-   "web/hover-card",
-   "web/status-dot",
-   "web/chat-bubble",
-   "web/account-menu"
-  ]
- },
- {
-  "slug": "web/badge-chip-pill",
-  "platform": "web",
-  "title": "Badge vs. Chip vs. Pill vs. Tag",
-  "api": "",
-  "code": [
-   {
-    "k": "shadcn/ui",
-    "v": "Badge"
-   },
-   {
-    "k": "HTML",
-    "v": "<button>"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-label"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Badge anchor",
-    "code": "Badge"
-   },
-   {
-    "name": "Badge count",
-    "code": "Badge"
-   },
-   {
-    "name": "Chip remove button",
-    "code": "<button aria-label>"
-   },
-   {
-    "name": "Selected chip state",
-    "code": "aria-pressed"
-   }
-  ],
-  "related": [
-   "macos/dock-badge",
-   "web/toggle-group",
-   "web/switch-checkbox-radio",
-   "web/multi-select",
-   "web/avatar-group",
-   "web/alert-callout-banner",
-   "web/status-dot",
-   "web/bottom-navigation"
-  ]
- },
- {
-  "slug": "web/bento-grid",
-  "platform": "web",
-  "title": "Bento Grid",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "display: grid + grid-column: span 2"
-   },
-   {
-    "k": "CSS",
-    "v": "grid-template-columns: repeat(4, 1fr)"
-   },
-   {
-    "k": "CSS",
-    "v": "grid-template-areas"
-   },
-   {
-    "k": "Tailwind",
-    "v": "col-span-2 row-span-2"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Spanning tile",
-    "code": "grid-column: span 2"
-   },
-   {
-    "name": "Gap (gutter)",
-    "code": "gap"
-   }
-  ],
-  "related": [
-   "web/masonry",
-   "web/drag-and-drop",
-   "web/card",
-   "web/data-table",
-   "web/pie-donut-chart",
-   "web/waffle-menu"
-  ]
- },
- {
-  "slug": "web/bottom-navigation",
-  "platform": "web",
-  "title": "Bottom Navigation (Tab Bar)",
-  "api": "",
-  "code": [
-   {
-    "k": "UIKit",
-    "v": "UITabBar"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "TabView"
-   },
-   {
-    "k": "Jetpack Compose",
-    "v": "NavigationBar"
-   },
-   {
-    "k": "React Navigation",
-    "v": "createBottomTabNavigator()"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "tabBarMinimizeBehavior(_:)"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-current=\"page\""
-   },
-   {
-    "k": "CSS",
-    "v": "env(safe-area-inset-bottom)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Tab bar",
-    "code": "UITabBar"
-   },
-   {
-    "name": "Tab item",
-    "code": "Tab"
-   },
-   {
-    "name": "Selected tab",
-    "code": "tabBarActiveTintColor"
-   },
-   {
-    "name": "Count badge",
-    "code": "tabBarBadge"
-   },
-   {
-    "name": "Safe-area inset",
-    "code": "env(safe-area-inset-bottom)"
-   }
-  ],
-  "related": [
-   "web/tabs",
-   "web/header-navbar",
-   "web/hamburger-menu",
-   "web/dialog-drawer-sheet",
-   "web/badge-chip-pill",
-   "web/floating-buttons",
-   "web/floating-pill-bar"
-  ]
- },
- {
-  "slug": "web/breadcrumbs",
-  "platform": "web",
-  "title": "Breadcrumbs",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<nav>"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-label=\"Breadcrumb\""
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-current=\"page\""
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Breadcrumb"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Breadcrumb separator",
-    "code": "aria-hidden=\"true\""
-   },
-   {
-    "name": "Current-page crumb",
-    "code": "aria-current=\"page\""
-   },
-   {
-    "name": "Collapsed ancestors",
-    "code": "BreadcrumbEllipsis"
-   }
-  ],
-  "related": [
-   "macos/sidebar",
-   "web/tabs",
-   "macos/toolbar",
-   "web/header-navbar",
-   "web/steps",
-   "web/scrollspy",
-   "macos/path-bar"
-  ]
- },
- {
-  "slug": "web/card",
-  "platform": "web",
-  "title": "Card",
-  "api": "",
-  "code": [
-   {
-    "k": "shadcn/ui",
-    "v": "<Card>"
-   },
-   {
-    "k": "HTML",
-    "v": "<article>"
-   },
-   {
-    "k": "CSS",
-    "v": "margin-top: auto"
-   },
-   {
-    "k": "Bootstrap",
-    "v": ".card"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Card media",
-    "code": "usa-card__media"
-   },
-   {
-    "name": "Card header",
-    "code": "CardHeader / CardTitle"
-   },
-   {
-    "name": "Card body",
-    "code": "CardContent"
-   },
-   {
-    "name": "Metadata row",
-    "code": "<time> + CardDescription"
-   },
-   {
-    "name": "Card footer",
-    "code": "CardFooter"
-   }
-  ],
-  "related": [
-   "web/bento-grid",
-   "web/masonry",
-   "web/hover-card",
-   "web/skeleton-spinner",
-   "web/timeline",
-   "web/hover-effects",
-   "web/choice-cards"
-  ]
- },
- {
-  "slug": "web/carousel",
-  "platform": "web",
-  "title": "Carousel",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "aria-roledescription=\"carousel\""
-   },
-   {
-    "k": "CSS",
-    "v": "scroll-snap-type: x mandatory"
-   },
-   {
-    "k": "React",
-    "v": "embla-carousel-react"
-   },
-   {
-    "k": "JS",
-    "v": "swiper"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Slide",
-    "code": "aria-roledescription=\"slide\""
-   },
-   {
-    "name": "Previous / next controls",
-    "code": "button aria-label=\"Next slide\""
-   },
-   {
-    "name": "Slide picker (the dots)",
-    "code": "role=\"tablist\""
-   }
-  ],
-  "related": [
-   "web/marquee",
-   "web/lightbox",
-   "web/tabs",
-   "web/pagination",
-   "web/comparison-slider"
-  ]
- },
- {
-  "slug": "web/cascading-menus",
-  "platform": "web",
-  "title": "Submenu vs. Cascader vs. Drill-Down Menu",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "aria-haspopup=\"menu\""
-   },
-   {
-    "k": "Radix",
-    "v": "DropdownMenu.Sub"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "<DropdownMenuSub>"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Cascader options={…} />"
-   },
-   {
-    "k": "Foundation",
-    "v": "data-drilldown"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Submenu indicator (chevron)",
-    "code": "aria-haspopup=\"menu\""
-   },
-   {
-    "name": "Submenu panel",
-    "code": "DropdownMenu.SubContent"
-   },
-   {
-    "name": "Path in the field",
-    "code": "displayRender"
-   },
-   {
-    "name": "Cascade column",
-    "code": "options[].children"
-   },
-   {
-    "name": "Back row",
-    "code": ".js-drilldown-back"
-   }
-  ],
-  "related": [
-   "macos/context-menu",
-   "web/popover-dropdown-tooltip",
-   "macos/column-view",
-   "web/hamburger-menu"
-  ]
- },
- {
-  "slug": "web/chat-bubble",
-  "platform": "web",
-  "title": "Chat Bubble (Message Bubble)",
-  "api": "",
-  "code": [
-   {
-    "k": "daisyUI",
-    "v": "chat-bubble"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"log\""
-   },
-   {
-    "k": "daisyUI",
-    "v": "chat-header"
-   },
-   {
-    "k": "Stream Chat",
-    "v": "<MessageStatus />"
-   },
-   {
-    "k": "Stream Chat",
-    "v": "<TypingIndicator />"
-   },
-   {
-    "k": "Stream Chat",
-    "v": "<MessageTimestamp />"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Message bubble",
-    "code": "chat-bubble"
-   },
-   {
-    "name": "Bubble tail",
-    "code": ""
-   },
-   {
-    "name": "Message status",
-    "code": "<MessageStatus />"
-   },
-   {
-    "name": "Typing indicator",
-    "code": "<TypingIndicator />"
-   }
-  ],
-  "related": [
-   "web/popover-dropdown-tooltip",
-   "web/three-dots",
-   "web/status-dot",
-   "web/toast",
-   "web/avatar-group",
-   "web/floating-buttons"
-  ]
- },
- {
-  "slug": "web/choice-cards",
-  "platform": "web",
-  "title": "Choice Cards (Radio Cards)",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<input type=\"radio\">"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"radiogroup\" + aria-checked"
-   },
-   {
-    "k": "Radix",
-    "v": "<RadioCards.Root> + <RadioCards.Item>"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "<RadioCard.Root> + <RadioCard.Item>"
-   },
-   {
-    "k": "Mantine",
-    "v": "<Radio.Card>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Selected card",
-    "code": "data-state=\"checked\""
-   },
-   {
-    "name": "Selection indicator",
-    "code": "<RadioCard.ItemIndicator>"
-   },
-   {
-    "name": "Card description",
-    "code": "<RadioCard.ItemDescription>"
-   }
-  ],
-  "related": [
-   "web/switch-checkbox-radio",
-   "web/toggle-group",
-   "web/card",
-   "macos/segmented-control"
-  ]
- },
- {
-  "slug": "web/combobox",
-  "platform": "web",
-  "title": "Combobox (Autocomplete / Typeahead)",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "role=\"combobox\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"listbox\""
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-expanded"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-controls"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-activedescendant"
-   },
-   {
-    "k": "HTML",
-    "v": "<datalist>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Combobox input",
-    "code": "role=\"combobox\""
-   },
-   {
-    "name": "Listbox popup",
-    "code": "role=\"listbox\""
-   },
-   {
-    "name": "Active option",
-    "code": "aria-activedescendant"
-   },
-   {
-    "name": "Selected-option checkmark",
-    "code": "aria-selected"
-   }
-  ],
-  "related": [
-   "web/command-palette",
-   "macos/popup-pulldown-combo",
-   "web/popover-dropdown-tooltip",
-   "web/date-picker",
-   "web/multi-select"
-  ]
- },
- {
-  "slug": "web/command-palette",
-  "platform": "web",
-  "title": "Command Palette",
-  "api": "",
-  "code": [
-   {
-    "k": "shadcn/ui",
-    "v": "Command"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"dialog\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"combobox\""
-   },
-   {
-    "k": "Radix",
-    "v": "Dialog"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Command input",
-    "code": "CommandInput"
-   },
-   {
-    "name": "Command group",
-    "code": "CommandGroup"
-   },
-   {
-    "name": "Active command",
-    "code": "CommandItem"
-   },
-   {
-    "name": "Command shortcut",
-    "code": "CommandShortcut"
-   }
-  ],
-  "related": [
-   "web/combobox",
-   "web/dialog-drawer-sheet",
-   "web/focus-ring-web",
-   "macos/toolbar"
-  ]
- },
- {
-  "slug": "web/comparison-slider",
-  "platform": "web",
-  "title": "Comparison Slider (Before-and-After Slider)",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "role=\"slider\" + aria-valuenow"
-   },
-   {
-    "k": "CSS",
-    "v": "clip-path: inset(0 48% 0 0)"
-   },
-   {
-    "k": "react-compare-slider",
-    "v": "<ReactCompareSlider itemOne={…} itemTwo={…} />"
-   },
-   {
-    "k": "img-comparison-slider",
-    "v": "<img-comparison-slider>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Divider line",
-    "code": "clip-path: inset(…)"
-   },
-   {
-    "name": "Drag handle (knob)",
-    "code": "role=\"slider\""
-   }
-  ],
-  "related": [
-   "web/carousel",
-   "macos/slider",
-   "web/drag-and-drop",
-   "macos/split-view"
-  ]
- },
- {
-  "slug": "web/data-table",
-  "platform": "web",
-  "title": "Data Table (Table View)",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<table>"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTableView"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Table(_:selection:sortOrder:columns:)"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-sort=\"descending\""
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "<Table>"
-   },
-   {
-    "k": "Material UI",
-    "v": "<DataGrid>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Select-all checkbox",
-    "code": "HTMLInputElement.indeterminate"
-   },
-   {
-    "name": "Column resize handle",
-    "code": "header.getResizeHandler()"
-   },
-   {
-    "name": "Sort indicator (sort arrow)",
-    "code": "aria-sort=\"ascending\""
-   },
-   {
-    "name": "Selected row",
-    "code": "aria-selected=\"true\""
-   },
-   {
-    "name": "Zebra stripes (alternating rows)",
-    "code": "usesAlternatingRowBackgroundColors"
-   }
-  ],
-  "related": [
-   "web/pagination",
-   "macos/outline-view",
-   "macos/column-view",
-   "web/bento-grid",
-   "web/pie-donut-chart",
-   "macos/rule-editor",
-   "web/selection-toolbar"
-  ]
- },
- {
-  "slug": "web/date-picker",
-  "platform": "web",
-  "title": "Date Picker",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<input type=\"date\">"
-   },
-   {
-    "k": "React",
-    "v": "<DayPicker mode=\"range\" />"
-   },
-   {
-    "k": "Web API",
-    "v": "input.showPicker()"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"grid\""
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".datePickerStyle(.graphical)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Previous / next month buttons",
-    "code": "button_previous / button_next"
-   },
-   {
-    "name": "Range start / end",
-    "code": "range_start / range_end"
-   },
-   {
-    "name": "In-range span",
-    "code": "range_middle"
-   },
-   {
-    "name": "Today indicator",
-    "code": "today"
-   }
-  ],
-  "related": [
-   "web/form-field",
-   "web/popover-dropdown-tooltip",
-   "web/combobox",
-   "web/time-pickers"
-  ]
- },
- {
-  "slug": "web/dialog-drawer-sheet",
-  "platform": "web",
-  "title": "Modal Dialog vs. Drawer vs. Sheet",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<dialog>"
-   },
-   {
-    "k": "HTML",
-    "v": "HTMLDialogElement.showModal()"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"dialog\""
-   },
-   {
-    "k": "Radix",
-    "v": "Dialog"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Sheet"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Modal surface",
-    "code": "<dialog>"
-   },
-   {
-    "name": "Scrim",
-    "code": "::backdrop"
-   }
-  ],
-  "related": [
-   "web/scrim",
-   "web/popover-dropdown-tooltip",
-   "macos/sheet",
-   "macos/sidebar",
-   "web/lightbox",
-   "web/hamburger-menu",
-   "web/alert-callout-banner",
-   "web/bottom-navigation",
-   "web/product-tour"
-  ]
- },
- {
-  "slug": "web/divider",
-  "platform": "web",
-  "title": "Divider vs. Separator vs. Rule",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<hr>"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"separator\""
-   },
-   {
-    "k": "CSS",
-    "v": "border-block-start"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "Divider"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSMenuItem.separator()"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Thematic break (horizontal rule)",
-    "code": "<hr>"
-   },
-   {
-    "name": "Semantic separator",
-    "code": "role=\"separator\""
-   },
-   {
-    "name": "Decorative CSS border",
-    "code": "border-block-start"
-   },
-   {
-    "name": "macOS divider and separator item",
-    "code": "Divider / NSMenuItem.separator()"
-   }
-  ],
-  "related": [
-   "macos/menu-bar",
-   "macos/context-menu",
-   "macos/split-view",
-   "web/three-dots",
-   "web/sign-in-form"
-  ]
- },
- {
-  "slug": "web/drag-and-drop",
-  "platform": "web",
-  "title": "Drag & Drop",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "ondrop"
-   },
-   {
-    "k": "HTML",
-    "v": "ondragover"
-   },
-   {
-    "k": "HTML",
-    "v": "draggable=\"true\""
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-grabbed"
-   },
-   {
-    "k": "dnd-kit",
-    "v": "@dnd-kit/core"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Drag handle (grip)",
-    "code": "draggable=\"true\""
-   },
-   {
-    "name": "Selection resize handles",
-    "code": "pointer events"
-   },
-   {
-    "name": "Drop indicator (insertion line)",
-    "code": "ondragover"
-   },
-   {
-    "name": "Drop-target highlight",
-    "code": "ondragover"
-   },
-   {
-    "name": "Drag preview (ghost)",
-    "code": "DataTransfer.setDragImage()"
-   }
-  ],
-  "related": [
-   "macos/split-view",
-   "web/focus-ring-web",
-   "web/three-dots",
-   "web/bento-grid",
-   "web/resize-handle",
-   "web/comparison-slider"
-  ]
- },
- {
-  "slug": "web/easing",
-  "platform": "web",
-  "title": "Easing (Timing Function)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "transition-timing-function"
-   },
-   {
-    "k": "CSS",
-    "v": "cubic-bezier(.4, 0, .2, 1)"
-   },
-   {
-    "k": "CSS",
-    "v": "linear(…)"
-   },
-   {
-    "k": "Motion",
-    "v": "transition={{ ease: \"easeInOut\" }}"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Timing curve",
-    "code": "cubic-bezier(x1, y1, x2, y2)"
-   }
-  ],
-  "related": [
-   "web/spring",
-   "web/marquee",
-   "web/parallax",
-   "web/hover-effects",
-   "web/number-animations"
-  ]
- },
- {
-  "slug": "web/empty-state",
-  "platform": "web",
-  "title": "Empty State",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<section>"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-labelledby"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"status\""
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "State illustration",
-    "code": "aria-hidden=\"true\""
-   },
-   {
-    "name": "Recovery action",
-    "code": "<button>"
-   }
-  ],
-  "related": [
-   "web/skeleton-spinner",
-   "web/toast",
-   "web/command-palette"
-  ]
- },
- {
-  "slug": "web/floating-buttons",
-  "platform": "web",
-  "title": "Floating Action Button vs. Chat Launcher vs. Back-to-Top",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "position: fixed"
-   },
-   {
-    "k": "Jetpack Compose",
-    "v": "FloatingActionButton"
-   },
-   {
-    "k": "Material UI",
-    "v": "<Fab>"
-   },
-   {
-    "k": "Material UI",
-    "v": "<SpeedDial>"
-   },
-   {
-    "k": "Ant Design",
-    "v": "FloatButton.BackTop"
-   },
-   {
-    "k": "Intercom",
-    "v": "custom_launcher_selector"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Floating action button (FAB)",
-    "code": "FloatingActionButton"
-   },
-   {
-    "name": "Speed dial",
-    "code": "<SpeedDial>"
-   },
-   {
-    "name": "Chat launcher",
-    "code": "alignment (Intercom)"
-   },
-   {
-    "name": "Greeting bubble",
-    "code": ""
-   },
-   {
-    "name": "Back-to-top button",
-    "code": "FloatButton.BackTop"
-   }
-  ],
-  "related": [
-   "web/bottom-navigation",
-   "web/chat-bubble",
-   "web/sticky-fixed",
-   "web/floating-pill-bar"
-  ]
- },
- {
-  "slug": "web/floating-pill-bar",
-  "platform": "web",
-  "title": "Floating Navbar vs. Floating Toolbar",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "position: fixed; border-radius: 9999px"
-   },
-   {
-    "k": "CSS",
-    "v": "backdrop-filter: blur(12px)"
-   },
-   {
-    "k": "Jetpack Compose",
-    "v": "HorizontalFloatingToolbar(expanded = …)"
-   },
-   {
-    "k": "Jetpack Compose",
-    "v": ".floatingToolbarVerticalNestedScroll(…)"
-   },
-   {
-    "k": "HTML",
-    "v": "<nav>"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"toolbar\""
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Floating navbar",
-    "code": "<nav> + position: fixed"
-   },
-   {
-    "name": "Floating toolbar",
-    "code": "HorizontalFloatingToolbar"
-   },
-   {
-    "name": "Collapse toggle",
-    "code": "expanded"
-   }
-  ],
-  "related": [
-   "web/selection-toolbar",
-   "web/header-navbar",
-   "web/bottom-navigation",
-   "web/floating-buttons",
-   "web/sticky-fixed"
-  ]
- },
- {
-  "slug": "web/focus-ring-web",
-  "platform": "web",
-  "title": "Focus Ring (:focus-visible)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": ":focus-visible"
-   },
-   {
-    "k": "CSS",
-    "v": ":focus"
-   },
-   {
-    "k": "HTML",
-    "v": "tabindex"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Focus outline",
-    "code": "outline"
-   },
-   {
-    "name": "Outline offset",
-    "code": "outline-offset"
-   }
-  ],
-  "related": [
-   "web/form-field",
-   "macos/focus-ring",
-   "web/command-palette",
-   "web/switch-checkbox-radio",
-   "web/toggle-group",
-   "web/sign-in-form",
-   "web/otp-input"
-  ]
- },
- {
-  "slug": "web/form-field",
-  "platform": "web",
-  "title": "Form Field",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<label for>"
-   },
-   {
-    "k": "CSS",
-    "v": "::placeholder"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-describedby"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-invalid"
-   },
-   {
-    "k": "CSS",
-    "v": ":user-invalid"
-   },
-   {
-    "k": "HTML",
-    "v": "required"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Label",
-    "code": "<label for=\"…\">"
-   },
-   {
-    "name": "Required indicator",
-    "code": "required"
-   },
-   {
-    "name": "Placeholder",
-    "code": "::placeholder"
-   },
-   {
-    "name": "Helper text",
-    "code": "aria-describedby"
-   },
-   {
-    "name": "Error message",
-    "code": "aria-invalid=\"true\""
-   }
-  ],
-  "related": [
-   "web/focus-ring-web",
-   "web/combobox",
-   "web/switch-checkbox-radio",
-   "web/resize-handle",
-   "web/sign-in-form",
-   "web/date-picker",
-   "web/time-pickers",
-   "web/otp-input"
-  ]
- },
- {
-  "slug": "web/hamburger-menu",
-  "platform": "web",
-  "title": "Hamburger Menu (Nav Drawer)",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "aria-expanded + aria-controls"
-   },
-   {
-    "k": "HTML",
-    "v": "<nav>"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Sheet side=\"left\""
-   },
-   {
-    "k": "Material",
-    "v": "NavigationDrawer"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Hamburger button",
-    "code": "aria-expanded"
-   },
-   {
-    "name": "Navigation drawer",
-    "code": "Sheet side=\"left\""
-   }
-  ],
-  "related": [
-   "web/three-dots",
-   "web/dialog-drawer-sheet",
-   "web/scrim",
-   "web/header-navbar",
-   "web/bottom-navigation",
-   "web/waffle-menu",
-   "web/cascading-menus"
-  ]
- },
- {
-  "slug": "web/header-navbar",
-  "platform": "web",
-  "title": "Site Header vs. Navigation Bar",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<header>"
-   },
-   {
-    "k": "HTML",
-    "v": "<nav>"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-current=\"page\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"banner\""
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Site header",
-    "code": "<header>"
-   },
-   {
-    "name": "Navigation region",
-    "code": "<nav>"
-   },
-   {
-    "name": "Current-page link",
-    "code": "aria-current=\"page\""
-   }
-  ],
-  "related": [
-   "web/hamburger-menu",
-   "web/sticky-fixed",
-   "web/breadcrumbs",
-   "macos/menu-bar",
-   "web/alert-callout-banner",
-   "web/bottom-navigation",
-   "web/scroll-effects",
-   "web/waffle-menu",
-   "web/account-menu",
-   "web/floating-pill-bar"
-  ]
- },
- {
-  "slug": "web/hover-card",
-  "platform": "web",
-  "title": "Hover Card",
-  "api": "",
-  "code": [
-   {
-    "k": "Radix",
-    "v": "HoverCard"
-   },
-   {
-    "k": "CSS",
-    "v": ":hover"
-   },
-   {
-    "k": "HTML",
-    "v": "popover"
-   },
-   {
-    "k": "CSS",
-    "v": ":focus-visible"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Preview trigger",
-    "code": "HoverCardTrigger"
-   },
-   {
-    "name": "Preview content",
-    "code": "HoverCardContent"
-   }
-  ],
-  "related": [
-   "web/popover-dropdown-tooltip",
-   "web/combobox",
-   "web/focus-ring-web",
-   "macos/popover",
-   "web/card",
-   "web/avatar-group",
-   "web/hover-effects",
-   "web/account-menu"
-  ]
- },
- {
-  "slug": "web/hover-effects",
-  "platform": "web",
-  "title": "Hover Highlight vs. Hover Lift vs. Cursor Spotlight",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": ":hover"
-   },
-   {
-    "k": "CSS",
-    "v": "@media (hover: hover)"
-   },
-   {
-    "k": "CSS",
-    "v": "radial-gradient(circle at var(--x) var(--y), …)"
-   },
-   {
-    "k": "Magic UI",
-    "v": "<MagicCard>"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".onHover(perform:)"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSTrackingArea"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Hover highlight (state layer)",
-    "code": ":hover { background-color }"
-   },
-   {
-    "name": "Hover lift",
-    "code": "transform: translateY(-4px) + box-shadow"
-   },
-   {
-    "name": "Cursor spotlight",
-    "code": "radial-gradient(circle at var(--x) var(--y), …)"
-   }
-  ],
-  "related": [
-   "web/card",
-   "web/hover-card",
-   "web/easing"
-  ]
- },
- {
-  "slug": "web/lightbox",
-  "platform": "web",
-  "title": "Lightbox",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<dialog>"
-   },
-   {
-    "k": "CSS",
-    "v": "::backdrop"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"dialog\" aria-modal=\"true\""
-   },
-   {
-    "k": "JS libs",
-    "v": "PhotoSwipe · GLightbox"
-   }
-  ],
-  "anatomy": [],
-  "related": [
-   "web/scrim",
-   "web/dialog-drawer-sheet",
-   "web/masonry",
-   "web/carousel"
-  ]
- },
- {
-  "slug": "web/marquee",
-  "platform": "web",
-  "title": "Marquee",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "animation + @keyframes translateX"
-   },
-   {
-    "k": "HTML",
-    "v": "<marquee>"
-   },
-   {
-    "k": "React",
-    "v": "react-fast-marquee"
-   },
-   {
-    "k": "CSS",
-    "v": "animation-play-state: paused"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Edge fade",
-    "code": "mask-image: linear-gradient(…)"
-   }
-  ],
-  "related": [
-   "web/carousel",
-   "web/truncation",
-   "web/progress-indicators",
-   "web/easing",
-   "web/text-scramble",
-   "web/text-animations",
-   "web/number-animations",
-   "web/scroll-edge-fade"
-  ]
- },
- {
-  "slug": "web/masonry",
-  "platform": "web",
-  "title": "Masonry Layout (Pinterest Grid)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "columns"
-   },
-   {
-    "k": "CSS",
-    "v": "display: grid-lanes"
-   },
-   {
-    "k": "React",
-    "v": "react-masonry-css"
-   },
-   {
-    "k": "CSS",
-    "v": "break-inside: avoid"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Packed column",
-    "code": "columns / grid track"
-   }
-  ],
-  "related": [
-   "web/bento-grid",
-   "web/lightbox",
-   "web/card"
-  ]
- },
- {
-  "slug": "web/multi-select",
-  "platform": "web",
-  "title": "Multi-select",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<select multiple>"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-multiselectable=\"true\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"option\" aria-selected"
-   },
-   {
-    "k": "Material UI",
-    "v": "<Autocomplete multiple>"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Select mode=\"multiple\">"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "<Select.Root multiple>"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Transfer targetKeys>"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "TagsInput.ItemDeleteTrigger"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Selected-value summary",
-    "code": "Select.ValueText"
-   },
-   {
-    "name": "Option checkbox (selected-option indicator)",
-    "code": "role=\"option\" aria-selected=\"true\""
-   },
-   {
-    "name": "Selected token and its remove button",
-    "code": "TagsInput.Item / TagsInput.ItemDeleteTrigger"
-   },
-   {
-    "name": "Source and target lists",
-    "code": "<Transfer dataSource targetKeys>"
-   },
-   {
-    "name": "Transfer actions (move buttons)",
-    "code": "Transfer actions"
-   }
-  ],
-  "related": [
-   "web/combobox",
-   "web/switch-checkbox-radio",
-   "web/badge-chip-pill",
-   "macos/token-field",
-   "web/selection-toolbar"
-  ]
- },
- {
-  "slug": "web/number-animations",
-  "platform": "web",
-  "title": "Count-Up vs. Odometer vs. Flip Clock",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "font-variant-numeric: tabular-nums"
-   },
-   {
-    "k": "NumberFlow",
-    "v": "<NumberFlow value={1312} />"
-   },
-   {
-    "k": "CountUp.js",
-    "v": "new CountUp('total', 1312)"
-   },
-   {
-    "k": "Odometer",
-    "v": "class=\"odometer\""
-   },
-   {
-    "k": "FlipClock.js",
-    "v": "flipClock({ parent, face: counter(), theme: theme() })"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".contentTransition(.numericText())"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Digit window",
-    "code": "overflow: hidden"
-   },
-   {
-    "name": "Hinge line",
-    "code": "transform-origin"
-   }
-  ],
-  "related": [
-   "web/time-pickers",
-   "web/text-animations",
-   "web/text-scramble",
-   "web/marquee",
-   "web/easing",
-   "web/spring",
-   "web/scroll-effects",
-   "macos/stepper"
-  ]
- },
- {
-  "slug": "web/otp-input",
-  "platform": "web",
-  "title": "One-Time Code Input (OTP Input)",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "autocomplete=\"one-time-code\""
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "<InputOTP maxLength={6}>"
-   },
-   {
-    "k": "HTML",
-    "v": "inputmode=\"numeric\""
-   },
-   {
-    "k": "Radix",
-    "v": "OneTimePasswordField.Root"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Input.OTP length={6} />"
-   },
-   {
-    "k": "Mantine",
-    "v": "<PinInput length={6} oneTimeCode />"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Slot (digit box)",
-    "code": "<InputOTPSlot>"
-   },
-   {
-    "name": "Active slot",
-    "code": "isActive · hasFakeCaret"
-   },
-   {
-    "name": "Group separator",
-    "code": "<InputOTPSeparator>"
-   }
-  ],
-  "related": [
-   "web/form-field",
-   "web/sign-in-form",
-   "web/focus-ring-web",
-   "macos/insertion-caret",
-   "web/time-pickers"
-  ]
- },
- {
-  "slug": "web/pagination",
-  "platform": "web",
-  "title": "Pagination",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<nav aria-label=\"pagination\">"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-current=\"page\""
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "<Pagination />"
-   },
-   {
-    "k": "UIKit",
-    "v": "UIPageControl"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".tabViewStyle(.page)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Page-number links",
-    "code": "aria-current=\"page\""
-   },
-   {
-    "name": "Previous / next links",
-    "code": "<PaginationPrevious />"
-   },
-   {
-    "name": "Ellipsis (overflow indicator)",
-    "code": "<PaginationEllipsis />"
-   },
-   {
-    "name": "Page dots (page control)",
-    "code": "UIPageControl"
-   }
-  ],
-  "related": [
-   "web/carousel",
-   "web/tabs",
-   "web/truncation",
-   "web/steps",
-   "web/data-table"
-  ]
- },
- {
-  "slug": "web/parallax",
-  "platform": "web",
-  "title": "Parallax Scrolling",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "animation-timeline: scroll()"
-   },
-   {
-    "k": "CSS",
-    "v": "perspective + translateZ() + scale()"
-   },
-   {
-    "k": "Motion",
-    "v": "useScroll + useTransform"
-   },
-   {
-    "k": "GSAP",
-    "v": "ScrollTrigger { scrub: true }"
-   },
-   {
-    "k": "CSS",
-    "v": "background-attachment: fixed"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Background layer",
-    "code": "translateZ(-1px) scale(2)"
-   },
-   {
-    "name": "Foreground layer",
-    "code": "translateZ(0)"
-   }
-  ],
-  "related": [
-   "web/sticky-fixed",
-   "web/easing",
-   "web/spring",
-   "web/scroll-effects"
-  ]
- },
- {
-  "slug": "web/pie-donut-chart",
-  "platform": "web",
-  "title": "Pie Chart vs. Donut Chart",
-  "api": "",
-  "code": [
-   {
-    "k": "Swift Charts",
-    "v": "SectorMark"
-   },
-   {
-    "k": "Chart.js",
-    "v": "type: 'doughnut'"
-   },
-   {
-    "k": "Recharts",
-    "v": "<Pie innerRadius paddingAngle>"
-   },
-   {
-    "k": "Material UI",
-    "v": "<PieChart>"
-   },
-   {
-    "k": "CSS",
-    "v": "conic-gradient()"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Slice (sector)",
-    "code": "SectorMark"
-   },
-   {
-    "name": "Center label",
-    "code": ""
-   },
-   {
-    "name": "Slice gap (padding angle)",
-    "code": "paddingAngle"
-   },
-   {
-    "name": "Legend",
-    "code": ""
-   }
-  ],
-  "related": [
-   "web/progress-indicators",
-   "macos/level-indicator",
-   "web/data-table",
-   "web/bento-grid"
-  ]
- },
- {
-  "slug": "web/popover-dropdown-tooltip",
-  "platform": "web",
-  "title": "Popover vs. Dropdown Menu vs. Tooltip",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "popover"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"tooltip\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"menu\""
-   },
-   {
-    "k": "Radix",
-    "v": "Popover"
-   },
-   {
-    "k": "Radix",
-    "v": "DropdownMenu"
-   },
-   {
-    "k": "Radix",
-    "v": "Tooltip"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Overlay trigger",
-    "code": "popovertarget"
-   },
-   {
-    "name": "Menu selection highlight",
-    "code": "role=\"menuitem\""
-   },
-   {
-    "name": "Tooltip arrow",
-    "code": "Tooltip.Arrow"
-   }
-  ],
-  "related": [
-   "web/dialog-drawer-sheet",
-   "web/hover-card",
-   "macos/context-menu",
-   "macos/popover",
-   "web/date-picker",
-   "web/chat-bubble",
-   "web/waffle-menu",
-   "web/product-tour",
-   "web/cascading-menus",
-   "web/account-menu",
-   "web/selection-toolbar"
-  ]
- },
- {
-  "slug": "web/product-tour",
-  "platform": "web",
-  "title": "Product Tour (Coach Marks)",
-  "api": "",
-  "code": [
-   {
-    "k": "Ant Design",
-    "v": "<Tour>"
-   },
-   {
-    "k": "driver.js",
-    "v": "driver()"
-   },
-   {
-    "k": "react-joyride",
-    "v": "<Joyride>"
-   },
-   {
-    "k": "Shepherd",
-    "v": "new Shepherd.Tour()"
-   },
-   {
-    "k": "Intro.js",
-    "v": "introJs.tour()"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".popoverTip(_:arrowEdge:action:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Spotlight (cut-out)",
-    "code": "stagePadding, stageRadius (driver.js)"
-   },
-   {
-    "name": "Tour bubble",
-    "code": "steps[].popover (driver.js)"
-   },
-   {
-    "name": "Step counter",
-    "code": "showProgress (driver.js)"
-   },
-   {
-    "name": "Beacon",
-    "code": "CoachmarkBeacon (Carbon for IBM Products)"
-   }
-  ],
-  "related": [
-   "web/scrim",
-   "web/popover-dropdown-tooltip",
-   "web/steps",
-   "web/status-dot",
-   "web/dialog-drawer-sheet"
-  ]
- },
- {
-  "slug": "web/progress-indicators",
-  "platform": "web",
-  "title": "Progress Ring vs. Spinner vs. Progress Bar",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<progress>"
-   },
-   {
-    "k": "SwiftUI",
-    "v": "ProgressView"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"progressbar\""
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-valuenow"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Indeterminate spinner",
-    "code": "role=\"progressbar\""
-   },
-   {
-    "name": "Determinate progress ring",
-    "code": "aria-valuenow"
-   },
-   {
-    "name": "Linear progress bar",
-    "code": "<progress>"
-   },
-   {
-    "name": "Progress track",
-    "code": "<progress>"
-   },
-   {
-    "name": "Percentage label",
-    "code": "aria-valuenow"
-   }
-  ],
-  "related": [
-   "web/skeleton-spinner",
-   "web/marquee",
-   "web/steps",
-   "web/status-dot",
-   "web/timeline",
-   "web/pie-donut-chart"
-  ]
- },
- {
-  "slug": "web/resize-handle",
-  "platform": "web",
-  "title": "Resize Handle (Size Grip)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "resize"
-   },
-   {
-    "k": "CSS",
-    "v": "::-webkit-resizer"
-   },
-   {
-    "k": "HTML",
-    "v": "<textarea>"
-   },
-   {
-    "k": "CSS",
-    "v": "field-sizing: content"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Size grip",
-    "code": "::-webkit-resizer"
-   }
-  ],
-  "related": [
-   "web/form-field",
-   "web/drag-and-drop"
-  ]
- },
- {
-  "slug": "web/scrim",
-  "platform": "web",
-  "title": "Scrim (Backdrop / Overlay)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "::backdrop"
-   },
-   {
-    "k": "HTML",
-    "v": "<dialog>"
-   },
-   {
-    "k": "CSS",
-    "v": "backdrop-filter"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Dim layer",
-    "code": "::backdrop"
-   },
-   {
-    "name": "Backdrop blur",
-    "code": "backdrop-filter"
-   },
-   {
-    "name": "Light-dismiss area",
-    "code": "HTMLDialogElement.close()"
-   }
-  ],
-  "related": [
-   "web/dialog-drawer-sheet",
-   "web/popover-dropdown-tooltip",
-   "macos/vibrancy",
-   "web/lightbox",
-   "web/hamburger-menu",
-   "web/product-tour"
-  ]
- },
- {
-  "slug": "web/scroll-edge-fade",
-  "platform": "web",
-  "title": "Scroll-Edge Fade (Scroll Shadow)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "mask-image: linear-gradient(…)"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".scrollEdgeEffectStyle(.soft, for: .top)"
-   },
-   {
-    "k": "HeroUI",
-    "v": "<ScrollShadow>"
-   },
-   {
-    "k": "CSS",
-    "v": "background-attachment: local, scroll"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Edge fade (mask)",
-    "code": "mask-image: linear-gradient(…)"
-   },
-   {
-    "name": "Scroll shadow",
-    "code": "background-attachment: local, scroll"
-   }
-  ],
-  "related": [
-   "macos/scroll-view",
-   "web/marquee",
-   "web/truncation",
-   "web/scroll-effects"
-  ]
- },
- {
-  "slug": "web/scroll-effects",
-  "platform": "web",
-  "title": "Scroll Reveal vs. Stacking Cards vs. Hide-on-Scroll Header",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "animation-timeline: view()"
-   },
-   {
-    "k": "CSS",
-    "v": "position: sticky"
-   },
-   {
-    "k": "JavaScript",
-    "v": "IntersectionObserver"
-   },
-   {
-    "k": "Motion",
-    "v": "whileInView"
-   },
-   {
-    "k": "CSS",
-    "v": "@container scroll-state(scrolled: block-start)"
-   },
-   {
-    "k": "Headroom.js",
-    "v": "new Headroom(header).init()"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Entering block (scroll reveal)",
-    "code": "animation-range: entry"
-   },
-   {
-    "name": "Covering card (stacking cards)",
-    "code": "position: sticky; top"
-   },
-   {
-    "name": "Retracting header (hide-on-scroll header)",
-    "code": "transform: translateY(-100%)"
-   }
-  ],
-  "related": [
-   "web/parallax",
-   "web/sticky-fixed",
-   "web/scrollspy",
-   "web/header-navbar",
-   "web/number-animations",
-   "web/scroll-edge-fade"
-  ]
- },
- {
-  "slug": "web/scrollspy",
-  "platform": "web",
-  "title": "Scrollspy",
-  "api": "",
-  "code": [
-   {
-    "k": "Web API",
-    "v": "IntersectionObserver"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-current=\"location\""
-   },
-   {
-    "k": "Bootstrap",
-    "v": "bootstrap.ScrollSpy"
-   },
-   {
-    "k": "Bootstrap",
-    "v": "data-bs-spy=\"scroll\""
-   },
-   {
-    "k": "HTML",
-    "v": "<nav>"
-   },
-   {
-    "k": "Web API",
-    "v": "IntersectionObserver.rootMargin"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "On-this-page rail",
-    "code": "<nav>"
-   },
-   {
-    "name": "Current-section indicator",
-    "code": "aria-current=\"location\""
-   },
-   {
-    "name": "Section anchor target",
-    "code": "IntersectionObserver.observe()"
-   }
-  ],
-  "related": [
-   "web/tabs",
-   "web/sticky-fixed",
-   "web/breadcrumbs",
-   "web/scroll-effects"
-  ]
- },
- {
-  "slug": "web/selection-toolbar",
-  "platform": "web",
-  "title": "Bubble Menu vs. Bulk Action Bar",
-  "api": "",
-  "code": [
-   {
-    "k": "Tiptap",
-    "v": "<BubbleMenu editor={editor}>"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "<ActionBar.Root open={count > 0}>"
-   },
-   {
-    "k": "JavaScript",
-    "v": "Range.getBoundingClientRect()"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"toolbar\" + aria-pressed"
-   },
-   {
-    "k": "React Spectrum",
-    "v": "<ActionBar selectedItemCount={2} onClearSelection={…}>"
-   },
-   {
-    "k": "Carbon",
-    "v": "<TableBatchActions>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Pressed button",
-    "code": "aria-pressed"
-   },
-   {
-    "name": "Selection count",
-    "code": "selectedItemCount"
-   },
-   {
-    "name": "Clear button",
-    "code": "onClearSelection"
-   }
-  ],
-  "related": [
-   "web/popover-dropdown-tooltip",
-   "web/data-table",
-   "macos/context-menu",
-   "web/multi-select",
-   "web/toast",
-   "web/floating-pill-bar"
-  ]
- },
- {
-  "slug": "web/sign-in-form",
-  "platform": "web",
-  "title": "Sign-in Form",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "autocomplete=\"current-password\""
-   },
-   {
-    "k": "HTML",
-    "v": "autocomplete=\"username\""
-   },
-   {
-    "k": "HTML",
-    "v": "<input type=\"password\">"
-   },
-   {
-    "k": "HTML",
-    "v": "autocomplete=\"username webauthn\""
-   },
-   {
-    "k": "Web API",
-    "v": "navigator.credentials.get({ publicKey, mediation: \"conditional\" })"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Federated sign-in buttons",
-    "code": "\"Continue with Google\""
-   },
-   {
-    "name": "Sign-in method divider",
-    "code": "\"or\""
-   },
-   {
-    "name": "Password visibility toggle",
-    "code": "<button type=\"button\">"
-   }
-  ],
-  "related": [
-   "web/form-field",
-   "web/focus-ring-web",
-   "web/divider",
-   "web/otp-input"
-  ]
- },
- {
-  "slug": "web/skeleton-spinner",
-  "platform": "web",
-  "title": "Skeleton vs. Spinner",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "aria-busy=\"true\""
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Skeleton"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"status\""
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Skeleton block",
-    "code": "Skeleton"
-   },
-   {
-    "name": "Skeleton text line",
-    "code": "Skeleton"
-   },
-   {
-    "name": "Shimmer sweep",
-    "code": "@keyframes"
-   },
-   {
-    "name": "Spinner track and arc",
-    "code": "role=\"status\""
-   }
-  ],
-  "related": [
-   "web/empty-state",
-   "web/toast",
-   "web/focus-ring-web",
-   "web/text-scramble",
-   "web/card",
-   "web/text-animations"
-  ]
- },
- {
-  "slug": "web/spring",
-  "platform": "web",
-  "title": "Spring Animation",
-  "api": "",
-  "code": [
-   {
-    "k": "Motion",
-    "v": "transition={{ type: \"spring\", stiffness, damping }}"
-   },
-   {
-    "k": "CSS",
-    "v": "linear(…)"
-   },
-   {
-    "k": "React",
-    "v": "react-spring"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".spring(response:dampingFraction:)"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Overshoot",
-    "code": "damping"
-   }
-  ],
-  "related": [
-   "web/easing",
-   "web/toast",
-   "web/parallax",
-   "web/number-animations"
-  ]
- },
- {
-  "slug": "web/status-dot",
-  "platform": "web",
-  "title": "Status Dot (Presence Indicator)",
-  "api": "",
-  "code": [
-   {
-    "k": "Fluent UI",
-    "v": "<PresenceBadge status=\"available\" />"
-   },
-   {
-    "k": "Material UI",
-    "v": "<Badge variant=\"dot\">"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Badge status=\"success\" />"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Badge dot>"
-   },
-   {
-    "k": "Tailwind CSS",
-    "v": "animate-ping"
-   },
-   {
-    "k": "CSS",
-    "v": "border"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Status dot",
-    "code": "PresenceBadge"
-   },
-   {
-    "name": "Status state",
-    "code": "status=\"away\""
-   },
-   {
-    "name": "Ping halo",
-    "code": "animate-ping"
-   },
-   {
-    "name": "Separation ring",
-    "code": "border"
-   }
-  ],
-  "related": [
-   "web/badge-chip-pill",
-   "web/avatar-group",
-   "web/chat-bubble",
-   "web/progress-indicators",
-   "web/product-tour"
-  ]
- },
- {
-  "slug": "web/steps",
-  "platform": "web",
-  "title": "Steps",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "aria-current=\"step\""
-   },
-   {
-    "k": "HTML",
-    "v": "<ol>"
-   },
-   {
-    "k": "Material UI",
-    "v": "<Stepper activeStep={2}>"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Steps current={2} items={items} />"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "<Steps.Root step={2} count={4}>"
-   },
-   {
-    "k": "Material UI",
-    "v": "<StepConnector />"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Step indicator",
-    "code": "Steps.Indicator"
-   },
-   {
-    "name": "Step connector",
-    "code": "<StepConnector />"
-   },
-   {
-    "name": "Completed step",
-    "code": "Steps.Status"
-   },
-   {
-    "name": "Current step",
-    "code": "aria-current=\"step\""
-   },
-   {
-    "name": "Step label",
-    "code": "<StepLabel />"
-   }
-  ],
-  "related": [
-   "web/pagination",
-   "web/breadcrumbs",
-   "web/tabs",
-   "web/progress-indicators",
-   "macos/stepper",
-   "web/timeline",
-   "web/product-tour"
-  ]
- },
- {
-  "slug": "web/sticky-fixed",
-  "platform": "web",
-  "title": "Sticky vs. Fixed Positioning",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "position: sticky"
-   },
-   {
-    "k": "CSS",
-    "v": "position: fixed"
-   },
-   {
-    "k": "CSS",
-    "v": "top"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Sticky threshold",
-    "code": "top"
-   },
-   {
-    "name": "Sticky scroll container",
-    "code": "position: sticky"
-   }
-  ],
-  "related": [
-   "macos/toolbar",
-   "macos/sidebar",
-   "web/popover-dropdown-tooltip",
-   "web/header-navbar",
-   "web/parallax",
-   "web/scrollspy",
-   "web/floating-buttons",
-   "web/scroll-effects",
-   "web/floating-pill-bar"
-  ]
- },
- {
-  "slug": "web/switch-checkbox-radio",
-  "platform": "web",
-  "title": "Switch vs. Checkbox vs. Radio",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<input type=\"checkbox\" role=\"switch\">"
-   },
-   {
-    "k": "HTML",
-    "v": "<input type=\"checkbox\">"
-   },
-   {
-    "k": "HTML",
-    "v": "<input type=\"radio\">"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Switch"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Checkbox"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Switch thumb",
-    "code": "role=\"switch\""
-   },
-   {
-    "name": "Switch track",
-    "code": "role=\"switch\""
-   },
-   {
-    "name": "Checkbox checkmark",
-    "code": "<input type=\"checkbox\">"
-   },
-   {
-    "name": "Radio selection dot",
-    "code": "<input type=\"radio\">"
-   }
-  ],
-  "related": [
-   "web/toggle-group",
-   "web/badge-chip-pill",
-   "web/focus-ring-web",
-   "macos/segmented-control",
-   "web/multi-select",
-   "web/choice-cards"
-  ]
- },
- {
-  "slug": "web/tabs",
-  "platform": "web",
-  "title": "Tabs",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "role=\"tablist\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"tab\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"tabpanel\""
-   },
-   {
-    "k": "Radix",
-    "v": "Tabs"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Tab list",
-    "code": "role=\"tablist\""
-   },
-   {
-    "name": "Active-tab indicator",
-    "code": "aria-selected=\"true\""
-   },
-   {
-    "name": "Tab panel",
-    "code": "role=\"tabpanel\""
-   }
-  ],
-  "related": [
-   "web/accordion",
-   "web/toggle-group",
-   "macos/segmented-control",
-   "web/carousel",
-   "web/pagination",
-   "web/steps",
-   "web/scrollspy",
-   "web/bottom-navigation"
-  ]
- },
- {
-  "slug": "web/text-animations",
-  "platform": "web",
-  "title": "Typewriter vs. Rotating Words vs. Text Shimmer",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "background-clip: text"
-   },
-   {
-    "k": "CSS",
-    "v": "steps()"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "shimmer"
-   },
-   {
-    "k": "Magic UI",
-    "v": "<TypingAnimation>"
-   },
-   {
-    "k": "Magic UI",
-    "v": "<WordRotate>"
-   },
-   {
-    "k": "motion-primitives",
-    "v": "<TextShimmer>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Typing caret",
-    "code": "cursorStyle (Magic UI TypingAnimation)"
-   },
-   {
-    "name": "Incoming word",
-    "code": "<WordRotate> (Magic UI)"
-   },
-   {
-    "name": "Shine band",
-    "code": "background-clip: text"
-   }
-  ],
-  "related": [
-   "web/text-scramble",
-   "web/skeleton-spinner",
-   "web/marquee",
-   "macos/insertion-caret",
-   "web/number-animations"
-  ]
- },
- {
-  "slug": "web/text-scramble",
-  "platform": "web",
-  "title": "Text Scramble (Decode Effect)",
-  "api": "",
-  "code": [
-   {
-    "k": "GSAP",
-    "v": "ScrambleTextPlugin"
-   },
-   {
-    "k": "JS",
-    "v": "requestAnimationFrame + charset swap"
-   },
-   {
-    "k": "CSS",
-    "v": "font-variant-numeric: tabular-nums"
-   },
-   {
-    "k": "A11y",
-    "v": "aria-label + aria-hidden churn"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Glyph churn",
-    "code": "chars (ScrambleTextPlugin)"
-   }
-  ],
-  "related": [
-   "web/marquee",
-   "web/skeleton-spinner",
-   "web/text-animations",
-   "web/number-animations"
-  ]
- },
- {
-  "slug": "web/three-dots",
-  "platform": "web",
-  "title": "The Three Dots (Overflow Menu)",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<button>"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-haspopup=\"menu\""
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-expanded=\"true|false\""
-   },
-   {
-    "k": "CSS",
-    "v": "text-overflow: ellipsis"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Horizontal dots (meatballs / More)",
-    "code": "button[aria-haspopup=\"menu\"]"
-   },
-   {
-    "name": "Vertical dots (kebab menu)",
-    "code": "button[aria-haspopup=\"menu\"]"
-   },
-   {
-    "name": "Three lines (hamburger menu)",
-    "code": "button[aria-controls]"
-   },
-   {
-    "name": "Command ellipsis",
-    "code": "<button>Open…</button>"
-   }
-  ],
-  "related": [
-   "web/truncation",
-   "web/popover-dropdown-tooltip",
-   "web/dialog-drawer-sheet",
-   "macos/context-menu",
-   "web/scrim",
-   "web/hamburger-menu",
-   "web/chat-bubble",
-   "web/waffle-menu"
-  ]
- },
- {
-  "slug": "web/time-pickers",
-  "platform": "web",
-  "title": "Wheel Picker vs. Time Field vs. Clock Dial",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<input type=\"time\">"
-   },
-   {
-    "k": "UIKit",
-    "v": "UIDatePickerStyle.wheels"
-   },
-   {
-    "k": "SwiftUI",
-    "v": ".datePickerStyle(.wheel)"
-   },
-   {
-    "k": "Jetpack Compose",
-    "v": "TimePicker"
-   },
-   {
-    "k": "Material UI",
-    "v": "<TimeClock />"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSDatePicker.Style.clockAndCalendar"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Selection band",
-    "code": ""
-   },
-   {
-    "name": "Focused segment",
-    "code": "<input type=\"time\">"
-   },
-   {
-    "name": "Clock hand",
-    "code": "TimePicker (Jetpack Compose) · TimeClock (Material UI)"
-   }
-  ],
-  "related": [
-   "web/date-picker",
-   "macos/stepper",
-   "web/form-field",
-   "web/otp-input",
-   "web/number-animations"
-  ]
- },
- {
-  "slug": "web/timeline",
-  "platform": "web",
-  "title": "Timeline",
-  "api": "",
-  "code": [
-   {
-    "k": "Material UI",
-    "v": "<Timeline>"
-   },
-   {
-    "k": "HTML",
-    "v": "<ol>"
-   },
-   {
-    "k": "Ant Design",
-    "v": "<Timeline items={items} />"
-   },
-   {
-    "k": "Chakra UI",
-    "v": "<Timeline.Root>"
-   },
-   {
-    "k": "HTML",
-    "v": "<time datetime=\"2026-09-20\">"
-   },
-   {
-    "k": "Material UI",
-    "v": "<TimelineOppositeContent>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Timeline dot",
-    "code": "<TimelineDot />"
-   },
-   {
-    "name": "Timeline connector",
-    "code": "<TimelineConnector />"
-   },
-   {
-    "name": "Opposite content",
-    "code": "<TimelineOppositeContent>"
-   },
-   {
-    "name": "In-progress item",
-    "code": "loading: true"
-   }
-  ],
-  "related": [
-   "web/steps",
-   "web/progress-indicators",
-   "web/card"
-  ]
- },
- {
-  "slug": "web/toast",
-  "platform": "web",
-  "title": "Toast (Snackbar)",
-  "api": "",
-  "code": [
-   {
-    "k": "ARIA",
-    "v": "role=\"status\""
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "Toaster"
-   },
-   {
-    "k": "Sonner",
-    "v": "toast()"
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-live=\"polite\""
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Toast viewport",
-    "code": "Toaster"
-   },
-   {
-    "name": "Status message",
-    "code": "role=\"status\""
-   },
-   {
-    "name": "Toast action",
-    "code": "ToastAction"
-   }
-  ],
-  "related": [
-   "web/scrim",
-   "web/empty-state",
-   "web/popover-dropdown-tooltip",
-   "web/spring",
-   "web/alert-callout-banner",
-   "web/chat-bubble",
-   "web/selection-toolbar"
-  ]
- },
- {
-  "slug": "web/toggle-group",
-  "platform": "web",
-  "title": "Toggle Group (Segmented Control)",
-  "api": "",
-  "code": [
-   {
-    "k": "Radix",
-    "v": "ToggleGroup"
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"radiogroup\""
-   },
-   {
-    "k": "ARIA",
-    "v": "role=\"radio\""
-   },
-   {
-    "k": "ARIA",
-    "v": "aria-checked"
-   },
-   {
-    "k": "shadcn/ui",
-    "v": "ToggleGroup"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Selected toggle",
-    "code": "aria-checked"
-   },
-   {
-    "name": "Segment divider",
-    "code": "ToggleGroup"
-   }
-  ],
-  "related": [
-   "web/tabs",
-   "web/switch-checkbox-radio",
-   "macos/segmented-control",
-   "web/badge-chip-pill",
-   "web/choice-cards"
-  ]
- },
- {
-  "slug": "web/truncation",
-  "platform": "web",
-  "title": "Truncation (Ellipsis & Line Clamp)",
-  "api": "",
-  "code": [
-   {
-    "k": "CSS",
-    "v": "text-overflow: ellipsis"
-   },
-   {
-    "k": "CSS",
-    "v": "-webkit-line-clamp"
-   },
-   {
-    "k": "CSS",
-    "v": "white-space: nowrap"
-   },
-   {
-    "k": "AppKit",
-    "v": "NSLineBreakMode.byTruncatingMiddle"
-   },
-   {
-    "k": "CSS",
-    "v": "mask-image"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "End ellipsis",
-    "code": "text-overflow: ellipsis"
-   },
-   {
-    "name": "Line clamp",
-    "code": "-webkit-line-clamp"
-   },
-   {
-    "name": "Middle truncation",
-    "code": "NSLineBreakMode.byTruncatingMiddle"
-   },
-   {
-    "name": "Fade-out (soft truncation)",
-    "code": "mask-image"
-   }
-  ],
-  "related": [
-   "web/three-dots",
-   "web/breadcrumbs",
-   "web/marquee",
-   "web/pagination",
-   "web/scroll-edge-fade"
-  ]
- },
- {
-  "slug": "web/waffle-menu",
-  "platform": "web",
-  "title": "Waffle Menu (App Launcher)",
-  "api": "",
-  "code": [
-   {
-    "k": "HTML",
-    "v": "<button aria-expanded aria-controls>"
-   },
-   {
-    "k": "HTML",
-    "v": "<div popover>"
-   },
-   {
-    "k": "Material Symbols",
-    "v": "apps"
-   },
-   {
-    "k": "Fluent UI",
-    "v": "WaffleIcon"
-   },
-   {
-    "k": "Atlassian",
-    "v": "<AppSwitcher>"
-   }
-  ],
-  "anatomy": [
-   {
-    "name": "Waffle button (nine dots)",
-    "code": "<button aria-expanded>"
-   },
-   {
-    "name": "App panel (launcher)",
-    "code": "<div popover>"
-   }
-  ],
-  "related": [
-   "web/three-dots",
-   "web/hamburger-menu",
-   "web/popover-dropdown-tooltip",
-   "web/header-navbar",
-   "web/bento-grid",
-   "web/account-menu"
-  ]
- }
+  {
+    "slug": "macos/alert",
+    "platform": "macos",
+    "title": "Alert",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSAlert"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".alert(_:isPresented:actions:message:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSAlert.messageText"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSAlert.informativeText"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSAlert.showsSuppressionButton"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSAlert.addButton(withTitle:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSAlert.alertStyle"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSAlert.beginSheetModal(for:completionHandler:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Badged app icon",
+        "code": "NSAlert.icon"
+      },
+      {
+        "name": "Message text",
+        "code": "NSAlert.messageText"
+      },
+      {
+        "name": "Informative text",
+        "code": "NSAlert.informativeText"
+      },
+      {
+        "name": "Suppression checkbox",
+        "code": "NSAlert.showsSuppressionButton"
+      },
+      {
+        "name": "Default button",
+        "code": "NSAlert.addButton(withTitle:)"
+      }
+    ],
+    "related": [
+      "macos/sheet",
+      "macos/save-panel",
+      "macos/panel",
+      "web/dialog-drawer-sheet",
+      "web/alert-callout-banner"
+    ]
+  },
+  {
+    "slug": "macos/color-well",
+    "platform": "macos",
+    "title": "Color Well",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSColorWell"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "ColorPicker"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSColorWell.colorWellStyle"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSColorWell.color"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSColorSampler"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSColorWell.supportsAlpha"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Color swatch",
+        "code": "NSColorWell.color"
+      },
+      {
+        "name": "Color-panel button",
+        "code": "NSColorWell.Style.expanded"
+      },
+      {
+        "name": "Quick color popover",
+        "code": "NSColorWell.colorWellStyle"
+      },
+      {
+        "name": "Eyedropper (color sampler)",
+        "code": "NSColorSampler"
+      }
+    ],
+    "related": [
+      "macos/popover",
+      "macos/popup-pulldown-combo",
+      "macos/panel"
+    ]
+  },
+  {
+    "slug": "macos/column-view",
+    "platform": "macos",
+    "title": "Column View (Browser)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSBrowser"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSBrowserCell"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "NavigationSplitView"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Path column",
+        "code": "NSBrowser"
+      },
+      {
+        "name": "Branch indicator",
+        "code": "NSBrowserCell.isLeaf"
+      },
+      {
+        "name": "Selected path",
+        "code": "NSBrowser.path()"
+      }
+    ],
+    "related": [
+      "macos/outline-view",
+      "macos/sidebar",
+      "macos/scroll-view",
+      "macos/disclosure-triangle",
+      "web/data-table",
+      "macos/path-bar"
+    ]
+  },
+  {
+    "slug": "macos/combo-button",
+    "platform": "macos",
+    "title": "Combo Button",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSComboButton"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSComboButton.Style.split"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Button + Menu"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Primary action region",
+        "code": "NSComboButton.action"
+      },
+      {
+        "name": "Menu disclosure region",
+        "code": "NSComboButton.menu"
+      },
+      {
+        "name": "Split divider",
+        "code": "NSComboButton.Style.split"
+      }
+    ],
+    "related": [
+      "macos/popup-pulldown-combo",
+      "macos/toolbar",
+      "macos/context-menu"
+    ]
+  },
+  {
+    "slug": "macos/context-menu",
+    "platform": "macos",
+    "title": "Context Menu",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSMenu"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.contextMenu(menuItems:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSView.menu"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSMenuItem"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Selection highlight",
+        "code": "NSMenuItem"
+      },
+      {
+        "name": "Separator item",
+        "code": "NSMenuItem.separator()"
+      },
+      {
+        "name": "Key equivalent",
+        "code": "NSMenuItem.keyEquivalent"
+      },
+      {
+        "name": "Submenu indicator",
+        "code": "NSMenuItem.submenu"
+      }
+    ],
+    "related": [
+      "macos/popover",
+      "macos/popup-pulldown-combo",
+      "macos/menu-bar-extra",
+      "macos/focus-ring",
+      "web/cascading-menus",
+      "macos/dock",
+      "web/selection-toolbar"
+    ]
+  },
+  {
+    "slug": "macos/disclosure-triangle",
+    "platform": "macos",
+    "title": "Disclosure Triangle",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSOutlineView"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "DisclosureGroup"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSButton.BezelStyle.disclosure"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Disclosure indicator",
+        "code": "NSButton.BezelStyle.disclosure"
+      },
+      {
+        "name": "Collapsed state",
+        "code": "DisclosureGroup(isExpanded:content:label:)"
+      },
+      {
+        "name": "Expanded state",
+        "code": "DisclosureGroup(isExpanded:content:label:)"
+      }
+    ],
+    "related": [
+      "macos/sidebar",
+      "web/accordion",
+      "macos/context-menu"
+    ]
+  },
+  {
+    "slug": "macos/dock-badge",
+    "platform": "macos",
+    "title": "Dock Badge",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSDockTile.badgeLabel"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplication.dockTile"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplication.requestUserAttention(_:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplication.RequestUserAttentionType"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Badge label",
+        "code": "NSDockTile.badgeLabel"
+      },
+      {
+        "name": "Attention bounce",
+        "code": "NSApplication.requestUserAttention(_:)"
+      }
+    ],
+    "related": [
+      "macos/dock",
+      "web/badge-chip-pill",
+      "macos/menu-bar-extra",
+      "web/toast"
+    ]
+  },
+  {
+    "slug": "macos/dock",
+    "platform": "macos",
+    "title": "Dock",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSDockTile"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplication.dockTile"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplicationDelegate.applicationDockMenu(_:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplication.ActivationPolicy.accessory"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Open-app indicator (the dot)",
+        "code": ""
+      },
+      {
+        "name": "Divider (separator line)",
+        "code": ""
+      },
+      {
+        "name": "Recent apps section",
+        "code": ""
+      },
+      {
+        "name": "Stack (folder in the Dock)",
+        "code": ""
+      }
+    ],
+    "related": [
+      "macos/dock-badge",
+      "macos/menu-bar",
+      "macos/context-menu",
+      "macos/traffic-lights",
+      "macos/menu-bar-extra"
+    ]
+  },
+  {
+    "slug": "macos/focus-ring",
+    "platform": "macos",
+    "title": "Focus Ring",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSView.focusRingType"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.makeFirstResponder(_:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSFocusRingType"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.focusable(_:)"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "FocusState"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "First responder",
+        "code": "NSWindow.firstResponder"
+      }
+    ],
+    "related": [
+      "macos/segmented-control",
+      "macos/stepper",
+      "macos/traffic-lights",
+      "web/focus-ring-web"
+    ]
+  },
+  {
+    "slug": "macos/insertion-caret",
+    "platform": "macos",
+    "title": "Insertion Caret (Insertion Point)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSTextView.insertionPointColor"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTextView.selectedRange"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTextView.drawInsertionPoint(in:color:turnedOn:)"
+      },
+      {
+        "k": "CSS",
+        "v": "caret-color"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Insertion caret",
+        "code": "NSTextView.insertionPointColor"
+      }
+    ],
+    "related": [
+      "macos/pointer",
+      "web/text-animations",
+      "web/otp-input"
+    ]
+  },
+  {
+    "slug": "macos/inspector",
+    "platform": "macos",
+    "title": "Inspector",
+    "api": "",
+    "code": [
+      {
+        "k": "SwiftUI",
+        "v": "View.inspector(isPresented:content:)"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.inspectorColumnWidth(min:ideal:max:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSplitViewController"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSplitViewItem"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Inspector column",
+        "code": "View.inspector(isPresented:content:)"
+      },
+      {
+        "name": "Inspector section disclosure",
+        "code": "DisclosureGroup"
+      },
+      {
+        "name": "Inspector column divider",
+        "code": "NSSplitViewItem"
+      }
+    ],
+    "related": [
+      "macos/sidebar",
+      "macos/toolbar",
+      "macos/vibrancy",
+      "macos/disclosure-triangle"
+    ]
+  },
+  {
+    "slug": "macos/level-indicator",
+    "platform": "macos",
+    "title": "Level Indicator",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSLevelIndicator"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSLevelIndicator.Style"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Gauge"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Filled level",
+        "code": "NSLevelIndicator.doubleValue"
+      },
+      {
+        "name": "Warning threshold",
+        "code": "NSLevelIndicator.warningValue"
+      },
+      {
+        "name": "Critical threshold",
+        "code": "NSLevelIndicator.criticalValue"
+      },
+      {
+        "name": "Rating symbol",
+        "code": "NSLevelIndicator.Style.rating"
+      }
+    ],
+    "related": [
+      "macos/segmented-control",
+      "macos/focus-ring",
+      "web/badge-chip-pill",
+      "web/pie-donut-chart"
+    ]
+  },
+  {
+    "slug": "macos/menu-bar-extra",
+    "platform": "macos",
+    "title": "Menu Bar Extra (Status Item)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSStatusItem"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "MenuBarExtra"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSStatusBar.system.statusItem(withLength:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSStatusBarButton.isHighlighted"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Template icon",
+        "code": "NSImage.isTemplate"
+      },
+      {
+        "name": "Highlighted state",
+        "code": "NSStatusBarButton.isHighlighted"
+      },
+      {
+        "name": "Attached menu or popover",
+        "code": "NSStatusItem.menu"
+      }
+    ],
+    "related": [
+      "macos/popover",
+      "macos/context-menu",
+      "macos/vibrancy",
+      "macos/dock"
+    ]
+  },
+  {
+    "slug": "macos/menu-bar",
+    "platform": "macos",
+    "title": "Menu Bar",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSApp.mainMenu"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSStatusBar.system"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "MenuBarExtra"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "App menus (main menu)",
+        "code": "NSApp.mainMenu"
+      },
+      {
+        "name": "Menu bar extra (status item)",
+        "code": "NSStatusItem"
+      },
+      {
+        "name": "Template icon",
+        "code": "NSImage.isTemplate"
+      },
+      {
+        "name": "Highlighted state",
+        "code": "NSStatusBarButton.isHighlighted"
+      },
+      {
+        "name": "Menu",
+        "code": "NSMenu"
+      },
+      {
+        "name": "Selection highlight (menu item)",
+        "code": "NSMenuItem"
+      },
+      {
+        "name": "Separator item",
+        "code": "NSMenuItem.separator()"
+      },
+      {
+        "name": "Key equivalent",
+        "code": "NSMenuItem.keyEquivalent"
+      }
+    ],
+    "related": [
+      "macos/menu-bar-extra",
+      "macos/context-menu",
+      "macos/vibrancy",
+      "web/header-navbar",
+      "macos/dock"
+    ]
+  },
+  {
+    "slug": "macos/outline-view",
+    "platform": "macos",
+    "title": "Outline View",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSOutlineView"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "OutlineGroup"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "List"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Disclosure triangle",
+        "code": "NSOutlineView"
+      },
+      {
+        "name": "Indentation level",
+        "code": "NSOutlineView.level(forItem:)"
+      },
+      {
+        "name": "Row selection highlight",
+        "code": "NSTableRowView.isSelected"
+      }
+    ],
+    "related": [
+      "macos/disclosure-triangle",
+      "macos/sidebar",
+      "macos/column-view",
+      "macos/scroll-view",
+      "web/data-table"
+    ]
+  },
+  {
+    "slug": "macos/panel",
+    "platform": "macos",
+    "title": "Panel (Floating Window / HUD)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSPanel"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.StyleMask.nonactivatingPanel"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.StyleMask.hudWindow"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.Level.floating"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPanel.becomesKeyOnlyIfNeeded"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Floating window level",
+        "code": "NSWindow.Level.floating"
+      },
+      {
+        "name": "HUD chrome",
+        "code": "NSWindow.StyleMask.hudWindow"
+      }
+    ],
+    "related": [
+      "macos/sheet",
+      "macos/popover",
+      "macos/vibrancy",
+      "web/command-palette"
+    ]
+  },
+  {
+    "slug": "macos/path-bar",
+    "platform": "macos",
+    "title": "Path Bar vs. Status Bar",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSPathControl"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.setContentBorderThickness(_:for:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPathControl.Style.standard"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPathControlItem"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".safeAreaInset(edge: .bottom)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Path bar",
+        "code": "NSPathControl"
+      },
+      {
+        "name": "Path item",
+        "code": "NSPathControlItem"
+      },
+      {
+        "name": "Status bar",
+        "code": "NSWindow.setContentBorderThickness(_:for:)"
+      }
+    ],
+    "related": [
+      "web/breadcrumbs",
+      "macos/window",
+      "macos/column-view",
+      "macos/toolbar"
+    ]
+  },
+  {
+    "slug": "macos/pointer",
+    "platform": "macos",
+    "title": "Pointer (Cursor)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSCursor"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSCursor.iBeam"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSView.addCursorRect(_:cursor:)"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.pointerStyle(_:)"
+      },
+      {
+        "k": "CSS",
+        "v": "cursor: text"
+      }
+    ],
+    "anatomy": [],
+    "related": [
+      "macos/insertion-caret",
+      "macos/search-field",
+      "macos/context-menu",
+      "macos/split-view",
+      "macos/focus-ring"
+    ]
+  },
+  {
+    "slug": "macos/popover",
+    "platform": "macos",
+    "title": "Popover",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSPopover"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPopover.show(relativeTo:of:preferredEdge:)"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.popover(isPresented:attachmentAnchor:arrowEdge:content:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPopover.Behavior"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Anchor arrow",
+        "code": "NSPopover.show(relativeTo:of:preferredEdge:)"
+      },
+      {
+        "name": "Positioning rect",
+        "code": "NSPopover.show(relativeTo:of:preferredEdge:)"
+      }
+    ],
+    "related": [
+      "macos/menu-bar-extra",
+      "macos/context-menu",
+      "macos/vibrancy",
+      "web/popover-dropdown-tooltip"
+    ]
+  },
+  {
+    "slug": "macos/popup-pulldown-combo",
+    "platform": "macos",
+    "title": "Pop-Up Button vs. Pull-Down Button vs. Combo Box",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSPopUpButton"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSComboBox"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPopUpButton.pullsDown"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Picker"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Current-value label",
+        "code": "NSPopUpButton.titleOfSelectedItem"
+      },
+      {
+        "name": "Pull-down indicator",
+        "code": "NSPopUpButton.pullsDown"
+      },
+      {
+        "name": "Editable value field",
+        "code": "NSComboBox"
+      },
+      {
+        "name": "Selected-item checkmark",
+        "code": "NSMenuItem.state"
+      }
+    ],
+    "related": [
+      "macos/context-menu",
+      "web/combobox",
+      "macos/segmented-control",
+      "web/popover-dropdown-tooltip",
+      "macos/rule-editor"
+    ]
+  },
+  {
+    "slug": "macos/rule-editor",
+    "platform": "macos",
+    "title": "Rule Editor (Predicate Editor)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSPredicateEditor"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSRuleEditor"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSPredicateEditorRowTemplate"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSRuleEditor.NestingMode.compound"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "NSViewRepresentable"
+      },
+      {
+        "k": "react-querybuilder",
+        "v": "<QueryBuilder>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Compound row (All / Any of the following)",
+        "code": "NSRuleEditor.RowType.compound"
+      },
+      {
+        "name": "Add and remove buttons (− +)",
+        "code": "NSRuleEditor.addRow(_:)"
+      },
+      {
+        "name": "Criteria row (condition)",
+        "code": "NSPredicateEditorRowTemplate"
+      },
+      {
+        "name": "Nested rows (indented group)",
+        "code": "NSRuleEditor.NestingMode.compound"
+      }
+    ],
+    "related": [
+      "macos/popup-pulldown-combo",
+      "macos/sheet",
+      "macos/search-field",
+      "web/data-table"
+    ]
+  },
+  {
+    "slug": "macos/save-panel",
+    "platform": "macos",
+    "title": "Save Panel",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSSavePanel"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.fileExporter(isPresented:document:contentType:defaultFilename:onCompletion:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSavePanel.beginSheetModal(for:completionHandler:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Name field",
+        "code": "NSSavePanel.nameFieldStringValue"
+      },
+      {
+        "name": "Disclosure expansion button",
+        "code": "NSSavePanel.isExpanded"
+      },
+      {
+        "name": "Format pop-up",
+        "code": "NSSavePanel.allowedContentTypes"
+      }
+    ],
+    "related": [
+      "macos/sheet",
+      "macos/sidebar",
+      "macos/disclosure-triangle",
+      "macos/popup-pulldown-combo"
+    ]
+  },
+  {
+    "slug": "macos/scroll-view",
+    "platform": "macos",
+    "title": "Scroll View (Scroller)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSScrollView"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSScroller"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "ScrollView"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSClipView"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Scroller",
+        "code": "NSScroller"
+      },
+      {
+        "name": "Scroller knob (thumb)",
+        "code": "NSScroller.knobProportion"
+      },
+      {
+        "name": "Knob slot (track)",
+        "code": "NSScroller.drawKnobSlot(in:highlight:)"
+      },
+      {
+        "name": "Overlay vs. legacy scroller",
+        "code": "NSScroller.Style"
+      }
+    ],
+    "related": [
+      "macos/sidebar",
+      "macos/outline-view",
+      "macos/column-view",
+      "web/scroll-edge-fade"
+    ]
+  },
+  {
+    "slug": "macos/search-field",
+    "platform": "macos",
+    "title": "Search Field",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSSearchField"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.searchable(text:placement:prompt:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSearchFieldCell"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Search button",
+        "code": "NSSearchFieldCell.searchButtonCell"
+      },
+      {
+        "name": "Cancel button",
+        "code": "NSSearchFieldCell.cancelButtonCell"
+      },
+      {
+        "name": "Recent-searches menu",
+        "code": "NSSearchFieldCell.searchMenuTemplate"
+      }
+    ],
+    "related": [
+      "macos/toolbar",
+      "macos/combo-button",
+      "macos/popup-pulldown-combo",
+      "macos/rule-editor"
+    ]
+  },
+  {
+    "slug": "macos/segmented-control",
+    "platform": "macos",
+    "title": "Segmented Control",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSSegmentedControl"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "PickerStyle.segmented"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSegmentedControl.trackingMode"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.pickerStyle(_:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Selected segment",
+        "code": "NSSegmentedControl.selectedSegment"
+      },
+      {
+        "name": "Segment divider",
+        "code": "NSSegmentedControl"
+      }
+    ],
+    "related": [
+      "macos/toolbar",
+      "web/tabs",
+      "web/toggle-group",
+      "macos/focus-ring",
+      "web/choice-cards"
+    ]
+  },
+  {
+    "slug": "macos/sheet",
+    "platform": "macos",
+    "title": "Sheet",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSWindow.beginSheet(_:completionHandler:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.endSheet(_:returnCode:)"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.sheet(isPresented:onDismiss:content:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSApplication.runModal(for:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Dimming layer",
+        "code": "View.sheet(isPresented:content:)"
+      }
+    ],
+    "related": [
+      "macos/alert",
+      "macos/panel",
+      "web/scrim",
+      "web/dialog-drawer-sheet",
+      "macos/focus-ring",
+      "macos/rule-editor"
+    ]
+  },
+  {
+    "slug": "macos/sidebar",
+    "platform": "macos",
+    "title": "Sidebar (Source List)",
+    "api": "",
+    "code": [
+      {
+        "k": "SwiftUI",
+        "v": "NavigationSplitView"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSplitViewController"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSplitViewItem(sidebarWithViewController:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTableView.Style.sourceList"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "ListStyle.sidebar"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Source-list style",
+        "code": "NSTableView.Style.sourceList"
+      },
+      {
+        "name": "Section header",
+        "code": "NSOutlineViewDelegate.outlineView(_:isGroupItem:)"
+      },
+      {
+        "name": "Selection pill",
+        "code": "NSTableRowView.isSelected"
+      },
+      {
+        "name": "Sidebar toggle toolbar button",
+        "code": "NSSplitViewController.toggleSidebar(_:)"
+      }
+    ],
+    "related": [
+      "macos/inspector",
+      "macos/toolbar",
+      "macos/vibrancy",
+      "macos/disclosure-triangle"
+    ]
+  },
+  {
+    "slug": "macos/slider",
+    "platform": "macos",
+    "title": "Slider",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSSlider"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Slider(value:in:step:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSlider.numberOfTickMarks"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSlider.allowsTickMarkValuesOnly"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSlider.tickMarkPosition"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSlider.isContinuous"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Knob (thumb)",
+        "code": "NSSlider.knobThickness"
+      },
+      {
+        "name": "Filled track",
+        "code": "Slider + .tint"
+      },
+      {
+        "name": "Track",
+        "code": "NSSlider.SliderType.linear"
+      },
+      {
+        "name": "Tick marks",
+        "code": "NSSlider.numberOfTickMarks"
+      }
+    ],
+    "related": [
+      "macos/stepper",
+      "macos/level-indicator",
+      "macos/segmented-control",
+      "web/comparison-slider"
+    ]
+  },
+  {
+    "slug": "macos/split-view",
+    "platform": "macos",
+    "title": "Split View",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSSplitView"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSplitViewItem"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "NavigationSplitView"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSSplitViewController"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Pane (split-view item)",
+        "code": "NSSplitViewItem"
+      },
+      {
+        "name": "Split-view divider (splitter)",
+        "code": "NSSplitView.dividerThickness"
+      },
+      {
+        "name": "Sidebar collapse behavior",
+        "code": "NSSplitViewItem.collapseBehavior"
+      },
+      {
+        "name": "Tracking separator toolbar item",
+        "code": "NSTrackingSeparatorToolbarItem"
+      }
+    ],
+    "related": [
+      "macos/sidebar",
+      "macos/inspector",
+      "macos/toolbar",
+      "macos/window",
+      "web/comparison-slider"
+    ]
+  },
+  {
+    "slug": "macos/stepper",
+    "platform": "macos",
+    "title": "Stepper",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSStepper"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Stepper"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSStepper.increment"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSStepper.minValue"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSStepper.maxValue"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Increment button",
+        "code": "NSStepper.increment"
+      },
+      {
+        "name": "Decrement button",
+        "code": "NSStepper.increment"
+      }
+    ],
+    "related": [
+      "macos/slider",
+      "macos/focus-ring",
+      "macos/segmented-control",
+      "macos/popup-pulldown-combo",
+      "web/steps",
+      "web/time-pickers",
+      "web/number-animations"
+    ]
+  },
+  {
+    "slug": "macos/token-field",
+    "platform": "macos",
+    "title": "Token Field",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSTokenField"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTokenField.TokenStyle"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTokenFieldDelegate"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Token capsule",
+        "code": "NSTokenField.TokenStyle"
+      },
+      {
+        "name": "Selected token",
+        "code": "NSTokenField"
+      }
+    ],
+    "related": [
+      "macos/search-field",
+      "macos/popup-pulldown-combo",
+      "web/badge-chip-pill",
+      "web/multi-select"
+    ]
+  },
+  {
+    "slug": "macos/toolbar",
+    "platform": "macos",
+    "title": "Toolbar (Unified Title Bar)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSToolbar"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSToolbarItem"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.ToolbarStyle.unified"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.titlebarSeparatorStyle"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "View.toolbar(content:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Toolbar item",
+        "code": "NSToolbarItem"
+      },
+      {
+        "name": "Toolbar item label",
+        "code": "NSToolbarItem.label"
+      },
+      {
+        "name": "Overflow chevron",
+        "code": "NSToolbarItem.visibilityPriority"
+      },
+      {
+        "name": "Title-bar separator styles",
+        "code": "NSWindow.titlebarSeparatorStyle"
+      }
+    ],
+    "related": [
+      "macos/traffic-lights",
+      "macos/sidebar",
+      "macos/segmented-control",
+      "macos/inspector",
+      "macos/path-bar"
+    ]
+  },
+  {
+    "slug": "macos/traffic-lights",
+    "platform": "macos",
+    "title": "Traffic Lights (Window Controls)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSWindow.standardWindowButton(_:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.ButtonType"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindow.toggleFullScreen(_:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Close button",
+        "code": "NSWindow.ButtonType.closeButton"
+      },
+      {
+        "name": "Minimize button",
+        "code": "NSWindow.ButtonType.miniaturizeButton"
+      },
+      {
+        "name": "Zoom / full-screen button",
+        "code": "NSWindow.ButtonType.zoomButton"
+      },
+      {
+        "name": "Dirty-document dot",
+        "code": "NSWindow.isDocumentEdited"
+      }
+    ],
+    "related": [
+      "macos/toolbar",
+      "macos/focus-ring",
+      "macos/panel",
+      "macos/dock"
+    ]
+  },
+  {
+    "slug": "macos/vibrancy",
+    "platform": "macos",
+    "title": "Visual Effect Material (Vibrancy)",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSVisualEffectView"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSVisualEffectView.Material"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSVisualEffectView.BlendingMode"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Material"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Material layer",
+        "code": "NSVisualEffectView.Material"
+      },
+      {
+        "name": "Vibrant foreground",
+        "code": "NSVisualEffectView.allowsVibrancy"
+      }
+    ],
+    "related": [
+      "macos/sidebar",
+      "macos/panel",
+      "macos/popover",
+      "macos/menu-bar-extra"
+    ]
+  },
+  {
+    "slug": "macos/window",
+    "platform": "macos",
+    "title": "Mac Window",
+    "api": "",
+    "code": [
+      {
+        "k": "AppKit",
+        "v": "NSWindow"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "WindowGroup"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Window"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSWindowController"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Title bar",
+        "code": "NSWindow.titleVisibility"
+      },
+      {
+        "name": "Window drag region",
+        "code": "NSWindow.isMovableByWindowBackground"
+      },
+      {
+        "name": "Window title",
+        "code": "NSWindow.title"
+      },
+      {
+        "name": "Unified toolbar",
+        "code": "NSWindow.ToolbarStyle.unified"
+      },
+      {
+        "name": "Toolbar item",
+        "code": "NSToolbarItem"
+      },
+      {
+        "name": "Title-bar accessory",
+        "code": "NSTitlebarAccessoryViewController"
+      },
+      {
+        "name": "Title-bar separator",
+        "code": "NSWindow.titlebarSeparatorStyle"
+      },
+      {
+        "name": "Window tabs",
+        "code": "NSWindowTabGroup"
+      },
+      {
+        "name": "Resize edge / corner",
+        "code": "NSWindow.StyleMask.resizable"
+      }
+    ],
+    "related": [
+      "macos/traffic-lights",
+      "macos/toolbar",
+      "macos/split-view",
+      "macos/sidebar",
+      "macos/path-bar"
+    ]
+  },
+  {
+    "slug": "web/accordion",
+    "platform": "web",
+    "title": "Accordion (Disclosure)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<details>"
+      },
+      {
+        "k": "HTML",
+        "v": "<summary>"
+      },
+      {
+        "k": "HTML",
+        "v": "name"
+      },
+      {
+        "k": "Radix",
+        "v": "Accordion"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Disclosure trigger",
+        "code": "<summary>"
+      },
+      {
+        "name": "Disclosure indicator",
+        "code": "<summary>::marker"
+      },
+      {
+        "name": "Disclosure panel",
+        "code": "<details>"
+      }
+    ],
+    "related": [
+      "web/tabs",
+      "macos/disclosure-triangle",
+      "macos/sidebar"
+    ]
+  },
+  {
+    "slug": "web/account-menu",
+    "platform": "web",
+    "title": "Account Menu (User Menu)",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "<button aria-haspopup=\"menu\" aria-expanded>"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"menu\""
+      },
+      {
+        "k": "Radix",
+        "v": "<DropdownMenu.Content align=\"end\">"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "<DropdownMenuLabel>"
+      },
+      {
+        "k": "Material UI",
+        "v": "<Menu> + <Avatar>"
+      },
+      {
+        "k": "Clerk",
+        "v": "<UserButton />"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Avatar button",
+        "code": "<button aria-haspopup=\"menu\">"
+      },
+      {
+        "name": "Menu panel",
+        "code": "role=\"menu\""
+      },
+      {
+        "name": "Identity block",
+        "code": "<DropdownMenuLabel>"
+      }
+    ],
+    "related": [
+      "web/avatar-group",
+      "web/popover-dropdown-tooltip",
+      "web/hover-card",
+      "web/header-navbar",
+      "web/waffle-menu"
+    ]
+  },
+  {
+    "slug": "web/alert-callout-banner",
+    "platform": "web",
+    "title": "Inline Alert vs. Callout vs. Banner",
+    "api": "",
+    "code": [
+      {
+        "k": "Material UI",
+        "v": "<Alert severity=\"warning\">"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Alert type=\"warning\" />"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"alert\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"status\""
+      },
+      {
+        "k": "Markdown",
+        "v": "> [!WARNING]"
+      },
+      {
+        "k": "USWDS",
+        "v": ".usa-site-alert"
+      },
+      {
+        "k": "CSS",
+        "v": "border-inline-start"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Accent border",
+        "code": "border-inline-start"
+      },
+      {
+        "name": "Severity surface",
+        "code": "variant=\"standard\""
+      },
+      {
+        "name": "Severity indicator",
+        "code": "severity=\"warning\""
+      },
+      {
+        "name": "Dismiss control",
+        "code": "onClose"
+      },
+      {
+        "name": "Alert action",
+        "code": "action"
+      }
+    ],
+    "related": [
+      "web/toast",
+      "web/dialog-drawer-sheet",
+      "web/badge-chip-pill",
+      "web/header-navbar",
+      "macos/alert"
+    ]
+  },
+  {
+    "slug": "web/avatar-group",
+    "platform": "web",
+    "title": "Avatar Group",
+    "api": "",
+    "code": [
+      {
+        "k": "Material UI",
+        "v": "AvatarGroup"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "AvatarGroupCount"
+      },
+      {
+        "k": "CSS",
+        "v": "margin-inline-start"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "stacking"
+      },
+      {
+        "k": "Ant Design",
+        "v": "Avatar.Group"
+      },
+      {
+        "k": "Fluent UI React v8",
+        "v": "Facepile"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Avatar stack (the overlap)",
+        "code": "margin-inline-start: -10px"
+      },
+      {
+        "name": "Separation ring",
+        "code": "border"
+      },
+      {
+        "name": "Fallback initials",
+        "code": "AvatarFallback"
+      },
+      {
+        "name": "Overflow avatar (+N)",
+        "code": "AvatarGroupCount"
+      }
+    ],
+    "related": [
+      "web/badge-chip-pill",
+      "web/hover-card",
+      "web/status-dot",
+      "web/chat-bubble",
+      "web/account-menu"
+    ]
+  },
+  {
+    "slug": "web/badge-chip-pill",
+    "platform": "web",
+    "title": "Badge vs. Chip vs. Pill vs. Tag",
+    "api": "",
+    "code": [
+      {
+        "k": "shadcn/ui",
+        "v": "Badge"
+      },
+      {
+        "k": "HTML",
+        "v": "<button>"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-label"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Badge anchor",
+        "code": "Badge"
+      },
+      {
+        "name": "Badge count",
+        "code": "Badge"
+      },
+      {
+        "name": "Chip remove button",
+        "code": "<button aria-label>"
+      },
+      {
+        "name": "Selected chip state",
+        "code": "aria-pressed"
+      }
+    ],
+    "related": [
+      "macos/dock-badge",
+      "web/toggle-group",
+      "web/switch-checkbox-radio",
+      "web/multi-select",
+      "web/avatar-group",
+      "web/alert-callout-banner",
+      "web/status-dot",
+      "web/bottom-navigation"
+    ]
+  },
+  {
+    "slug": "web/bento-grid",
+    "platform": "web",
+    "title": "Bento Grid",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "display: grid + grid-column: span 2"
+      },
+      {
+        "k": "CSS",
+        "v": "grid-template-columns: repeat(4, 1fr)"
+      },
+      {
+        "k": "CSS",
+        "v": "grid-template-areas"
+      },
+      {
+        "k": "Tailwind",
+        "v": "col-span-2 row-span-2"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Spanning tile",
+        "code": "grid-column: span 2"
+      },
+      {
+        "name": "Gap (gutter)",
+        "code": "gap"
+      }
+    ],
+    "related": [
+      "web/masonry",
+      "web/drag-and-drop",
+      "web/card",
+      "web/data-table",
+      "web/pie-donut-chart",
+      "web/waffle-menu"
+    ]
+  },
+  {
+    "slug": "web/bottom-navigation",
+    "platform": "web",
+    "title": "Bottom Navigation (Tab Bar)",
+    "api": "",
+    "code": [
+      {
+        "k": "UIKit",
+        "v": "UITabBar"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "TabView"
+      },
+      {
+        "k": "Jetpack Compose",
+        "v": "NavigationBar"
+      },
+      {
+        "k": "React Navigation",
+        "v": "createBottomTabNavigator()"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "tabBarMinimizeBehavior(_:)"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-current=\"page\""
+      },
+      {
+        "k": "CSS",
+        "v": "env(safe-area-inset-bottom)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Tab bar",
+        "code": "UITabBar"
+      },
+      {
+        "name": "Tab item",
+        "code": "Tab"
+      },
+      {
+        "name": "Selected tab",
+        "code": "tabBarActiveTintColor"
+      },
+      {
+        "name": "Count badge",
+        "code": "tabBarBadge"
+      },
+      {
+        "name": "Safe-area inset",
+        "code": "env(safe-area-inset-bottom)"
+      }
+    ],
+    "related": [
+      "web/tabs",
+      "web/header-navbar",
+      "web/hamburger-menu",
+      "web/dialog-drawer-sheet",
+      "web/badge-chip-pill",
+      "web/floating-buttons",
+      "web/floating-pill-bar"
+    ]
+  },
+  {
+    "slug": "web/breadcrumbs",
+    "platform": "web",
+    "title": "Breadcrumbs",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<nav>"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-label=\"Breadcrumb\""
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-current=\"page\""
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Breadcrumb"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Breadcrumb separator",
+        "code": "aria-hidden=\"true\""
+      },
+      {
+        "name": "Current-page crumb",
+        "code": "aria-current=\"page\""
+      },
+      {
+        "name": "Collapsed ancestors",
+        "code": "BreadcrumbEllipsis"
+      }
+    ],
+    "related": [
+      "macos/sidebar",
+      "web/tabs",
+      "macos/toolbar",
+      "web/header-navbar",
+      "web/steps",
+      "web/scrollspy",
+      "macos/path-bar"
+    ]
+  },
+  {
+    "slug": "web/card",
+    "platform": "web",
+    "title": "Card",
+    "api": "",
+    "code": [
+      {
+        "k": "shadcn/ui",
+        "v": "<Card>"
+      },
+      {
+        "k": "HTML",
+        "v": "<article>"
+      },
+      {
+        "k": "CSS",
+        "v": "margin-top: auto"
+      },
+      {
+        "k": "Bootstrap",
+        "v": ".card"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Card media",
+        "code": "usa-card__media"
+      },
+      {
+        "name": "Card header",
+        "code": "CardHeader / CardTitle"
+      },
+      {
+        "name": "Card body",
+        "code": "CardContent"
+      },
+      {
+        "name": "Metadata row",
+        "code": "<time> + CardDescription"
+      },
+      {
+        "name": "Card footer",
+        "code": "CardFooter"
+      }
+    ],
+    "related": [
+      "web/bento-grid",
+      "web/masonry",
+      "web/hover-card",
+      "web/skeleton-spinner",
+      "web/timeline",
+      "web/hover-effects",
+      "web/choice-cards"
+    ]
+  },
+  {
+    "slug": "web/carousel",
+    "platform": "web",
+    "title": "Carousel",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "aria-roledescription=\"carousel\""
+      },
+      {
+        "k": "CSS",
+        "v": "scroll-snap-type: x mandatory"
+      },
+      {
+        "k": "React",
+        "v": "embla-carousel-react"
+      },
+      {
+        "k": "JS",
+        "v": "swiper"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Slide",
+        "code": "aria-roledescription=\"slide\""
+      },
+      {
+        "name": "Previous / next controls",
+        "code": "button aria-label=\"Next slide\""
+      },
+      {
+        "name": "Slide picker (the dots)",
+        "code": "role=\"tablist\""
+      }
+    ],
+    "related": [
+      "web/marquee",
+      "web/lightbox",
+      "web/tabs",
+      "web/pagination",
+      "web/comparison-slider"
+    ]
+  },
+  {
+    "slug": "web/cascading-menus",
+    "platform": "web",
+    "title": "Submenu vs. Cascader vs. Drill-Down Menu",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "aria-haspopup=\"menu\""
+      },
+      {
+        "k": "Radix",
+        "v": "DropdownMenu.Sub"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "<DropdownMenuSub>"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Cascader options={…} />"
+      },
+      {
+        "k": "Foundation",
+        "v": "data-drilldown"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Submenu indicator (chevron)",
+        "code": "aria-haspopup=\"menu\""
+      },
+      {
+        "name": "Submenu panel",
+        "code": "DropdownMenu.SubContent"
+      },
+      {
+        "name": "Path in the field",
+        "code": "displayRender"
+      },
+      {
+        "name": "Cascade column",
+        "code": "options[].children"
+      },
+      {
+        "name": "Back row",
+        "code": ".js-drilldown-back"
+      }
+    ],
+    "related": [
+      "macos/context-menu",
+      "web/popover-dropdown-tooltip",
+      "macos/column-view",
+      "web/hamburger-menu"
+    ]
+  },
+  {
+    "slug": "web/chat-bubble",
+    "platform": "web",
+    "title": "Chat Bubble (Message Bubble)",
+    "api": "",
+    "code": [
+      {
+        "k": "daisyUI",
+        "v": "chat-bubble"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"log\""
+      },
+      {
+        "k": "daisyUI",
+        "v": "chat-header"
+      },
+      {
+        "k": "Stream Chat",
+        "v": "<MessageStatus />"
+      },
+      {
+        "k": "Stream Chat",
+        "v": "<TypingIndicator />"
+      },
+      {
+        "k": "Stream Chat",
+        "v": "<MessageTimestamp />"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Message bubble",
+        "code": "chat-bubble"
+      },
+      {
+        "name": "Bubble tail",
+        "code": ""
+      },
+      {
+        "name": "Message status",
+        "code": "<MessageStatus />"
+      },
+      {
+        "name": "Typing indicator",
+        "code": "<TypingIndicator />"
+      }
+    ],
+    "related": [
+      "web/popover-dropdown-tooltip",
+      "web/three-dots",
+      "web/status-dot",
+      "web/toast",
+      "web/avatar-group",
+      "web/floating-buttons"
+    ]
+  },
+  {
+    "slug": "web/choice-cards",
+    "platform": "web",
+    "title": "Choice Cards (Radio Cards)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<input type=\"radio\">"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"radiogroup\" + aria-checked"
+      },
+      {
+        "k": "Radix",
+        "v": "<RadioCards.Root> + <RadioCards.Item>"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "<RadioCard.Root> + <RadioCard.Item>"
+      },
+      {
+        "k": "Mantine",
+        "v": "<Radio.Card>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Selected card",
+        "code": "data-state=\"checked\""
+      },
+      {
+        "name": "Selection indicator",
+        "code": "<RadioCard.ItemIndicator>"
+      },
+      {
+        "name": "Card description",
+        "code": "<RadioCard.ItemDescription>"
+      }
+    ],
+    "related": [
+      "web/switch-checkbox-radio",
+      "web/toggle-group",
+      "web/card",
+      "macos/segmented-control"
+    ]
+  },
+  {
+    "slug": "web/combobox",
+    "platform": "web",
+    "title": "Combobox (Autocomplete / Typeahead)",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "role=\"combobox\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"listbox\""
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-expanded"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-controls"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-activedescendant"
+      },
+      {
+        "k": "HTML",
+        "v": "<datalist>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Combobox input",
+        "code": "role=\"combobox\""
+      },
+      {
+        "name": "Listbox popup",
+        "code": "role=\"listbox\""
+      },
+      {
+        "name": "Active option",
+        "code": "aria-activedescendant"
+      },
+      {
+        "name": "Selected-option checkmark",
+        "code": "aria-selected"
+      }
+    ],
+    "related": [
+      "web/command-palette",
+      "macos/popup-pulldown-combo",
+      "web/popover-dropdown-tooltip",
+      "web/date-picker",
+      "web/multi-select"
+    ]
+  },
+  {
+    "slug": "web/command-palette",
+    "platform": "web",
+    "title": "Command Palette",
+    "api": "",
+    "code": [
+      {
+        "k": "shadcn/ui",
+        "v": "Command"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"dialog\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"combobox\""
+      },
+      {
+        "k": "Radix",
+        "v": "Dialog"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Command input",
+        "code": "CommandInput"
+      },
+      {
+        "name": "Command group",
+        "code": "CommandGroup"
+      },
+      {
+        "name": "Active command",
+        "code": "CommandItem"
+      },
+      {
+        "name": "Command shortcut",
+        "code": "CommandShortcut"
+      }
+    ],
+    "related": [
+      "web/combobox",
+      "web/dialog-drawer-sheet",
+      "web/focus-ring-web",
+      "macos/toolbar"
+    ]
+  },
+  {
+    "slug": "web/comparison-slider",
+    "platform": "web",
+    "title": "Comparison Slider (Before-and-After Slider)",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "role=\"slider\" + aria-valuenow"
+      },
+      {
+        "k": "CSS",
+        "v": "clip-path: inset(0 48% 0 0)"
+      },
+      {
+        "k": "react-compare-slider",
+        "v": "<ReactCompareSlider itemOne={…} itemTwo={…} />"
+      },
+      {
+        "k": "img-comparison-slider",
+        "v": "<img-comparison-slider>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Divider line",
+        "code": "clip-path: inset(…)"
+      },
+      {
+        "name": "Drag handle (knob)",
+        "code": "role=\"slider\""
+      }
+    ],
+    "related": [
+      "web/carousel",
+      "macos/slider",
+      "web/drag-and-drop",
+      "macos/split-view"
+    ]
+  },
+  {
+    "slug": "web/data-table",
+    "platform": "web",
+    "title": "Data Table (Table View)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<table>"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTableView"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Table(_:selection:sortOrder:columns:)"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-sort=\"descending\""
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "<Table>"
+      },
+      {
+        "k": "Material UI",
+        "v": "<DataGrid>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Select-all checkbox",
+        "code": "HTMLInputElement.indeterminate"
+      },
+      {
+        "name": "Column resize handle",
+        "code": "header.getResizeHandler()"
+      },
+      {
+        "name": "Sort indicator (sort arrow)",
+        "code": "aria-sort=\"ascending\""
+      },
+      {
+        "name": "Selected row",
+        "code": "aria-selected=\"true\""
+      },
+      {
+        "name": "Zebra stripes (alternating rows)",
+        "code": "usesAlternatingRowBackgroundColors"
+      }
+    ],
+    "related": [
+      "web/pagination",
+      "macos/outline-view",
+      "macos/column-view",
+      "web/bento-grid",
+      "web/pie-donut-chart",
+      "macos/rule-editor",
+      "web/selection-toolbar"
+    ]
+  },
+  {
+    "slug": "web/date-picker",
+    "platform": "web",
+    "title": "Date Picker",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<input type=\"date\">"
+      },
+      {
+        "k": "React",
+        "v": "<DayPicker mode=\"range\" />"
+      },
+      {
+        "k": "Web API",
+        "v": "input.showPicker()"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"grid\""
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".datePickerStyle(.graphical)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Previous / next month buttons",
+        "code": "button_previous / button_next"
+      },
+      {
+        "name": "Range start / end",
+        "code": "range_start / range_end"
+      },
+      {
+        "name": "In-range span",
+        "code": "range_middle"
+      },
+      {
+        "name": "Today indicator",
+        "code": "today"
+      }
+    ],
+    "related": [
+      "web/form-field",
+      "web/popover-dropdown-tooltip",
+      "web/combobox",
+      "web/time-pickers"
+    ]
+  },
+  {
+    "slug": "web/dialog-drawer-sheet",
+    "platform": "web",
+    "title": "Modal Dialog vs. Drawer vs. Sheet",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<dialog>"
+      },
+      {
+        "k": "HTML",
+        "v": "HTMLDialogElement.showModal()"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"dialog\""
+      },
+      {
+        "k": "Radix",
+        "v": "Dialog"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Sheet"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Modal surface",
+        "code": "<dialog>"
+      },
+      {
+        "name": "Scrim",
+        "code": "::backdrop"
+      }
+    ],
+    "related": [
+      "web/scrim",
+      "web/popover-dropdown-tooltip",
+      "macos/sheet",
+      "macos/sidebar",
+      "web/lightbox",
+      "web/hamburger-menu",
+      "web/alert-callout-banner",
+      "web/bottom-navigation",
+      "web/product-tour"
+    ]
+  },
+  {
+    "slug": "web/divider",
+    "platform": "web",
+    "title": "Divider vs. Separator vs. Rule",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<hr>"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"separator\""
+      },
+      {
+        "k": "CSS",
+        "v": "border-block-start"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "Divider"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSMenuItem.separator()"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Thematic break (horizontal rule)",
+        "code": "<hr>"
+      },
+      {
+        "name": "Semantic separator",
+        "code": "role=\"separator\""
+      },
+      {
+        "name": "Decorative CSS border",
+        "code": "border-block-start"
+      },
+      {
+        "name": "macOS divider and separator item",
+        "code": "Divider / NSMenuItem.separator()"
+      }
+    ],
+    "related": [
+      "macos/menu-bar",
+      "macos/context-menu",
+      "macos/split-view",
+      "web/three-dots",
+      "web/sign-in-form"
+    ]
+  },
+  {
+    "slug": "web/drag-and-drop",
+    "platform": "web",
+    "title": "Drag & Drop",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "ondrop"
+      },
+      {
+        "k": "HTML",
+        "v": "ondragover"
+      },
+      {
+        "k": "HTML",
+        "v": "draggable=\"true\""
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-grabbed"
+      },
+      {
+        "k": "dnd-kit",
+        "v": "@dnd-kit/core"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Drag handle (grip)",
+        "code": "draggable=\"true\""
+      },
+      {
+        "name": "Selection resize handles",
+        "code": "pointer events"
+      },
+      {
+        "name": "Drop indicator (insertion line)",
+        "code": "ondragover"
+      },
+      {
+        "name": "Drop-target highlight",
+        "code": "ondragover"
+      },
+      {
+        "name": "Drag preview (ghost)",
+        "code": "DataTransfer.setDragImage()"
+      }
+    ],
+    "related": [
+      "macos/split-view",
+      "web/focus-ring-web",
+      "web/three-dots",
+      "web/bento-grid",
+      "web/resize-handle",
+      "web/comparison-slider"
+    ]
+  },
+  {
+    "slug": "web/easing",
+    "platform": "web",
+    "title": "Easing (Timing Function)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "transition-timing-function"
+      },
+      {
+        "k": "CSS",
+        "v": "cubic-bezier(.4, 0, .2, 1)"
+      },
+      {
+        "k": "CSS",
+        "v": "linear(…)"
+      },
+      {
+        "k": "Motion",
+        "v": "transition={{ ease: \"easeInOut\" }}"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Timing curve",
+        "code": "cubic-bezier(x1, y1, x2, y2)"
+      }
+    ],
+    "related": [
+      "web/spring",
+      "web/marquee",
+      "web/parallax",
+      "web/hover-effects",
+      "web/number-animations"
+    ]
+  },
+  {
+    "slug": "web/empty-state",
+    "platform": "web",
+    "title": "Empty State",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<section>"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-labelledby"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"status\""
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "State illustration",
+        "code": "aria-hidden=\"true\""
+      },
+      {
+        "name": "Recovery action",
+        "code": "<button>"
+      }
+    ],
+    "related": [
+      "web/skeleton-spinner",
+      "web/toast",
+      "web/command-palette"
+    ]
+  },
+  {
+    "slug": "web/floating-buttons",
+    "platform": "web",
+    "title": "Floating Action Button vs. Chat Launcher vs. Back-to-Top",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "position: fixed"
+      },
+      {
+        "k": "Jetpack Compose",
+        "v": "FloatingActionButton"
+      },
+      {
+        "k": "Material UI",
+        "v": "<Fab>"
+      },
+      {
+        "k": "Material UI",
+        "v": "<SpeedDial>"
+      },
+      {
+        "k": "Ant Design",
+        "v": "FloatButton.BackTop"
+      },
+      {
+        "k": "Intercom",
+        "v": "custom_launcher_selector"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Floating action button (FAB)",
+        "code": "FloatingActionButton"
+      },
+      {
+        "name": "Speed dial",
+        "code": "<SpeedDial>"
+      },
+      {
+        "name": "Chat launcher",
+        "code": "alignment (Intercom)"
+      },
+      {
+        "name": "Greeting bubble",
+        "code": ""
+      },
+      {
+        "name": "Back-to-top button",
+        "code": "FloatButton.BackTop"
+      }
+    ],
+    "related": [
+      "web/bottom-navigation",
+      "web/chat-bubble",
+      "web/sticky-fixed",
+      "web/floating-pill-bar"
+    ]
+  },
+  {
+    "slug": "web/floating-pill-bar",
+    "platform": "web",
+    "title": "Floating Navbar vs. Floating Toolbar",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "position: fixed; border-radius: 9999px"
+      },
+      {
+        "k": "CSS",
+        "v": "backdrop-filter: blur(12px)"
+      },
+      {
+        "k": "Jetpack Compose",
+        "v": "HorizontalFloatingToolbar(expanded = …)"
+      },
+      {
+        "k": "Jetpack Compose",
+        "v": ".floatingToolbarVerticalNestedScroll(…)"
+      },
+      {
+        "k": "HTML",
+        "v": "<nav>"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"toolbar\""
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Floating navbar",
+        "code": "<nav> + position: fixed"
+      },
+      {
+        "name": "Floating toolbar",
+        "code": "HorizontalFloatingToolbar"
+      },
+      {
+        "name": "Collapse toggle",
+        "code": "expanded"
+      }
+    ],
+    "related": [
+      "web/selection-toolbar",
+      "web/header-navbar",
+      "web/bottom-navigation",
+      "web/floating-buttons",
+      "web/sticky-fixed"
+    ]
+  },
+  {
+    "slug": "web/focus-ring-web",
+    "platform": "web",
+    "title": "Focus Ring (:focus-visible)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": ":focus-visible"
+      },
+      {
+        "k": "CSS",
+        "v": ":focus"
+      },
+      {
+        "k": "HTML",
+        "v": "tabindex"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Focus outline",
+        "code": "outline"
+      },
+      {
+        "name": "Outline offset",
+        "code": "outline-offset"
+      }
+    ],
+    "related": [
+      "web/form-field",
+      "macos/focus-ring",
+      "web/command-palette",
+      "web/switch-checkbox-radio",
+      "web/toggle-group",
+      "web/sign-in-form",
+      "web/otp-input"
+    ]
+  },
+  {
+    "slug": "web/form-field",
+    "platform": "web",
+    "title": "Form Field",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<label for>"
+      },
+      {
+        "k": "CSS",
+        "v": "::placeholder"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-describedby"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-invalid"
+      },
+      {
+        "k": "CSS",
+        "v": ":user-invalid"
+      },
+      {
+        "k": "HTML",
+        "v": "required"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Label",
+        "code": "<label for=\"…\">"
+      },
+      {
+        "name": "Required indicator",
+        "code": "required"
+      },
+      {
+        "name": "Placeholder",
+        "code": "::placeholder"
+      },
+      {
+        "name": "Helper text",
+        "code": "aria-describedby"
+      },
+      {
+        "name": "Error message",
+        "code": "aria-invalid=\"true\""
+      }
+    ],
+    "related": [
+      "web/focus-ring-web",
+      "web/combobox",
+      "web/switch-checkbox-radio",
+      "web/resize-handle",
+      "web/sign-in-form",
+      "web/date-picker",
+      "web/time-pickers",
+      "web/otp-input"
+    ]
+  },
+  {
+    "slug": "web/hamburger-menu",
+    "platform": "web",
+    "title": "Hamburger Menu (Nav Drawer)",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "aria-expanded + aria-controls"
+      },
+      {
+        "k": "HTML",
+        "v": "<nav>"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Sheet side=\"left\""
+      },
+      {
+        "k": "Material",
+        "v": "NavigationDrawer"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Hamburger button",
+        "code": "aria-expanded"
+      },
+      {
+        "name": "Navigation drawer",
+        "code": "Sheet side=\"left\""
+      }
+    ],
+    "related": [
+      "web/three-dots",
+      "web/dialog-drawer-sheet",
+      "web/scrim",
+      "web/header-navbar",
+      "web/bottom-navigation",
+      "web/waffle-menu",
+      "web/cascading-menus"
+    ]
+  },
+  {
+    "slug": "web/header-navbar",
+    "platform": "web",
+    "title": "Site Header vs. Navigation Bar",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<header>"
+      },
+      {
+        "k": "HTML",
+        "v": "<nav>"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-current=\"page\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"banner\""
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Site header",
+        "code": "<header>"
+      },
+      {
+        "name": "Navigation region",
+        "code": "<nav>"
+      },
+      {
+        "name": "Current-page link",
+        "code": "aria-current=\"page\""
+      }
+    ],
+    "related": [
+      "web/hamburger-menu",
+      "web/sticky-fixed",
+      "web/breadcrumbs",
+      "macos/menu-bar",
+      "web/alert-callout-banner",
+      "web/bottom-navigation",
+      "web/scroll-effects",
+      "web/waffle-menu",
+      "web/account-menu",
+      "web/floating-pill-bar"
+    ]
+  },
+  {
+    "slug": "web/hover-card",
+    "platform": "web",
+    "title": "Hover Card",
+    "api": "",
+    "code": [
+      {
+        "k": "Radix",
+        "v": "HoverCard"
+      },
+      {
+        "k": "CSS",
+        "v": ":hover"
+      },
+      {
+        "k": "HTML",
+        "v": "popover"
+      },
+      {
+        "k": "CSS",
+        "v": ":focus-visible"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Preview trigger",
+        "code": "HoverCardTrigger"
+      },
+      {
+        "name": "Preview content",
+        "code": "HoverCardContent"
+      }
+    ],
+    "related": [
+      "web/popover-dropdown-tooltip",
+      "web/combobox",
+      "web/focus-ring-web",
+      "macos/popover",
+      "web/card",
+      "web/avatar-group",
+      "web/hover-effects",
+      "web/account-menu"
+    ]
+  },
+  {
+    "slug": "web/hover-effects",
+    "platform": "web",
+    "title": "Hover Highlight vs. Hover Lift vs. Cursor Spotlight",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": ":hover"
+      },
+      {
+        "k": "CSS",
+        "v": "@media (hover: hover)"
+      },
+      {
+        "k": "CSS",
+        "v": "radial-gradient(circle at var(--x) var(--y), …)"
+      },
+      {
+        "k": "Magic UI",
+        "v": "<MagicCard>"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".onHover(perform:)"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSTrackingArea"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Hover highlight (state layer)",
+        "code": ":hover { background-color }"
+      },
+      {
+        "name": "Hover lift",
+        "code": "transform: translateY(-4px) + box-shadow"
+      },
+      {
+        "name": "Cursor spotlight",
+        "code": "radial-gradient(circle at var(--x) var(--y), …)"
+      }
+    ],
+    "related": [
+      "web/card",
+      "web/hover-card",
+      "web/easing"
+    ]
+  },
+  {
+    "slug": "web/lightbox",
+    "platform": "web",
+    "title": "Lightbox",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<dialog>"
+      },
+      {
+        "k": "CSS",
+        "v": "::backdrop"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"dialog\" aria-modal=\"true\""
+      },
+      {
+        "k": "JS libs",
+        "v": "PhotoSwipe · GLightbox"
+      }
+    ],
+    "anatomy": [],
+    "related": [
+      "web/scrim",
+      "web/dialog-drawer-sheet",
+      "web/masonry",
+      "web/carousel"
+    ]
+  },
+  {
+    "slug": "web/marquee",
+    "platform": "web",
+    "title": "Marquee",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "animation + @keyframes translateX"
+      },
+      {
+        "k": "HTML",
+        "v": "<marquee>"
+      },
+      {
+        "k": "React",
+        "v": "react-fast-marquee"
+      },
+      {
+        "k": "CSS",
+        "v": "animation-play-state: paused"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Edge fade",
+        "code": "mask-image: linear-gradient(…)"
+      }
+    ],
+    "related": [
+      "web/carousel",
+      "web/truncation",
+      "web/progress-indicators",
+      "web/easing",
+      "web/text-scramble",
+      "web/text-animations",
+      "web/number-animations",
+      "web/scroll-edge-fade"
+    ]
+  },
+  {
+    "slug": "web/masonry",
+    "platform": "web",
+    "title": "Masonry Layout (Pinterest Grid)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "columns"
+      },
+      {
+        "k": "CSS",
+        "v": "display: grid-lanes"
+      },
+      {
+        "k": "React",
+        "v": "react-masonry-css"
+      },
+      {
+        "k": "CSS",
+        "v": "break-inside: avoid"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Packed column",
+        "code": "columns / grid track"
+      }
+    ],
+    "related": [
+      "web/bento-grid",
+      "web/lightbox",
+      "web/card"
+    ]
+  },
+  {
+    "slug": "web/multi-select",
+    "platform": "web",
+    "title": "Multi-select",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<select multiple>"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-multiselectable=\"true\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"option\" aria-selected"
+      },
+      {
+        "k": "Material UI",
+        "v": "<Autocomplete multiple>"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Select mode=\"multiple\">"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "<Select.Root multiple>"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Transfer targetKeys>"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "TagsInput.ItemDeleteTrigger"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Selected-value summary",
+        "code": "Select.ValueText"
+      },
+      {
+        "name": "Option checkbox (selected-option indicator)",
+        "code": "role=\"option\" aria-selected=\"true\""
+      },
+      {
+        "name": "Selected token and its remove button",
+        "code": "TagsInput.Item / TagsInput.ItemDeleteTrigger"
+      },
+      {
+        "name": "Source and target lists",
+        "code": "<Transfer dataSource targetKeys>"
+      },
+      {
+        "name": "Transfer actions (move buttons)",
+        "code": "Transfer actions"
+      }
+    ],
+    "related": [
+      "web/combobox",
+      "web/switch-checkbox-radio",
+      "web/badge-chip-pill",
+      "macos/token-field",
+      "web/selection-toolbar"
+    ]
+  },
+  {
+    "slug": "web/number-animations",
+    "platform": "web",
+    "title": "Count-Up vs. Odometer vs. Flip Clock",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "font-variant-numeric: tabular-nums"
+      },
+      {
+        "k": "NumberFlow",
+        "v": "<NumberFlow value={1312} />"
+      },
+      {
+        "k": "CountUp.js",
+        "v": "new CountUp('total', 1312)"
+      },
+      {
+        "k": "Odometer",
+        "v": "class=\"odometer\""
+      },
+      {
+        "k": "FlipClock.js",
+        "v": "flipClock({ parent, face: counter(), theme: theme() })"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".contentTransition(.numericText())"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Digit window",
+        "code": "overflow: hidden"
+      },
+      {
+        "name": "Hinge line",
+        "code": "transform-origin"
+      }
+    ],
+    "related": [
+      "web/time-pickers",
+      "web/text-animations",
+      "web/text-scramble",
+      "web/marquee",
+      "web/easing",
+      "web/spring",
+      "web/scroll-effects",
+      "macos/stepper"
+    ]
+  },
+  {
+    "slug": "web/otp-input",
+    "platform": "web",
+    "title": "One-Time Code Input (OTP Input)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "autocomplete=\"one-time-code\""
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "<InputOTP maxLength={6}>"
+      },
+      {
+        "k": "HTML",
+        "v": "inputmode=\"numeric\""
+      },
+      {
+        "k": "Radix",
+        "v": "OneTimePasswordField.Root"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Input.OTP length={6} />"
+      },
+      {
+        "k": "Mantine",
+        "v": "<PinInput length={6} oneTimeCode />"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Slot (digit box)",
+        "code": "<InputOTPSlot>"
+      },
+      {
+        "name": "Active slot",
+        "code": "isActive · hasFakeCaret"
+      },
+      {
+        "name": "Group separator",
+        "code": "<InputOTPSeparator>"
+      }
+    ],
+    "related": [
+      "web/form-field",
+      "web/sign-in-form",
+      "web/focus-ring-web",
+      "macos/insertion-caret",
+      "web/time-pickers"
+    ]
+  },
+  {
+    "slug": "web/pagination",
+    "platform": "web",
+    "title": "Pagination",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<nav aria-label=\"pagination\">"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-current=\"page\""
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "<Pagination />"
+      },
+      {
+        "k": "UIKit",
+        "v": "UIPageControl"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".tabViewStyle(.page)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Page-number links",
+        "code": "aria-current=\"page\""
+      },
+      {
+        "name": "Previous / next links",
+        "code": "<PaginationPrevious />"
+      },
+      {
+        "name": "Ellipsis (overflow indicator)",
+        "code": "<PaginationEllipsis />"
+      },
+      {
+        "name": "Page dots (page control)",
+        "code": "UIPageControl"
+      }
+    ],
+    "related": [
+      "web/carousel",
+      "web/tabs",
+      "web/truncation",
+      "web/steps",
+      "web/data-table"
+    ]
+  },
+  {
+    "slug": "web/parallax",
+    "platform": "web",
+    "title": "Parallax Scrolling",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "animation-timeline: scroll()"
+      },
+      {
+        "k": "CSS",
+        "v": "perspective + translateZ() + scale()"
+      },
+      {
+        "k": "Motion",
+        "v": "useScroll + useTransform"
+      },
+      {
+        "k": "GSAP",
+        "v": "ScrollTrigger { scrub: true }"
+      },
+      {
+        "k": "CSS",
+        "v": "background-attachment: fixed"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Background layer",
+        "code": "translateZ(-1px) scale(2)"
+      },
+      {
+        "name": "Foreground layer",
+        "code": "translateZ(0)"
+      }
+    ],
+    "related": [
+      "web/sticky-fixed",
+      "web/easing",
+      "web/spring",
+      "web/scroll-effects"
+    ]
+  },
+  {
+    "slug": "web/pie-donut-chart",
+    "platform": "web",
+    "title": "Pie Chart vs. Donut Chart",
+    "api": "",
+    "code": [
+      {
+        "k": "Swift Charts",
+        "v": "SectorMark"
+      },
+      {
+        "k": "Chart.js",
+        "v": "type: 'doughnut'"
+      },
+      {
+        "k": "Recharts",
+        "v": "<Pie innerRadius paddingAngle>"
+      },
+      {
+        "k": "Material UI",
+        "v": "<PieChart>"
+      },
+      {
+        "k": "CSS",
+        "v": "conic-gradient()"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Slice (sector)",
+        "code": "SectorMark"
+      },
+      {
+        "name": "Center label",
+        "code": ""
+      },
+      {
+        "name": "Slice gap (padding angle)",
+        "code": "paddingAngle"
+      },
+      {
+        "name": "Legend",
+        "code": ""
+      }
+    ],
+    "related": [
+      "web/progress-indicators",
+      "macos/level-indicator",
+      "web/data-table",
+      "web/bento-grid"
+    ]
+  },
+  {
+    "slug": "web/popover-dropdown-tooltip",
+    "platform": "web",
+    "title": "Popover vs. Dropdown Menu vs. Tooltip",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "popover"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"tooltip\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"menu\""
+      },
+      {
+        "k": "Radix",
+        "v": "Popover"
+      },
+      {
+        "k": "Radix",
+        "v": "DropdownMenu"
+      },
+      {
+        "k": "Radix",
+        "v": "Tooltip"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Overlay trigger",
+        "code": "popovertarget"
+      },
+      {
+        "name": "Menu selection highlight",
+        "code": "role=\"menuitem\""
+      },
+      {
+        "name": "Tooltip arrow",
+        "code": "Tooltip.Arrow"
+      }
+    ],
+    "related": [
+      "web/dialog-drawer-sheet",
+      "web/hover-card",
+      "macos/context-menu",
+      "macos/popover",
+      "web/date-picker",
+      "web/chat-bubble",
+      "web/waffle-menu",
+      "web/product-tour",
+      "web/cascading-menus",
+      "web/account-menu",
+      "web/selection-toolbar"
+    ]
+  },
+  {
+    "slug": "web/product-tour",
+    "platform": "web",
+    "title": "Product Tour (Coach Marks)",
+    "api": "",
+    "code": [
+      {
+        "k": "Ant Design",
+        "v": "<Tour>"
+      },
+      {
+        "k": "driver.js",
+        "v": "driver()"
+      },
+      {
+        "k": "react-joyride",
+        "v": "<Joyride>"
+      },
+      {
+        "k": "Shepherd",
+        "v": "new Shepherd.Tour()"
+      },
+      {
+        "k": "Intro.js",
+        "v": "introJs.tour()"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".popoverTip(_:arrowEdge:action:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Spotlight (cut-out)",
+        "code": "stagePadding, stageRadius (driver.js)"
+      },
+      {
+        "name": "Tour bubble",
+        "code": "steps[].popover (driver.js)"
+      },
+      {
+        "name": "Step counter",
+        "code": "showProgress (driver.js)"
+      },
+      {
+        "name": "Beacon",
+        "code": "CoachmarkBeacon (Carbon for IBM Products)"
+      }
+    ],
+    "related": [
+      "web/scrim",
+      "web/popover-dropdown-tooltip",
+      "web/steps",
+      "web/status-dot",
+      "web/dialog-drawer-sheet"
+    ]
+  },
+  {
+    "slug": "web/progress-indicators",
+    "platform": "web",
+    "title": "Progress Ring vs. Spinner vs. Progress Bar",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<progress>"
+      },
+      {
+        "k": "SwiftUI",
+        "v": "ProgressView"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"progressbar\""
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-valuenow"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Indeterminate spinner",
+        "code": "role=\"progressbar\""
+      },
+      {
+        "name": "Determinate progress ring",
+        "code": "aria-valuenow"
+      },
+      {
+        "name": "Linear progress bar",
+        "code": "<progress>"
+      },
+      {
+        "name": "Progress track",
+        "code": "<progress>"
+      },
+      {
+        "name": "Percentage label",
+        "code": "aria-valuenow"
+      }
+    ],
+    "related": [
+      "web/skeleton-spinner",
+      "web/marquee",
+      "web/steps",
+      "web/status-dot",
+      "web/timeline",
+      "web/pie-donut-chart"
+    ]
+  },
+  {
+    "slug": "web/resize-handle",
+    "platform": "web",
+    "title": "Resize Handle (Size Grip)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "resize"
+      },
+      {
+        "k": "CSS",
+        "v": "::-webkit-resizer"
+      },
+      {
+        "k": "HTML",
+        "v": "<textarea>"
+      },
+      {
+        "k": "CSS",
+        "v": "field-sizing: content"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Size grip",
+        "code": "::-webkit-resizer"
+      }
+    ],
+    "related": [
+      "web/form-field",
+      "web/drag-and-drop"
+    ]
+  },
+  {
+    "slug": "web/scrim",
+    "platform": "web",
+    "title": "Scrim (Backdrop / Overlay)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "::backdrop"
+      },
+      {
+        "k": "HTML",
+        "v": "<dialog>"
+      },
+      {
+        "k": "CSS",
+        "v": "backdrop-filter"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Dim layer",
+        "code": "::backdrop"
+      },
+      {
+        "name": "Backdrop blur",
+        "code": "backdrop-filter"
+      },
+      {
+        "name": "Light-dismiss area",
+        "code": "HTMLDialogElement.close()"
+      }
+    ],
+    "related": [
+      "web/dialog-drawer-sheet",
+      "web/popover-dropdown-tooltip",
+      "macos/vibrancy",
+      "web/lightbox",
+      "web/hamburger-menu",
+      "web/product-tour"
+    ]
+  },
+  {
+    "slug": "web/scroll-edge-fade",
+    "platform": "web",
+    "title": "Scroll-Edge Fade (Scroll Shadow)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "mask-image: linear-gradient(…)"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".scrollEdgeEffectStyle(.soft, for: .top)"
+      },
+      {
+        "k": "HeroUI",
+        "v": "<ScrollShadow>"
+      },
+      {
+        "k": "CSS",
+        "v": "background-attachment: local, scroll"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Edge fade (mask)",
+        "code": "mask-image: linear-gradient(…)"
+      },
+      {
+        "name": "Scroll shadow",
+        "code": "background-attachment: local, scroll"
+      }
+    ],
+    "related": [
+      "macos/scroll-view",
+      "web/marquee",
+      "web/truncation",
+      "web/scroll-effects"
+    ]
+  },
+  {
+    "slug": "web/scroll-effects",
+    "platform": "web",
+    "title": "Scroll Reveal vs. Stacking Cards vs. Hide-on-Scroll Header",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "animation-timeline: view()"
+      },
+      {
+        "k": "CSS",
+        "v": "position: sticky"
+      },
+      {
+        "k": "JavaScript",
+        "v": "IntersectionObserver"
+      },
+      {
+        "k": "Motion",
+        "v": "whileInView"
+      },
+      {
+        "k": "CSS",
+        "v": "@container scroll-state(scrolled: block-start)"
+      },
+      {
+        "k": "Headroom.js",
+        "v": "new Headroom(header).init()"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Entering block (scroll reveal)",
+        "code": "animation-range: entry"
+      },
+      {
+        "name": "Covering card (stacking cards)",
+        "code": "position: sticky; top"
+      },
+      {
+        "name": "Retracting header (hide-on-scroll header)",
+        "code": "transform: translateY(-100%)"
+      }
+    ],
+    "related": [
+      "web/parallax",
+      "web/sticky-fixed",
+      "web/scrollspy",
+      "web/header-navbar",
+      "web/number-animations",
+      "web/scroll-edge-fade"
+    ]
+  },
+  {
+    "slug": "web/scrollspy",
+    "platform": "web",
+    "title": "Scrollspy",
+    "api": "",
+    "code": [
+      {
+        "k": "Web API",
+        "v": "IntersectionObserver"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-current=\"location\""
+      },
+      {
+        "k": "Bootstrap",
+        "v": "bootstrap.ScrollSpy"
+      },
+      {
+        "k": "Bootstrap",
+        "v": "data-bs-spy=\"scroll\""
+      },
+      {
+        "k": "HTML",
+        "v": "<nav>"
+      },
+      {
+        "k": "Web API",
+        "v": "IntersectionObserver.rootMargin"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "On-this-page rail",
+        "code": "<nav>"
+      },
+      {
+        "name": "Current-section indicator",
+        "code": "aria-current=\"location\""
+      },
+      {
+        "name": "Section anchor target",
+        "code": "IntersectionObserver.observe()"
+      }
+    ],
+    "related": [
+      "web/tabs",
+      "web/sticky-fixed",
+      "web/breadcrumbs",
+      "web/scroll-effects"
+    ]
+  },
+  {
+    "slug": "web/selection-toolbar",
+    "platform": "web",
+    "title": "Bubble Menu vs. Bulk Action Bar",
+    "api": "",
+    "code": [
+      {
+        "k": "Tiptap",
+        "v": "<BubbleMenu editor={editor}>"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "<ActionBar.Root open={count > 0}>"
+      },
+      {
+        "k": "JavaScript",
+        "v": "Range.getBoundingClientRect()"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"toolbar\" + aria-pressed"
+      },
+      {
+        "k": "React Spectrum",
+        "v": "<ActionBar selectedItemCount={2} onClearSelection={…}>"
+      },
+      {
+        "k": "Carbon",
+        "v": "<TableBatchActions>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Pressed button",
+        "code": "aria-pressed"
+      },
+      {
+        "name": "Selection count",
+        "code": "selectedItemCount"
+      },
+      {
+        "name": "Clear button",
+        "code": "onClearSelection"
+      }
+    ],
+    "related": [
+      "web/popover-dropdown-tooltip",
+      "web/data-table",
+      "macos/context-menu",
+      "web/multi-select",
+      "web/toast",
+      "web/floating-pill-bar"
+    ]
+  },
+  {
+    "slug": "web/sign-in-form",
+    "platform": "web",
+    "title": "Sign-in Form",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "autocomplete=\"current-password\""
+      },
+      {
+        "k": "HTML",
+        "v": "autocomplete=\"username\""
+      },
+      {
+        "k": "HTML",
+        "v": "<input type=\"password\">"
+      },
+      {
+        "k": "HTML",
+        "v": "autocomplete=\"username webauthn\""
+      },
+      {
+        "k": "Web API",
+        "v": "navigator.credentials.get({ publicKey, mediation: \"conditional\" })"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Federated sign-in buttons",
+        "code": "\"Continue with Google\""
+      },
+      {
+        "name": "Sign-in method divider",
+        "code": "\"or\""
+      },
+      {
+        "name": "Password visibility toggle",
+        "code": "<button type=\"button\">"
+      }
+    ],
+    "related": [
+      "web/form-field",
+      "web/focus-ring-web",
+      "web/divider",
+      "web/otp-input"
+    ]
+  },
+  {
+    "slug": "web/skeleton-spinner",
+    "platform": "web",
+    "title": "Skeleton vs. Spinner",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "aria-busy=\"true\""
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Skeleton"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"status\""
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Skeleton block",
+        "code": "Skeleton"
+      },
+      {
+        "name": "Skeleton text line",
+        "code": "Skeleton"
+      },
+      {
+        "name": "Shimmer sweep",
+        "code": "@keyframes"
+      },
+      {
+        "name": "Spinner track and arc",
+        "code": "role=\"status\""
+      }
+    ],
+    "related": [
+      "web/empty-state",
+      "web/toast",
+      "web/focus-ring-web",
+      "web/text-scramble",
+      "web/card",
+      "web/text-animations"
+    ]
+  },
+  {
+    "slug": "web/spring",
+    "platform": "web",
+    "title": "Spring Animation",
+    "api": "",
+    "code": [
+      {
+        "k": "Motion",
+        "v": "transition={{ type: \"spring\", stiffness, damping }}"
+      },
+      {
+        "k": "CSS",
+        "v": "linear(…)"
+      },
+      {
+        "k": "React",
+        "v": "react-spring"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".spring(response:dampingFraction:)"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Overshoot",
+        "code": "damping"
+      }
+    ],
+    "related": [
+      "web/easing",
+      "web/toast",
+      "web/parallax",
+      "web/number-animations"
+    ]
+  },
+  {
+    "slug": "web/status-dot",
+    "platform": "web",
+    "title": "Status Dot (Presence Indicator)",
+    "api": "",
+    "code": [
+      {
+        "k": "Fluent UI",
+        "v": "<PresenceBadge status=\"available\" />"
+      },
+      {
+        "k": "Material UI",
+        "v": "<Badge variant=\"dot\">"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Badge status=\"success\" />"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Badge dot>"
+      },
+      {
+        "k": "Tailwind CSS",
+        "v": "animate-ping"
+      },
+      {
+        "k": "CSS",
+        "v": "border"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Status dot",
+        "code": "PresenceBadge"
+      },
+      {
+        "name": "Status state",
+        "code": "status=\"away\""
+      },
+      {
+        "name": "Ping halo",
+        "code": "animate-ping"
+      },
+      {
+        "name": "Separation ring",
+        "code": "border"
+      }
+    ],
+    "related": [
+      "web/badge-chip-pill",
+      "web/avatar-group",
+      "web/chat-bubble",
+      "web/progress-indicators",
+      "web/product-tour"
+    ]
+  },
+  {
+    "slug": "web/steps",
+    "platform": "web",
+    "title": "Steps",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "aria-current=\"step\""
+      },
+      {
+        "k": "HTML",
+        "v": "<ol>"
+      },
+      {
+        "k": "Material UI",
+        "v": "<Stepper activeStep={2}>"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Steps current={2} items={items} />"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "<Steps.Root step={2} count={4}>"
+      },
+      {
+        "k": "Material UI",
+        "v": "<StepConnector />"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Step indicator",
+        "code": "Steps.Indicator"
+      },
+      {
+        "name": "Step connector",
+        "code": "<StepConnector />"
+      },
+      {
+        "name": "Completed step",
+        "code": "Steps.Status"
+      },
+      {
+        "name": "Current step",
+        "code": "aria-current=\"step\""
+      },
+      {
+        "name": "Step label",
+        "code": "<StepLabel />"
+      }
+    ],
+    "related": [
+      "web/pagination",
+      "web/breadcrumbs",
+      "web/tabs",
+      "web/progress-indicators",
+      "macos/stepper",
+      "web/timeline",
+      "web/product-tour"
+    ]
+  },
+  {
+    "slug": "web/sticky-fixed",
+    "platform": "web",
+    "title": "Sticky vs. Fixed Positioning",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "position: sticky"
+      },
+      {
+        "k": "CSS",
+        "v": "position: fixed"
+      },
+      {
+        "k": "CSS",
+        "v": "top"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Sticky threshold",
+        "code": "top"
+      },
+      {
+        "name": "Sticky scroll container",
+        "code": "position: sticky"
+      }
+    ],
+    "related": [
+      "macos/toolbar",
+      "macos/sidebar",
+      "web/popover-dropdown-tooltip",
+      "web/header-navbar",
+      "web/parallax",
+      "web/scrollspy",
+      "web/floating-buttons",
+      "web/scroll-effects",
+      "web/floating-pill-bar"
+    ]
+  },
+  {
+    "slug": "web/switch-checkbox-radio",
+    "platform": "web",
+    "title": "Switch vs. Checkbox vs. Radio",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<input type=\"checkbox\" role=\"switch\">"
+      },
+      {
+        "k": "HTML",
+        "v": "<input type=\"checkbox\">"
+      },
+      {
+        "k": "HTML",
+        "v": "<input type=\"radio\">"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Switch"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Checkbox"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Switch thumb",
+        "code": "role=\"switch\""
+      },
+      {
+        "name": "Switch track",
+        "code": "role=\"switch\""
+      },
+      {
+        "name": "Checkbox checkmark",
+        "code": "<input type=\"checkbox\">"
+      },
+      {
+        "name": "Radio selection dot",
+        "code": "<input type=\"radio\">"
+      }
+    ],
+    "related": [
+      "web/toggle-group",
+      "web/badge-chip-pill",
+      "web/focus-ring-web",
+      "macos/segmented-control",
+      "web/multi-select",
+      "web/choice-cards"
+    ]
+  },
+  {
+    "slug": "web/tabs",
+    "platform": "web",
+    "title": "Tabs",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "role=\"tablist\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"tab\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"tabpanel\""
+      },
+      {
+        "k": "Radix",
+        "v": "Tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Tab list",
+        "code": "role=\"tablist\""
+      },
+      {
+        "name": "Active-tab indicator",
+        "code": "aria-selected=\"true\""
+      },
+      {
+        "name": "Tab panel",
+        "code": "role=\"tabpanel\""
+      }
+    ],
+    "related": [
+      "web/accordion",
+      "web/toggle-group",
+      "macos/segmented-control",
+      "web/carousel",
+      "web/pagination",
+      "web/steps",
+      "web/scrollspy",
+      "web/bottom-navigation"
+    ]
+  },
+  {
+    "slug": "web/text-animations",
+    "platform": "web",
+    "title": "Typewriter vs. Rotating Words vs. Text Shimmer",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "background-clip: text"
+      },
+      {
+        "k": "CSS",
+        "v": "steps()"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "shimmer"
+      },
+      {
+        "k": "Magic UI",
+        "v": "<TypingAnimation>"
+      },
+      {
+        "k": "Magic UI",
+        "v": "<WordRotate>"
+      },
+      {
+        "k": "motion-primitives",
+        "v": "<TextShimmer>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Typing caret",
+        "code": "cursorStyle (Magic UI TypingAnimation)"
+      },
+      {
+        "name": "Incoming word",
+        "code": "<WordRotate> (Magic UI)"
+      },
+      {
+        "name": "Shine band",
+        "code": "background-clip: text"
+      }
+    ],
+    "related": [
+      "web/text-scramble",
+      "web/skeleton-spinner",
+      "web/marquee",
+      "macos/insertion-caret",
+      "web/number-animations"
+    ]
+  },
+  {
+    "slug": "web/text-scramble",
+    "platform": "web",
+    "title": "Text Scramble (Decode Effect)",
+    "api": "",
+    "code": [
+      {
+        "k": "GSAP",
+        "v": "ScrambleTextPlugin"
+      },
+      {
+        "k": "JS",
+        "v": "requestAnimationFrame + charset swap"
+      },
+      {
+        "k": "CSS",
+        "v": "font-variant-numeric: tabular-nums"
+      },
+      {
+        "k": "A11y",
+        "v": "aria-label + aria-hidden churn"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Glyph churn",
+        "code": "chars (ScrambleTextPlugin)"
+      }
+    ],
+    "related": [
+      "web/marquee",
+      "web/skeleton-spinner",
+      "web/text-animations",
+      "web/number-animations"
+    ]
+  },
+  {
+    "slug": "web/three-dots",
+    "platform": "web",
+    "title": "The Three Dots (Overflow Menu)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<button>"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-haspopup=\"menu\""
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-expanded=\"true|false\""
+      },
+      {
+        "k": "CSS",
+        "v": "text-overflow: ellipsis"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Horizontal dots (meatballs / More)",
+        "code": "button[aria-haspopup=\"menu\"]"
+      },
+      {
+        "name": "Vertical dots (kebab menu)",
+        "code": "button[aria-haspopup=\"menu\"]"
+      },
+      {
+        "name": "Three lines (hamburger menu)",
+        "code": "button[aria-controls]"
+      },
+      {
+        "name": "Command ellipsis",
+        "code": "<button>Open…</button>"
+      }
+    ],
+    "related": [
+      "web/truncation",
+      "web/popover-dropdown-tooltip",
+      "web/dialog-drawer-sheet",
+      "macos/context-menu",
+      "web/scrim",
+      "web/hamburger-menu",
+      "web/chat-bubble",
+      "web/waffle-menu"
+    ]
+  },
+  {
+    "slug": "web/time-pickers",
+    "platform": "web",
+    "title": "Wheel Picker vs. Time Field vs. Clock Dial",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<input type=\"time\">"
+      },
+      {
+        "k": "UIKit",
+        "v": "UIDatePickerStyle.wheels"
+      },
+      {
+        "k": "SwiftUI",
+        "v": ".datePickerStyle(.wheel)"
+      },
+      {
+        "k": "Jetpack Compose",
+        "v": "TimePicker"
+      },
+      {
+        "k": "Material UI",
+        "v": "<TimeClock />"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSDatePicker.Style.clockAndCalendar"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Selection band",
+        "code": ""
+      },
+      {
+        "name": "Focused segment",
+        "code": "<input type=\"time\">"
+      },
+      {
+        "name": "Clock hand",
+        "code": "TimePicker (Jetpack Compose) · TimeClock (Material UI)"
+      }
+    ],
+    "related": [
+      "web/date-picker",
+      "macos/stepper",
+      "web/form-field",
+      "web/otp-input",
+      "web/number-animations"
+    ]
+  },
+  {
+    "slug": "web/timeline",
+    "platform": "web",
+    "title": "Timeline",
+    "api": "",
+    "code": [
+      {
+        "k": "Material UI",
+        "v": "<Timeline>"
+      },
+      {
+        "k": "HTML",
+        "v": "<ol>"
+      },
+      {
+        "k": "Ant Design",
+        "v": "<Timeline items={items} />"
+      },
+      {
+        "k": "Chakra UI",
+        "v": "<Timeline.Root>"
+      },
+      {
+        "k": "HTML",
+        "v": "<time datetime=\"2026-09-20\">"
+      },
+      {
+        "k": "Material UI",
+        "v": "<TimelineOppositeContent>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Timeline dot",
+        "code": "<TimelineDot />"
+      },
+      {
+        "name": "Timeline connector",
+        "code": "<TimelineConnector />"
+      },
+      {
+        "name": "Opposite content",
+        "code": "<TimelineOppositeContent>"
+      },
+      {
+        "name": "In-progress item",
+        "code": "loading: true"
+      }
+    ],
+    "related": [
+      "web/steps",
+      "web/progress-indicators",
+      "web/card"
+    ]
+  },
+  {
+    "slug": "web/toast",
+    "platform": "web",
+    "title": "Toast (Snackbar)",
+    "api": "",
+    "code": [
+      {
+        "k": "ARIA",
+        "v": "role=\"status\""
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "Toaster"
+      },
+      {
+        "k": "Sonner",
+        "v": "toast()"
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-live=\"polite\""
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Toast viewport",
+        "code": "Toaster"
+      },
+      {
+        "name": "Status message",
+        "code": "role=\"status\""
+      },
+      {
+        "name": "Toast action",
+        "code": "ToastAction"
+      }
+    ],
+    "related": [
+      "web/scrim",
+      "web/empty-state",
+      "web/popover-dropdown-tooltip",
+      "web/spring",
+      "web/alert-callout-banner",
+      "web/chat-bubble",
+      "web/selection-toolbar"
+    ]
+  },
+  {
+    "slug": "web/toggle-group",
+    "platform": "web",
+    "title": "Toggle Group (Segmented Control)",
+    "api": "",
+    "code": [
+      {
+        "k": "Radix",
+        "v": "ToggleGroup"
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"radiogroup\""
+      },
+      {
+        "k": "ARIA",
+        "v": "role=\"radio\""
+      },
+      {
+        "k": "ARIA",
+        "v": "aria-checked"
+      },
+      {
+        "k": "shadcn/ui",
+        "v": "ToggleGroup"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Selected toggle",
+        "code": "aria-checked"
+      },
+      {
+        "name": "Segment divider",
+        "code": "ToggleGroup"
+      }
+    ],
+    "related": [
+      "web/tabs",
+      "web/switch-checkbox-radio",
+      "macos/segmented-control",
+      "web/badge-chip-pill",
+      "web/choice-cards"
+    ]
+  },
+  {
+    "slug": "web/truncation",
+    "platform": "web",
+    "title": "Truncation (Ellipsis & Line Clamp)",
+    "api": "",
+    "code": [
+      {
+        "k": "CSS",
+        "v": "text-overflow: ellipsis"
+      },
+      {
+        "k": "CSS",
+        "v": "-webkit-line-clamp"
+      },
+      {
+        "k": "CSS",
+        "v": "white-space: nowrap"
+      },
+      {
+        "k": "AppKit",
+        "v": "NSLineBreakMode.byTruncatingMiddle"
+      },
+      {
+        "k": "CSS",
+        "v": "mask-image"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "End ellipsis",
+        "code": "text-overflow: ellipsis"
+      },
+      {
+        "name": "Line clamp",
+        "code": "-webkit-line-clamp"
+      },
+      {
+        "name": "Middle truncation",
+        "code": "NSLineBreakMode.byTruncatingMiddle"
+      },
+      {
+        "name": "Fade-out (soft truncation)",
+        "code": "mask-image"
+      }
+    ],
+    "related": [
+      "web/three-dots",
+      "web/breadcrumbs",
+      "web/marquee",
+      "web/pagination",
+      "web/scroll-edge-fade"
+    ]
+  },
+  {
+    "slug": "web/waffle-menu",
+    "platform": "web",
+    "title": "Waffle Menu (App Launcher)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<button aria-expanded aria-controls>"
+      },
+      {
+        "k": "HTML",
+        "v": "<div popover>"
+      },
+      {
+        "k": "Material Symbols",
+        "v": "apps"
+      },
+      {
+        "k": "Fluent UI",
+        "v": "WaffleIcon"
+      },
+      {
+        "k": "Atlassian",
+        "v": "<AppSwitcher>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Waffle button (nine dots)",
+        "code": "<button aria-expanded>"
+      },
+      {
+        "name": "App panel (launcher)",
+        "code": "<div popover>"
+      }
+    ],
+    "related": [
+      "web/three-dots",
+      "web/hamburger-menu",
+      "web/popover-dropdown-tooltip",
+      "web/header-navbar",
+      "web/bento-grid",
+      "web/account-menu"
+    ]
+  },
+  {
+    "slug": "web/selftest-waffle",
+    "platform": "web",
+    "title": "Selftest Waffle (temporary)",
+    "api": "",
+    "code": [
+      {
+        "k": "HTML",
+        "v": "<button aria-expanded aria-controls>"
+      },
+      {
+        "k": "HTML",
+        "v": "<div popover>"
+      },
+      {
+        "k": "Material Symbols",
+        "v": "apps"
+      },
+      {
+        "k": "Fluent UI",
+        "v": "WaffleIcon"
+      },
+      {
+        "k": "Atlassian",
+        "v": "<AppSwitcher>"
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Waffle button (nine dots)",
+        "code": "<button aria-expanded>"
+      },
+      {
+        "name": "App panel (launcher)",
+        "code": "<div popover>"
+      }
+    ],
+    "related": [
+      "web/three-dots",
+      "web/hamburger-menu",
+      "web/popover-dropdown-tooltip",
+      "web/header-navbar",
+      "web/bento-grid",
+      "web/account-menu"
+    ]
+  }
 ]
