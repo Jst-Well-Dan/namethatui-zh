@@ -1,13 +1,16 @@
 name: 上游自动同步
 
-# 每天 01:17 UTC = 09:17 北京时间；也可手动触发
+# 每周一 01:17 UTC = 09:17 北京时间检查一次；也可手动触发。
+# 只有真的出现新词条时才会开 PR 并给你发「待审」邮件（GitHub 默认的 review request 通知）；
+# 没有新增就什么都不做，最多隔周更新一行 lastChecked。
 on:
   schedule:
-    - cron: '17 1 * * *'
+    - cron: '17 1 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
   issues: write
 
 concurrency:
@@ -28,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 抓取 + 翻译 + 生成
+      - name: 抓取 + 起草 + 生成
         id: sync
         env:
           # 上游对云主机 IP 返回 403，直接走代理
@@ -38,47 +41,67 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: |
           set +e
-          node tools/upstream-sync.mjs --report upstream-report.md
+          node tools/upstream-sync.mjs --report sync-report.md
           code=$?
           set -e
           echo "code=$code" >> "$GITHUB_OUTPUT"
           case "$code" in
-            0) echo "同步完成" ;;
-            2) echo "actionable=true" >> "$GITHUB_OUTPUT" ;;
+            0) echo "检查完毕" ;;
+            2) echo "::warning::部分词条未通过校验，报告已写入 PR / issue" ;;
             3) echo "::error::抓取上游或执行 build.py 失败" ; exit 1 ;;
             4) echo "::error::检测到上游新增词条，但未配置 LLM_API_KEY（Settings → Secrets and variables → Actions）" ; exit 1 ;;
             *) echo "::error::未知退出码 $code" ; exit 1 ;;
           esac
+          if [ -n "$(git status --porcelain -- content)" ]; then
+            echo "content=true" >> "$GITHUB_OUTPUT"
+          fi
           echo "--- 报告 ---"
-          cat upstream-report.md 2>/dev/null || true
+          cat sync-report.md 2>/dev/null || true
 
-      - name: 记录到 issue（仅部分失败时）
-        if: steps.sync.outputs.actionable == 'true'
+      - name: 起草好了 → 开 PR 等审
+        if: steps.sync.outputs.content == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="upstream/$(date -u +%G-W%V)"
+          git checkout -B "$branch"
+          git add -A -- content data tools/upstream-snapshot.json
+          git commit -m "feat(content): 自动起草上游新增词条"
+          git push -f origin "$branch"
+
           gh label create upstream --color FFA500 --description "上游站点更新" 2>/dev/null || true
-          number=$(gh issue list --label upstream --state open --limit 1 --json number --jq '.[0].number // empty')
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body-file upstream-report.md
-            echo "已把报告追加到 #$number"
-          else
-            printf '%s\n\n' "由 \`上游自动同步\` workflow 自动维护：翻译失败或部分失败的词条会记录在这里。" > /tmp/issue.md
-            url=$(gh issue create --title "上游自动同步：待处理记录" --label upstream --body-file /tmp/issue.md)
-            number="${url##*/}"
-            gh issue comment "$number" --body-file upstream-report.md
-            echo "已创建 #$number"
+
+          if gh pr list --head "$branch" --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "本周 PR 已存在，内容已更新，不重复创建"
+            exit 0
           fi
 
-      - name: 提交自动收录的内容
+          added=$(grep -m1 '本次新增' sync-report.md 2>/dev/null | grep -oE '[0-9]+' | head -1 || true)
+          title="上游新增 ${added:-若干} 条：中文草稿待审"
+          {
+            echo "@Jst-Well-Dan 上游有新词条，中文草稿已生成，等你过一眼。"
+            echo
+            cat sync-report.md 2>/dev/null || echo "无报告"
+            echo
+            echo "---"
+            echo "- 合并后 Pages 会自动重建，约 30 秒上线。"
+            echo "- 想改中文：直接在网页上编辑 \`content/chunk-auto.json\`，本 PR 会自动更新；或本地改完推到 \`$branch\`。"
+            echo "- 不合并也不会有副作用：站点保持原样，下周会重新检测。"
+          } > /tmp/pr.md
+          gh pr create --base main --head "$branch" --title "$title" \
+            --label upstream --reviewer Jst-Well-Dan --body-file /tmp/pr.md
+
+      - name: 没有新词条 → 只留一行检查记录
+        if: steps.sync.outputs.content != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- content data tools/upstream-snapshot.json
+          git add -A -- tools/upstream-snapshot.json
           if git diff --cached --quiet; then
-            echo "没有需要提交的改动"
+            echo "快照无变化，不提交"
             exit 0
           fi
-          added=$(git diff --cached --numstat -- data | awk '{a+=$1} END {print a+0}')
-          git commit -m "feat(content): 自动收录上游新增词条（${added} 行）"
+          git commit -m "chore(upstream): 每周检查，上游无新增"
           git push

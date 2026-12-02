@@ -96,18 +96,23 @@ python build.py
 | 悬停解剖条目 | 左侧 demo 中对应部件亮起紫色描边并浮出编号标签 |
 | 主题按钮 | 浅色 / 深色切换，首次跟随系统，之后记住选择 |
 
-## 上游自动同步
+## 上游自动同步（每周一次，草稿待人审）
 
-上游新增词条后，GitHub Actions 会自动翻译、生成、提交并上线，不需要人工搬砖。
+上游新增词条后，GitHub Actions 起草中文 → 开 PR → 你点 merge 才上线。没有新增就完全不打扰你。
 
-流程（`.github/workflows/upstream-autosync.yml`，每天 09:17 北京时间，也可手动触发）：
+`.github/workflows/upstream-autosync.yml`，每周一 09:17 北京时间（`17 1 * * 1`），也可手动触发：
 
 1. 抓 `sitemap.xml` + `feed.xml`（云主机 IP 被 Cloudflare 403 时自动走 `r.jina.ai` 代理）；
 2. 与 `tools/upstream-snapshot.json` 比对，取出新增 slug；
-3. 抓词条详情页，拿到英文标题、API、解剖部件、代码名称对照；
-4. 调 LLM（任何 OpenAI 兼容端点）生成中文词条：注入 101 条已有译名做术语表，校验长度、条数、部件一一对应、禁用译法，不合格重试一次；
+3. 抓详情页，拿到英文标题、API、解剖部件、代码名称对照；
+4. 调 LLM（任何 OpenAI 兼容端点）起草中文：注入已收 101 条译名做术语表，校验长度、条数、部件一一对应、禁用译法，不合格重试一次；
 5. 写入 `content/chunk-auto.json` + `content/_ref.json`，跑 `build.py` 重新生成 `data/terms-*.js`；
-6. 提交推送 → Pages 自动重建。详情页会标注「由 AI 自动补全，欢迎提 PR 修订」。
+6. 推分支 `upstream/YYYY-Www` 并开 PR，**把你设为 reviewer** —— GitHub 默认就会发一封「review requested」邮件给你；
+7. 你 merge → Pages 自动重建。想改中文就在网页上编辑 `content/chunk-auto.json`，PR 会自动更新。
+
+PR 正文第一行会 `@` 你：这是通知的**保底通道**——GitHub 的 @mention 邮件默认一定发；`review requested` 只在「PR 作者不是被请求人」时生效（真实运行时作者是 `github-actions[bot]`，所以两者都会到）。
+
+没有新增时不会开 PR、不发通知，最多提交一行 `lastChecked`（`chore(upstream): 每周检查，上游无新增`），让「使用说明」页的同步状态保持真实。
 
 ### 启用（一次性配置）
 
@@ -128,28 +133,30 @@ python build.py
 | 通义（兼容模式） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
 | OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
 
+邮件不用另配：PR 的 reviewer 通知就是 GitHub 自带的邮件。想换更正式的邮件（自定义正文、可存档），再加 `RESEND_API_KEY` / `MAIL_TO` / `MAIL_FROM` 三个 secret，用 Resend 补发一份即可。
+
 成本很低：只在检测到新词条时才调用，一条词条一次请求（约 5k 输入 / 1.5k 输出 token）。
 
 ### 本地预演
 
 ```bash
 node tools/upstream-watch.mjs                                  # 只检测，出报告
-LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --dry          # 只翻译，打印结果不落盘
+LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --dry          # 只起草，打印结果不落盘
 LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --max 8        # 最多处理 8 条
 LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --only web/foo # 只处理指定词条
 ```
 
-退出码：`0` 无变化或全部成功 · `2` 部分失败（报告写进 issue）· `3` 抓取或构建失败 · `4` 检测到新增但未配置 key。
+退出码：`0` 无变化或全部成功 · `2` 部分失败（报告写进 PR）· `3` 抓取或构建失败 · `4` 检测到新增但未配置 key。
 
 ### 质量守门
 
 - **术语表注入**：把已有 101 条的中英对照和同平台部件叫法塞进 prompt，新词条不会自成一套。
 - **结构化校验**：`zh ≤ 28 字`、`tag 6–40`、`def 40–380`、`phrases 2–5`、`parts 必须与原文部件数一一对应`、禁用译法黑名单（如「折叠的祖先」「附窗」）。
 - **不编造 API**：`api`、代码名称、部件里的代码符号全部来自抓取结果，模型只写中文与释义。
-- **失败不污染**：校验不过重试一次，仍失败就不写入，报告进 issue；自动条目带 `auto: true` 标记，详情页可见。
-- **人工优先**：想手改直接编辑 `content/chunk-auto.json`（或把条目挪进 `content/chunk-1..7.json`），删掉 `auto` 字段就不再显示自动标注。
+- **失败不污染**：校验不过重试一次，仍失败就不写入；站点保持原状。
+- **人工优先**：自动条目带 `auto: true`，详情页会标注「由 AI 自动补全，欢迎提 PR 修订」；删掉该字段就不再显示标注。
 
-### 只想要通知、不想自动写
+### 只想要通知、不想碰 PR
 
 `node tools/upstream-watch.mjs --markdown r.md` 只检测出报告；或者直接订阅上游 RSS：<https://namethatui.com/feed.xml>。
 
