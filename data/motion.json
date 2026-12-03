@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-03T08:39:52.442Z",
+  "sources": {
+    "stylesheets": [
+      "https://namethatui.com/_next/static/chunks/1-29zgo90bvf9.css",
+      "https://namethatui.com/_next/static/chunks/1t8rdnml4pd78.css"
+    ],
+    "pages": [
+      "https://namethatui.com/web/spring",
+      "https://namethatui.com/web/easing"
+    ]
+  },
+  "keyframes": {
+    "marquee-scroll": {
+      "block": "@keyframes marquee-scroll { to { margin-left:var(--marquee-end) } }",
+      "users": [
+        {
+          "selector": ".animate-marquee",
+          "declaration": "animation:14s linear infinite marquee-scroll"
+        }
+      ]
+    },
+    "ntui-typing": {
+      "block": "@keyframes ntui-typing { 0%,60%,to { opacity:.55;transform:translateY(0) } 30% { opacity:1;transform:translateY(-3px) } }",
+      "users": [
+        {
+          "selector": ".motion-safe\\:animate-\\[ntui-typing_1\\.1s_ease-in-out_infinite\\]",
+          "declaration": "animation:1.1s ease-in-out infinite ntui-typing"
+        }
+      ]
+    },
+    "caret-blink": {
+      "block": "@keyframes caret-blink { 0%,70%,to { opacity:1 } 20%,50% { opacity:0 } }",
+      "users": [
+        {
+          "selector": ".animate-caret-blink",
+          "declaration": "animation:1.25s ease-out infinite caret-blink"
+        }
+      ]
+    },
+    "shimmer-sweep": {
+      "block": "@keyframes shimmer-sweep { 0% { transform:translate(-250%)skew(-12deg) } to { transform:translate(350%)skew(-12deg) } }",
+      "users": [
+        {
+          "selector": ".animate-shimmer-sweep",
+          "declaration": "animation:1.6s ease-in-out infinite shimmer-sweep"
+        }
+      ]
+    },
+    "dock-bounce": {
+      "block": "@keyframes dock-bounce { 0% { transform:translateY(0) } 40% { transform:translateY(-13px) } to { transform:translateY(0) } }",
+      "users": [
+        {
+          "selector": ".animate-dock-bounce",
+          "declaration": "animation:.5s cubic-bezier(.28,.84,.42,1) dock-bounce"
+        }
+      ]
+    },
+    "ntui-ping": {
+      "block": "@keyframes ntui-ping { 0% { opacity:.55;transform:scale(1) } 60%,to { opacity:0;transform:scale(3.2) } }",
+      "users": [
+        {
+          "selector": ".ntui-ping",
+          "declaration": "animation:2.8s cubic-bezier(0,0,.2,1) infinite ntui-ping"
+        }
+      ]
+    },
+    "ntuiTaShine": {
+      "block": "@keyframes ntuiTaShine { from { background-position: 100% 0 } to { background-position: 0 0 } }",
+      "users": [
+        {
+          "selector": ".ntui-ta-shine",
+          "declaration": "animation: ntuiTaShine 2s linear infinite"
+        }
+      ],
+      "source": "inline-style"
+    },
+    "ntuiTaBlink": {
+      "block": "@keyframes ntuiTaBlink { 50% { opacity: 0 } }",
+      "users": [
+        {
+          "selector": ".ntui-ta-blink",
+          "declaration": "animation: ntuiTaBlink 1s steps(1) infinite"
+        }
+      ],
+      "source": "inline-style"
+    }
+  },
+  "curves": {
+    "spring": {
+      "value": "linear(0,0.11,0.35,0.63,0.87,1.04,1.125,1.15,1.135,1.09,1.035,0.99,0.963,0.955,0.962,0.977,0.993,1.004,1.008,1.006,1.002,0.999,0.998,0.999,1)",
+      "durationMs": 1300
+    },
+    "easeOut": {
+      "value": "cubic-bezier(0,0,0.58,1)",
+      "durationMs": 900
+    },
+    "easing": {
+      "values": [
+        "cubic-bezier(0,0,0.58,1)",
+        "cubic-bezier(0.4,0,0.2,1)",
+        "cubic-bezier(.4,0,.2,1)"
+      ],
+      "durationMs": 1200
+    }
+  }
+}

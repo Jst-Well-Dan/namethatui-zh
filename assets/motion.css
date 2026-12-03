@@ -1,0 +1,38 @@
+/* 自动生成：node tools/extract-motion.mjs —— 别手改，改上游再跑一次 */
+/* 来源：/_next/static/chunks/1-29zgo90bvf9.css , /_next/static/chunks/1t8rdnml4pd78.css */
+/* 生成时间：2026-12-03T08:39:52.442Z */
+
+:root {
+  --motion-spring-curve: linear(0,0.11,0.35,0.63,0.87,1.04,1.125,1.15,1.135,1.09,1.035,0.99,0.963,0.955,0.962,0.977,0.993,1.004,1.008,1.006,1.002,0.999,0.998,0.999,1);
+  --motion-spring-duration: 1300ms;
+  --motion-ease-out-curve: cubic-bezier(0,0,0.58,1);
+  --motion-ease-out-duration: 900ms;
+  --motion-easing-duration: 1200ms;
+  --marquee-end: -50%;
+  --motion-marquee-scroll-duration: 14s;
+  --motion-ntui-typing-duration: 1.1s;
+  --motion-caret-blink-duration: 1.25s;
+  --motion-shimmer-sweep-duration: 1.6s;
+  --motion-dock-bounce-duration: .5s;
+  --motion-ntui-ping-duration: 2.8s;
+  --motion-ntuiTaShine-duration: 2s;
+  --motion-ntuiTaBlink-duration: 1s;
+  --motion-marquee-scroll-ease: linear;
+  --motion-ntui-typing-ease: ease-in-out;
+  --motion-caret-blink-ease: ease-out;
+  --motion-shimmer-sweep-ease: ease-in-out;
+  --motion-dock-bounce-ease: cubic-bezier(.28,.84,.42,1);
+  --motion-ntui-ping-ease: cubic-bezier(0,0,.2,1);
+  --motion-ntuiTaShine-ease: linear;
+  --motion-ntuiTaBlink-ease: steps(1);
+}
+
+/* 上游的命名 keyframes，原样搬过来：曲线就是这些 demo 的内容 */
+@keyframes marquee-scroll { to { margin-left:var(--marquee-end) } }
+@keyframes ntui-typing { 0%,60%,to { opacity:.55;transform:translateY(0) } 30% { opacity:1;transform:translateY(-3px) } }
+@keyframes caret-blink { 0%,70%,to { opacity:1 } 20%,50% { opacity:0 } }
+@keyframes shimmer-sweep { 0% { transform:translate(-250%)skew(-12deg) } to { transform:translate(350%)skew(-12deg) } }
+@keyframes dock-bounce { 0% { transform:translateY(0) } 40% { transform:translateY(-13px) } to { transform:translateY(0) } }
+@keyframes ntui-ping { 0% { opacity:.55;transform:scale(1) } 60%,to { opacity:0;transform:scale(3.2) } }
+@keyframes ntuiTaShine { from { background-position: 100% 0 } to { background-position: 0 0 } }
+@keyframes ntuiTaBlink { 50% { opacity: 0 } }

@@ -32,12 +32,16 @@ assets/
   app.js                路由、搜索、筛选、命令面板、查词、复制
   demos.js              80+ 个定制 demo 渲染器（含通用示意图兜底）
   demos-extra.js        补充 demo（macOS 控件、日历、遮罩等）
+  motion.css            从上游抽取的动效真值（时序曲线 + 命名 keyframes），自动生成
 data/terms-1..7.js      生成的词条数据（window.NTUI_TERMS）
+data/motion.json        上游动效原始数值（曲线、时长、keyframes 来源）
 content/
   chunk-1..7.json       中文词条源文件（**改内容改这里**）
   _ref.json             结构参考：slug / api / 代码名称 / 解剖部件代码 / 相关词条
 build.py                合并 content/*.json + _ref.json → data/terms-*.js
 tools/qa-shot.mjs       用 CDP 精确设定视口截图
+tools/demo-audit.mjs     demo 漂移审计：我们自绘的 vs 上游的，分五档
+tools/extract-motion.mjs 从上游抽动效真值 → assets/motion.css + data/motion.json
 tools/qa-test.mjs       交互冒烟测试（搜索、面板、详情、查词、移动端溢出、全路由）
 ```
 
@@ -114,6 +118,31 @@ PR 正文第一行会 `@` 你：这是通知的**保底通道**——GitHub 的 
 
 没有新增时不会开 PR、不发通知，最多提交一行 `lastChecked`（`chore(upstream): 每周检查，上游无新增`），让「使用说明」页的同步状态保持真实。
 
+### 检测两个维度，处置分三类
+
+周任务不只盯「新增了谁」，而是两维度一起看：
+
+1. **词条维度** —— sitemap 的 slug 集合（新增 / 移除）+ 每个 `<url>` 里的 `<lastmod>`（已有词条被修改）。lastmod 存进 `tools/upstream-snapshot.json` 的 `lastmod` 字段；旧快照没有这个字段时，第一次只建基线，不会把 101 条全报成「变了」。
+2. **动效维度** —— 重跑 `extract-motion.mjs`；`assets/motion.css` 变了就说明上游调了曲线或时长。
+
+处置按变更类型分开，因为风险不一样：
+
+| 变更 | 处置 | 为什么 |
+| --- | --- | --- |
+| 新词条 | LLM 起草中文 → 开 PR 等审 | 已有流程 |
+| 动效数值变了 | **直接提交** `assets/motion.css` | 是事实性数字，没有译法争议 |
+| 已有词条改了 | 不自动改中文，只跑 `demo-audit` 把漂移写进 PR 正文 | 中文是人工资产，机器覆盖会冲掉 371 条译法 |
+
+本地演练这三步：
+
+```bash
+node tools/upstream-watch.mjs --changed-slugs    # 只打印变了的 slug（逗号分隔，日志走 stderr）
+node tools/demo-audit.mjs --only web/spring,web/tabs --out .cache/demo-drift.changed.json
+node tools/extract-motion.mjs --refresh          # 重新抽动效真值
+```
+
+`--changed-slugs` 的 stdout 只有 slug 列表，可以直接 `slugs=$(node tools/upstream-watch.mjs --changed-slugs 2>/dev/null)`；退出码 `2` 表示本次有变化。
+
 ### 启用（一次性配置）
 
 在仓库 Settings → Secrets and variables → Actions 添加：
@@ -175,6 +204,57 @@ LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --only web/foo # 只处理指定
 
 - **定制 demo**：`assets/demos*.js` 里手写，能真实交互（切标签、开手风琴、弹 Toast、拖对比条、切换开关、拖动滑块……）。
 - **示意图兜底**：没有定制 demo 的词条，按 `kind` 用解剖部件名生成一张线框示意，保证卡片不空、信息不假。
+
+### 复刻层级（重要）
+
+这个项目的 demo **不是**从原站搬的，是照着「解剖部件名 + 中文释义」重画的。复刻分三层，目前只对齐了第一层：
+
+| 层 | 内容 | 现状 | 目标 |
+| --- | --- | --- | --- |
+| **信息层** | 词条、术语、API、部件划分 | 已对齐（101/101） | 保持 |
+| **结构层** | demo 由几个部件、标几个号、相对位置 | 靠名字猜 | 对齐**部件数量与编号**，视觉仍用自有设计语言 |
+| **实现层** | DOM 结构、CSS 数值、时序曲线 | 全原创 | **只对动效类照抄数值**（曲线就是内容，不搬就是错的） |
+
+判定依据不是感觉，用 `tools/demo-audit.mjs` 量出来：
+
+```bash
+node tools/demo-audit.mjs              # 走缓存，缺的才抓；结果写 tools/demo-drift.{json,md}
+node tools/demo-audit.mjs --refresh    # 全部重抓
+node tools/demo-audit.mjs --only web/spring
+```
+
+每个词条落进五档之一：
+
+| 判定 | 含义 | 处理 |
+| --- | --- | --- |
+| `content-drift` | 中文条目的部件数 ≠ `_ref.json` 解剖条目数 | 先修内容 |
+| `motion-drift` A | 词条讲的就是时间轴，原站有真实曲线而我们没有 | 必修：照抄数值 |
+| `motion-drift` B | 只有 hover / 进场这类微过渡 | 待判断 |
+| `structure-drift` | demo 里标了不存在的解剖编号（点了没去处） | 必修 |
+| `shape-gap` | 元素量差 3 倍以上 | 只记录，不追像素 |
+
+`_ref.json` 没有 `demo` 字段，现在靠 `slug.split('/')[1]` 猜渲染器；加词条时若出现跨平台同名（如 `web/window` 与 `macos/window`），需要先补字段。
+
+### 动效真值（A 档怎么做）
+
+动效类词条的曲线**不手写**，从上游抽：
+
+```bash
+node tools/extract-motion.mjs          # 走 .cache，缺的才抓；--refresh 全部重抓
+```
+
+产出两个文件（都提交进库）：
+
+- `assets/motion.css` —— `:root` 里的 `--motion-spring-curve`、`--motion-ease-out-duration` 等变量 + 上游原样的 6 个命名 keyframes（`marquee-scroll` / `ntui-typing` / `caret-blink` / `shimmer-sweep` / `dock-bounce` / `ntui-ping`）。它由 `index.html` 在 `style.css` 之前引用，**别手改**。
+- `data/motion.json` —— 同上数值 + 来源 URL，供查证。
+
+demo 侧只写几何和结构，曲线一律用 `var(--motion-*)`：
+
+```css
+.dm-dot.spring { animation: dmSpring 2600ms var(--motion-spring-curve) infinite; }
+```
+
+这样上游调了刚度/时长，重跑一次脚本就同步，不用改 demo。目前接上的：spring（双轨对照）、easing（三条曲线同比 1200ms）、marquee（14s linear + 精确复制两段）、聊天打字点、状态点 ping、骨架屏 shimmer。
 
 ## QA
 

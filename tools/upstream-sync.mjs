@@ -250,12 +250,42 @@ async function main() {
   todo = todo.slice(0, max);
 
   console.log(`[sync] 上游 ${c.remote.terms.length} 条 · 本地 ${known.size} 条 · 待处理 ${todo.length} 条`);
+  if (c.changedSlugs.length) console.log(`[sync] 上游修改了 ${c.changedSlugs.length} 条已有词条（中文不自动改，只复查 demo）`);
+
+  // 给 CI 的 demo 审计用：上游改过的 + 本次新增的，逗号分隔
+  if (!has('--dry')) {
+    try {
+      const dir = path.join(ROOT, '.cache');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'changed-slugs.txt'), [...c.changedSlugs, ...todo].join(','), 'utf8');
+    } catch {}
+  }
 
   if (!todo.length) {
     if (!has('--dry')) {
       writeSnapshot({ now, remote: c.remote, previous: c.snapshot, feedBySlug: c.feedBySlug });
       if (c.removed.length || c.newPages.length) {
         console.log(`[sync] 移除 ${c.removed.length} · 新页面 ${c.newPages.length}（仅记录，不改站点）`);
+      }
+      const out = opt('--report');
+      if (out && (c.changedSlugs.length || c.removed.length || c.newPages.length || c.feedNew.length)) {
+        fs.writeFileSync(
+          out,
+          mdReport({
+            now,
+            base: c.base,
+            added: [],
+            removed: c.removed,
+            renamed: [],
+            newPages: c.newPages,
+            changed: c.changedSlugs,
+            feedNew: c.feedNew,
+            failed: [],
+            remoteTotal: c.remote.terms.length,
+            localTotal: localTotalSafe(),
+          }),
+          'utf8'
+        );
       }
     }
     process.exitCode = 0;
@@ -274,6 +304,7 @@ async function main() {
       removed: c.removed,
       renamed: [],
       newPages: c.newPages,
+      changed: c.changedSlugs,
       feedNew: c.feedNew,
       failed: refs.filter((r) => !r.ok),
       remoteTotal: c.remote.terms.length,
@@ -328,7 +359,27 @@ async function main() {
   if (failures.length) {
     console.log(`[sync] 失败 ${failures.length} 条：${failures.map((f) => `${f.slug}(${f.error.slice(0, 60)})`).join(' · ')}`);
   }
-  console.log(`[sync] 完成：新增 ${addedContent.length} 条，失败 ${failures.length} 条`);
+  const reportOut = opt('--report');
+  if (reportOut && !has('--dry')) {
+    fs.writeFileSync(
+      reportOut,
+      mdReport({
+        now,
+        base: c.base,
+        added: addedRefs,
+        removed: c.removed,
+        renamed: [],
+        newPages: c.newPages,
+        changed: c.changedSlugs,
+        feedNew: c.feedNew,
+        failed: failures,
+        remoteTotal: c.remote.terms.length,
+        localTotal: localTotalSafe(),
+      }),
+      'utf8'
+    );
+  }
+  console.log(`[sync] 完成：新增 ${addedContent.length} 条，修改 ${c.changedSlugs.length} 条，失败 ${failures.length} 条`);
   process.exitCode = failures.length ? 2 : 0;
 }
 

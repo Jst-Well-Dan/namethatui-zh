@@ -68,16 +68,30 @@ export const strip = (s) =>
     .trim();
 
 export function parseSitemap(xml) {
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   const terms = [];
   const pages = [];
-  for (const u of urls) {
-    const rel = u.replace(ORIGIN, '') || '/';
+  const lastmod = {};
+  // 优先按 <url> 成对解析，才能把 <loc> 和 <lastmod> 对应起来
+  const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  const pairs = blocks.length
+    ? blocks
+        .map((b) => ({
+          loc: (b.match(/<loc>([^<]+)<\/loc>/) || [])[1],
+          lm: (b.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || '',
+        }))
+        .filter((p) => p.loc)
+    : [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => ({ loc: m[1], lm: '' }));
+
+  for (const { loc, lm } of pairs) {
+    const rel = loc.trim().replace(ORIGIN, '') || '/';
     const m = rel.match(/^\/(web|macos)\/([a-z0-9-]+)$/);
-    if (m) terms.push(`${m[1]}/${m[2]}`);
-    else if (rel !== '/') pages.push(rel);
+    if (m) {
+      const slug = `${m[1]}/${m[2]}`;
+      terms.push(slug);
+      if (lm) lastmod[slug] = lm;
+    } else if (rel !== '/') pages.push(rel);
   }
-  return { terms: [...new Set(terms)], pages: [...new Set(pages)] };
+  return { terms: [...new Set(terms)], pages: [...new Set(pages)], lastmod };
 }
 
 export function parseFeed(xml) {
@@ -159,7 +173,10 @@ export function writeSnapshot({ now, remote, previous, feedBySlug }) {
   for (const s of remote.terms) terms[s] = previous?.terms?.[s] || now;
   const titles = { ...(previous?.titles || {}) };
   for (const [slug, it] of feedBySlug) if (it.title) titles[slug] = it.title;
-  const payload = { lastChecked: now, terms, titles, pages: remote.pages };
+  // lastmod 是上游给的修改时间，用来发现「已有词条被改了」而不仅是「新增了谁」
+  const lastmod = { ...(previous?.lastmod || {}) };
+  for (const [slug, lm] of Object.entries(remote.lastmod || {})) lastmod[slug] = lm;
+  const payload = { lastChecked: now, terms, titles, pages: remote.pages, lastmod };
   fs.writeFileSync(SNAPSHOT, JSON.stringify(payload, null, 2) + '\n', 'utf8');
   return payload;
 }
@@ -179,6 +196,19 @@ export async function collect() {
   const isBaseline = !snapshot;
   const known = new Set(Object.keys(snapshot?.terms || {}));
   const knownPages = new Set(snapshot?.pages || []);
+  const prevLastmod = snapshot?.lastmod || {};
+  // 旧快照没有 lastmod 字段时，第一次只当基准，不把 101 条全报成「变了」
+  const hasLastmodBaseline = Object.keys(prevLastmod).length > 0;
+  const addedSlugs = isBaseline ? [] : remote.terms.filter((s) => !known.has(s));
+  const changedSlugs = !snapshot || !hasLastmodBaseline
+    ? []
+    : remote.terms.filter((s) => {
+        if (!known.has(s)) return false; // 新增的另算
+        const now = remote.lastmod?.[s];
+        const was = prevLastmod[s];
+        if (!now || !was) return false;
+        return Date.parse(now) > Date.parse(was);
+      });
 
   return {
     remote,
@@ -186,8 +216,10 @@ export async function collect() {
     feedBySlug,
     snapshot,
     isBaseline,
+    hasLastmodBaseline,
     base: snapshot?.lastChecked || null,
-    addedSlugs: isBaseline ? [] : remote.terms.filter((s) => !known.has(s)),
+    addedSlugs,
+    changedSlugs,
     removed: isBaseline ? [] : [...known].filter((s) => !remote.terms.includes(s)),
     newPages: isBaseline ? [] : remote.pages.filter((p) => !knownPages.has(p)),
     feedNew: snapshot ? feed.filter((it) => it.pubDate && Date.parse(it.pubDate) > Date.parse(snapshot.lastChecked)) : [],
@@ -195,16 +227,26 @@ export async function collect() {
 }
 
 /** 生成 Markdown 报告（issue / 邮件 / 本地排查共用） */
-export function mdReport({ now, base, added, removed, renamed, newPages, feedNew, failed, remoteTotal, localTotal }) {
+export function mdReport({ now, base, added, removed, renamed, newPages, changed, feedNew, failed, remoteTotal, localTotal }) {
+  changed = changed || [];
   const L = [];
-  L.push(`# 上游更新：${added.length + removed.length + renamed.length + newPages.length} 项`);
+  L.push(`# 上游更新：${added.length + removed.length + renamed.length + newPages.length + changed.length} 项`);
   L.push('');
   L.push(`- 检查时间：${now}`);
   L.push(`- 对比基准：${base || '（首次运行，已建立基线）'}`);
   L.push(`- 本地已收录：${localTotal} 条（缺 ${Math.max(0, remoteTotal - localTotal)} 条）`);
-  L.push(`- 上游词条：${remoteTotal} 条${added.length ? `，本次新增 ${added.length}` : ''}`);
+  L.push(`- 上游词条：${remoteTotal} 条${added.length ? `，本次新增 ${added.length}` : ''}${changed.length ? `，本次修改 ${changed.length}` : ''}`);
   L.push(`- 订阅源：<${ORIGIN}/feed.xml>`);
   L.push('');
+
+  if (changed.length) {
+    L.push('## 上游修改了已有词条');
+    L.push('');
+    L.push('按 `lastmod` 判断。这些词条的解剖部件、API 或 demo 可能变了，本地译文**没有**自动改。');
+    L.push('');
+    for (const s of changed) L.push(`- \`${s}\` — <${ORIGIN}/${s}>`);
+    L.push('');
+  }
 
   if (feedNew.length) {
     L.push('## RSS 里的新公告');

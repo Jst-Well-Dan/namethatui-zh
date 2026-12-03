@@ -402,29 +402,31 @@
   }
 
   function bindTerm(t) {
-    // 解剖高亮
-    $('#anatomy') &&
-      $$('#anatomy li').forEach((li) => {
-        const n = li.dataset.idx;
-        li.addEventListener('mouseenter', () => {
-          $$(`[data-part="${n}"]`).forEach((el) => {
-            el.classList.add('is-lit');
-            if (!el.querySelector(':scope > .part-tip')) {
-              const tip = document.createElement('span');
-              tip.className = 'part-tip';
-              tip.innerHTML = `<span class="n">${n}</span>${esc(t.parts[n - 1].n)}`;
-              el.appendChild(tip);
-            }
-          });
-        });
-        li.addEventListener('mouseleave', () => {
-          $$('.is-lit').forEach((el) => {
-            el.classList.remove('is-lit');
-            const tip = el.querySelector(':scope > .part-tip');
-            if (tip) tip.remove();
-          });
-        });
-      });
+    // 解剖高亮：marker 环 + 徽章变黄，与原站同一套机制
+    $$('#anatomy li').forEach((li) => {
+      const n = li.dataset.idx;
+      const targets = $$(`[data-part="${n}"]`);
+      targets.forEach((el) => el.classList.add('part-ring'));
+      const lit = (on) => {
+        li.dataset.lit = String(on);
+        targets.forEach((el) => el.classList.toggle('part-ring-on', on));
+        $$(`[data-badge="${n}"]`).forEach((b) => (b.dataset.lit = String(on)));
+      };
+      li.addEventListener('mouseenter', () => lit(true));
+      li.addEventListener('mouseleave', () => lit(false));
+    });
+
+    // 图上徽章 → 反查解剖条目
+    $$('[data-goto]').forEach((b) =>
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const li = $(`#anatomy li[data-idx="${b.dataset.goto}"]`);
+        if (!li) return;
+        li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        li.dataset.lit = 'true';
+        setTimeout(() => (li.dataset.lit = 'false'), 900);
+      })
+    );
 
     // 复制
     $$('[data-copy]').forEach((btn) =>
@@ -639,6 +641,29 @@
         n = Math.max(0, n + Number(el.dataset.dir));
         v.textContent = String(n);
       }
+      if (act === 'bold' || act === 'italic') {
+        const on = el.getAttribute('aria-pressed') !== 'true';
+        el.setAttribute('aria-pressed', String(on));
+        const hit = el.closest('.sel-card')?.querySelector('[data-sel]');
+        if (hit) hit.classList.toggle(act === 'bold' ? 'is-bold' : 'is-italic', on);
+      }
+      if (act === 'rowsel') {
+        el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+        syncBulk(el.closest('.sel-card'));
+      }
+      if (act === 'clearsel') {
+        const card = el.closest('.sel-card');
+        $$('.sel-row', card).forEach((r) => r.setAttribute('aria-checked', 'false'));
+        syncBulk(card);
+      }
+      if (act === 'replay') {
+        const wrap = el.closest('.sku-wrap');
+        $$('.sku-block, .sku-line, .sku-sweep, .sku-spinner', wrap).forEach((n) => {
+          n.style.animation = 'none';
+          void n.offsetWidth;
+          n.style.animation = '';
+        });
+      }
       if (act === 'otp') {
         const inputs = $$('input', el);
         inputs.forEach((inp, i) => {
@@ -678,23 +703,65 @@
       }
 
       const cmp = e.target.closest('[data-act="compare"]');
-      if (cmp) {
-        const move = (ev) => {
+      const knob = cmp && $('[data-handle]', cmp);
+      if (cmp && knob && !e.target.closest('[data-goto]')) {
+        const fromX = (x) => {
           const r = cmp.getBoundingClientRect();
-          const pct = Math.max(0, Math.min(100, ((ev.clientX - r.left) / r.width) * 100));
-          $('.after', cmp).style.clipPath = `inset(0 0 0 ${pct}%)`;
-          $('.handle', cmp).style.left = pct + '%';
+          setCompare(knob, ((x - r.left) / r.width) * 100);
         };
-        move(e);
+        const move = (ev) => fromX(ev.clientX);
         const up = () => {
           window.removeEventListener('pointermove', move);
           window.removeEventListener('pointerup', up);
+          window.removeEventListener('pointercancel', up);
         };
+        fromX(e.clientX);
         window.addEventListener('pointermove', move);
         window.addEventListener('pointerup', up);
+        window.addEventListener('pointercancel', up);
         e.preventDefault();
       }
     });
+
+    // 对比滑块：键盘微调（←/→ 1%，Shift 10%，Home/End 到两端）
+    document.addEventListener('keydown', (e) => {
+      const knob = e.target.closest?.('[data-handle]');
+      if (!knob) return;
+      const cur = +knob.getAttribute('aria-valuenow') || 0;
+      const step = e.shiftKey ? 10 : 1;
+      let next = null;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = cur - step;
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = cur + step;
+      else if (e.key === 'PageDown') next = cur - 10;
+      else if (e.key === 'PageUp') next = cur + 10;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = 100;
+      if (next === null) return;
+      e.preventDefault();
+      setCompare(knob, next);
+    });
+  }
+
+  // 批量操作条：勾选数归零时整条必须消失
+  function syncBulk(card) {
+    if (!card) return;
+    const n = $$('.sel-row', card).filter((r) => r.getAttribute('aria-checked') === 'true').length;
+    const bar = $('[data-bulk]', card);
+    const cnt = $('[data-cnt]', card);
+    if (cnt) cnt.textContent = String(n);
+    if (bar) bar.dataset.empty = String(n === 0);
+  }
+
+  function setCompare(knob, pct) {
+    const cmp = knob.closest('[data-act="compare"]');
+    if (!cmp) return;
+    const p = Math.round(Math.max(0, Math.min(100, pct)));
+    const clip = $('.cmp-clip', cmp);
+    const div = $('.cmp-divider', cmp);
+    if (clip) clip.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+    if (div) div.style.left = p + '%';
+    knob.setAttribute('aria-valuenow', String(p));
+    knob.setAttribute('aria-valuetext', `${p}% 修改前`);
   }
 
   /* ------------------------------ 工具函数 ------------------------------ */

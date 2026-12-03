@@ -28,6 +28,8 @@ function localTotal() {
 }
 
 async function main() {
+  // --changed-slugs 的 stdout 只留 slug 列表，日志走 stderr，方便 $(...) 直接消费
+  const log = flag('--changed-slugs') ? (...a) => console.error(...a) : (...a) => console.log(...a);
   const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   let c;
   try {
@@ -42,17 +44,29 @@ async function main() {
   if (!c.isBaseline) {
     for (const slug of c.addedSlugs.slice(0, 12)) added.push(await fetchTermRefs(slug));
   }
-  const changed = !c.isBaseline && added.length + c.removed.length + c.newPages.length > 0;
+  const changed = !c.isBaseline && added.length + c.removed.length + c.newPages.length + c.changedSlugs.length > 0;
 
-  console.log(
+  log(
     `[upstream] 词条 ${c.remote.terms.length}（web ${c.remote.terms.filter((s) => s.startsWith('web/')).length} / macos ${
       c.remote.terms.filter((s) => s.startsWith('macos/')).length
     }）`
   );
-  console.log(
-    `[upstream] 新增 ${added.length} · 移除 ${c.removed.length} · 新页面 ${c.newPages.length} · RSS 新公告 ${c.feedNew.length}`
+  log(
+    `[upstream] 新增 ${added.length} · 修改 ${c.changedSlugs.length} · 移除 ${c.removed.length} · 新页面 ${c.newPages.length} · RSS 新公告 ${c.feedNew.length}`
   );
-  if (added.length) console.log(`[upstream] 新增：${added.map((a) => a.slug).join(', ')}`);
+  if (!c.hasLastmodBaseline && c.snapshot) {
+    log('[upstream] 快照还没有 lastmod 基线，本次只建基线（--update 生效），不报「修改」');
+  }
+  if (added.length) log(`[upstream] 新增：${added.map((a) => a.slug).join(', ')}`);
+  if (c.changedSlugs.length) log(`[upstream] 修改：${c.changedSlugs.join(', ')}`);
+
+  // CI 用：只打印「需要复查 demo 的 slug」，逗号分隔
+  if (flag('--changed-slugs')) {
+    const list = [...c.changedSlugs, ...added.map((a) => a.slug)];
+    if (list.length) process.stdout.write(list.join(','));
+    process.exitCode = changed ? 2 : 0;
+    return;
+  }
 
   const md = mdReport({
     now,
@@ -61,6 +75,7 @@ async function main() {
     removed: c.removed,
     renamed: [],
     newPages: c.newPages,
+    changed: c.changedSlugs,
     feedNew: c.feedNew,
     failed: added.filter((a) => !a.ok),
     remoteTotal: c.remote.terms.length,
@@ -74,7 +89,7 @@ async function main() {
     fs.writeFileSync(
       jsonOut,
       JSON.stringify(
-        { now, base: c.base, changed, added: added.map((a) => a.slug), removed: c.removed, newPages: c.newPages },
+        { now, base: c.base, changed, changedSlugs: c.changedSlugs, added: added.map((a) => a.slug), removed: c.removed, newPages: c.newPages },
         null,
         2
       ),
@@ -84,7 +99,7 @@ async function main() {
 
   if (flag('--update')) {
     writeSnapshot({ now, remote: c.remote, previous: c.snapshot, feedBySlug: c.feedBySlug });
-    console.log('[upstream] 快照已更新');
+    log('[upstream] 快照已更新');
   }
 
   process.exitCode = changed ? 2 : 0;

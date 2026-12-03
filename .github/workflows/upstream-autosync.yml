@@ -1,8 +1,16 @@
 name: 上游自动同步
 
 # 每周一 01:17 UTC = 09:17 北京时间检查一次；也可手动触发。
-# 只有真的出现新词条时才会开 PR 并给你发「待审」邮件（GitHub 默认的 review request 通知）；
-# 没有新增就什么都不做，最多隔周更新一行 lastChecked。
+#
+# 两个维度一起看：
+#   1. 词条维度：sitemap 的 slug 集合（新增/移除）+ 每条 url 的 <lastmod>（已有词条被修改）
+#   2. 动效维度：重跑 extract-motion，motion.css 变了就说明上游调了曲线/时长
+#
+# 处置分三类：
+#   · 新词条        → LLM 起草中文 → 开 PR 等审
+#   · 动效数值变了  → 直接提交 assets/motion.css（纯数字，无译法争议）
+#   · 已有词条改了  → 不自动改中文，只跑 demo-audit 把漂移写进 PR 正文
+# 没有新词条且无变化时什么都不做，最多更新一行 lastChecked。
 on:
   schedule:
     - cron: '17 1 * * 1'
@@ -31,6 +39,23 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 动效真值同步（纯数值，自动提交）
+        id: motion
+        env:
+          UPSTREAM_FORCE_PROXY: '1'
+        run: |
+          set +e
+          node tools/extract-motion.mjs
+          code=$?
+          set -e
+          [ $code -ne 0 ] && echo "::warning::extract-motion 失败，沿用已提交的 motion.css"
+          if [ -n "$(git status --porcelain -- assets/motion.css data/motion.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git --no-pager diff --stat -- assets/motion.css data/motion.json || true
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 抓取 + 起草 + 生成
         id: sync
         env:
@@ -58,6 +83,26 @@ jobs:
           echo "--- 报告 ---"
           cat sync-report.md 2>/dev/null || true
 
+      - name: Demo 漂移审计（只跑上游改过的词条）
+        env:
+          UPSTREAM_FORCE_PROXY: '1'
+        run: |
+          slugs="$(cat .cache/changed-slugs.txt 2>/dev/null || true)"
+          if [ -z "$slugs" ]; then
+            echo "本次上游没有改动已有词条，跳过审计"
+            exit 0
+          fi
+          echo "审计：$slugs"
+          set +e
+          node tools/demo-audit.mjs --only "$slugs" --out .cache/demo-drift.changed.json
+          code=$?
+          set -e
+          if [ $code -ne 0 ]; then
+            echo "::warning::demo-audit 失败（不影响本次同步，本地可重跑）"
+          elif [ -f .cache/demo-drift.changed.md ]; then
+            cat .cache/demo-drift.changed.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: 起草好了 → 开 PR 等审
         if: steps.sync.outputs.content == 'true'
         env:
@@ -67,7 +112,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="upstream/$(date -u +%G-W%V)"
           git checkout -B "$branch"
-          git add -A -- content data tools/upstream-snapshot.json
+          git add -A -- content data tools/upstream-snapshot.json assets/motion.css
           git commit -m "feat(content): 自动起草上游新增词条"
           git push -f origin "$branch"
 
@@ -85,6 +130,13 @@ jobs:
             echo
             cat sync-report.md 2>/dev/null || echo "无报告"
             echo
+            echo
+            if [ -f .cache/demo-drift.changed.md ]; then
+              echo "## Demo 复刻状态"
+              echo
+              cat .cache/demo-drift.changed.md
+              echo
+            fi
             echo "---"
             echo "- 合并后 Pages 会自动重建，约 30 秒上线。"
             echo "- 想改中文：直接在网页上编辑 \`content/chunk-auto.json\`，本 PR 会自动更新；或本地改完推到 \`$branch\`。"
@@ -93,15 +145,20 @@ jobs:
           gh pr create --base main --head "$branch" --title "$title" \
             --label upstream --reviewer Jst-Well-Dan --body-file /tmp/pr.md
 
-      - name: 没有新词条 → 只留一行检查记录
+      - name: 没有新词条 → 只提交快照 / 动效数值
         if: steps.sync.outputs.content != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- tools/upstream-snapshot.json
+          git add -A -- tools/upstream-snapshot.json assets/motion.css data/motion.json
           if git diff --cached --quiet; then
-            echo "快照无变化，不提交"
+            echo "快照与动效均无变化，不提交"
             exit 0
           fi
-          git commit -m "chore(upstream): 每周检查，上游无新增"
+          if git diff --cached --name-only | grep -q 'motion'; then
+            msg="chore(upstream): 同步上游动效数值"
+          else
+            msg="chore(upstream): 每周检查，上游无新增"
+          fi
+          git commit -m "$msg"
           git push

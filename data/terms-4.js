@@ -755,19 +755,24 @@ window.NTUI_TERMS = (window.NTUI_TERMS || []).concat(
   ],
   "parts": [
    {
-    "n": "开关（Switch）",
+    "n": "开关滑块（Switch thumb）",
     "c": "role=\"switch\"",
-    "g": "role=\"switch\" + aria-checked，状态即时生效，不需要再点保存。"
+    "g": "左右滑动的那个圆点，是开关里唯一在动的部分；点击整条轨道都能切换，别把点击区只留在这个圆点上。"
    },
    {
-    "n": "复选框（Checkbox）",
+    "n": "开关轨道（Switch track）",
     "c": "role=\"switch\"",
-    "g": "独立多选，支持 indeterminate 的第三种状态用于「部分选中」。"
+    "g": "滑块滑动的胶囊形底槽，开/关靠底色区分状态，role=\"switch\" 挂在这一层。"
    },
    {
-    "n": "单选框（Radio）",
+    "n": "复选框勾选（Checkbox checkmark）",
     "c": "<input type=\"checkbox\">",
-    "g": "同一 name 成组互斥，方向键在组内切换，Tab 只停在选中的那一个。"
+    "g": "方框里出现的那道勾，支持 indeterminate 的第三种状态用于「部分选中」。"
+   },
+   {
+    "n": "单选框圆点（Radio dot）",
+    "c": "<input type=\"radio\">",
+    "g": "被选中的圆圈里填实的圆点；同一 name 成组互斥，方向键在组内切换，Tab 只停在选中的那一个。"
    }
   ],
   "prompt": "按语义选控件：需要立即生效的单一设置用 switch（role=\"switch\" + aria-checked）；可多选且互不影响用 checkbox；一组互斥选项用同 name 的 radio；永远用原生 input 而不是 div 模拟，视觉样式用 appearance: none 自己画。",

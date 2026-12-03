@@ -10,3 +10,9 @@ node_modules/
 sitemap.tmp.xml
 upstream-report.md
 upstream-report.json
+
+# demo 审计缓存（原站 HTML）
+.cache/
+tools/demo-drift.json
+tools/demo-drift.md
+tools/demo-drift.changed.*
