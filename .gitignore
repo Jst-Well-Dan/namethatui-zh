@@ -16,3 +16,6 @@ upstream-report.json
 tools/demo-drift.json
 tools/demo-drift.md
 tools/demo-drift.changed.*
+
+# 小红书分享素材（本地稿，不进仓库）
+share-xhs/
