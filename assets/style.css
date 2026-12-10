@@ -209,6 +209,9 @@ button { font: inherit; color: inherit; }
 }
 .icon-btn:hover { color: var(--fg); border-color: var(--border-strong); }
 .icon-btn.ghost { border-color: transparent; background: transparent; }
+/* GitHub 图标：与主题开关同档，34px 点按区 */
+a.icon-btn { text-decoration: none; }
+a.icon-btn svg { display: block; }
 
 /* ---------------------------------- 首页英雄区 ---------------------------------- */
 
