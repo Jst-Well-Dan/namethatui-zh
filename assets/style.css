@@ -355,7 +355,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------------------------------- 卡片 ---------------------------------- */
 
-.grid {
+.cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px 26px;
@@ -526,8 +526,9 @@ button { font: inherit; color: inherit; }
 
 .term-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 44px;
+  /* 与原站同一比例（11fr / 9fr），左侧 demo 才放得下原尺寸的图例 */
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: 40px;
   align-items: start;
 }
 
@@ -543,6 +544,25 @@ button { font: inherit; color: inherit; }
   isolation: isolate;
 }
 .demo-panel .demo-stage { padding: 22px; zoom: 1.42; }
+
+/* 上游快照 demo（assets/upstream-demo.css）：自带边框/圆点底/固定 340px 高，
+   所以我们的面板与缩放都退位，让它按原尺寸落地 */
+.demo-panel:has(> .demo-stage > .ntui-up) {
+  aspect-ratio: auto;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.demo-panel:has(> .demo-stage > .ntui-up)::after { display: none; }
+.demo-panel:has(> .demo-stage > .ntui-up) .demo-stage {
+  position: relative;
+  inset: auto;
+  display: block;
+  padding: 0;
+  zoom: 1;
+  overflow: visible;
+}
+.ntui-up { width: 100%; }
 .demo-panel::after {
   content: "";
   position: absolute;
@@ -570,6 +590,13 @@ button { font: inherit; color: inherit; }
   color: var(--purple);
   font-family: var(--font-mono);
   font-size: 9px;
+}
+.demo-hint .hint-more {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  color: var(--muted-fg);
+  opacity: 0.85;
 }
 
 .term-head h1 {
@@ -1056,6 +1083,10 @@ button { font: inherit; color: inherit; }
   transition: outline-color 0.15s;
 }
 .part-ring.part-ring-on { outline-color: var(--marker); }
+
+/* 快照 demo：目标自带内边距时沿内容盒画框（--ring-inset 由 app.js 按 padding 算出），
+   否则框线会压到卡片边框、相邻行的分割线，看着像框没框对位置 */
+.ntui-up .part-ring { outline-offset: var(--ring-inset, 0px); }
 
 /* ==========================================================================
    通用示意图（没有定制 demo 的词条）
@@ -2392,7 +2423,7 @@ button { font: inherit; color: inherit; }
 
 /* 响应式 */
 @media (max-width: 1000px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .term-grid { grid-template-columns: 1fr; gap: 28px; }
   .demo-col { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -2402,7 +2433,7 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 660px) {
   .wrap { padding: 0 18px; }
-  .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .cards-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .sponsor-strip { display: none; }
   .header-inner { gap: 10px; height: 54px; }
   .nav { display: none; }

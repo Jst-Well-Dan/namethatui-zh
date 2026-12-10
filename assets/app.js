@@ -189,7 +189,7 @@
             <button class="sort-btn" data-sort="random" aria-pressed="${state.sort === 'random'}">随机一个</button>
           </div>
         </div>
-        <div class="grid" id="grid"></div>
+        <div class="cards-grid" id="grid"></div>
       </section>
       </div>`;
 
@@ -254,9 +254,13 @@
       <div class="term-grid">
         <div class="demo-col">
           <div class="demo-panel" id="demo-panel">
-            <div class="demo-stage">${window.NTUI_DEMOS.render(t)}</div>
+            <div class="demo-stage">${window.NTUI_DEMOS.render(t, { surface: 'detail' })}</div>
           </div>
-          <div class="demo-hint"><span class="n">1</span> 悬停右侧的解剖条目，图上对应的部分会亮起来。</div>
+          <div class="demo-hint"><span class="n">1</span> 悬停右侧的解剖条目，图上对应的部分会亮起来。${
+            window.NTUI_UP && window.NTUI_UP[t.slug]
+              ? '<span class="hint-more">图上可直接动手：蓝按钮折叠工具栏，导航可切换。</span>'
+              : ''
+          }</div>
         </div>
 
         <div class="term-main">
@@ -405,11 +409,30 @@
     // 解剖高亮：marker 环 + 徽章变黄，与原站同一套机制
     $$('#anatomy li').forEach((li) => {
       const n = li.dataset.idx;
-      const targets = $$(`[data-part="${n}"]`);
-      targets.forEach((el) => el.classList.add('part-ring'));
+      const targets = $$(`[data-part~="${n}"]`);
+      targets.forEach((el) => {
+        el.classList.add('part-ring');
+        // 自带内边距的目标（比如命令分组的 p-1.5）沿内容盒画框：
+        // 贴着边框盒画会压到卡片边框和上下行的分割线，看着像框歪了
+        const cs = getComputedStyle(el);
+        const pad = Math.min(
+          parseFloat(cs.paddingTop) || 0,
+          parseFloat(cs.paddingRight) || 0,
+          parseFloat(cs.paddingBottom) || 0,
+          parseFloat(cs.paddingLeft) || 0
+        );
+        const inset = Math.max(-6, Math.min(0, -(pad - 2)));
+        el.style.setProperty('--ring-inset', `${inset}px`);
+      });
       const lit = (on) => {
         li.dataset.lit = String(on);
-        targets.forEach((el) => el.classList.toggle('part-ring-on', on));
+        targets.forEach((el) => {
+          el.classList.toggle('part-ring-on', on);
+          // 快照 demo 只用我们自己的 outline 环：上游那套 ntui-ring-on::after 是贴着
+          // 边框盒画的，两者叠一起会变双线，且贴边会压到卡片边框
+          if (!el.closest('.ntui-up') && (el.classList.contains('ntui-ring') || el.classList.contains('ntui-ring-inset')))
+            el.classList.toggle('ntui-ring-on', on);
+        });
         $$(`[data-badge="${n}"]`).forEach((b) => (b.dataset.lit = String(on)));
       };
       li.addEventListener('mouseenter', () => lit(true));
@@ -427,6 +450,8 @@
         setTimeout(() => (li.dataset.lit = 'false'), 900);
       })
     );
+
+    bindUpDemo();
 
     // 复制
     $$('[data-copy]').forEach((btn) =>
@@ -456,6 +481,58 @@
       }
       await copyText(url);
       flash('链接已复制');
+    });
+  }
+
+  /* ---------------------- 上游快照 demo 的交互 ----------------------
+     照抄 namethatui.com 的行为，只做两件：折叠工具栏、切胶囊导航。
+     折叠时图标组 width/margin/opacity 200ms 收掉并加 inert，
+     箭头 rotate-180，aria-label 在 Collapse/Expand 之间切换；
+     导航只换 aria-current 与两套配色类，没有位移滑块。 */
+  function bindUpDemo() {
+    const root = $('.ntui-up');
+    if (!root) return;
+
+    // 1) 工具栏折叠
+    $$('[data-toggle]').forEach((btn) => {
+      const bar = btn.closest('[role="toolbar"]');
+      const stash =
+        bar && [...bar.children].find((el) => el.classList.contains('transition-[width,margin,opacity]'));
+      if (!bar || !stash) return;
+      const chevron = btn.querySelector('svg');
+      const apply = (collapsed) => {
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        btn.setAttribute('aria-label', collapsed ? 'Expand toolbar' : 'Collapse toolbar');
+        stash.classList.toggle('w-0', collapsed);
+        stash.classList.toggle('w-[88px]', !collapsed);
+        stash.classList.toggle('mr-0', collapsed);
+        stash.classList.toggle('mr-1', !collapsed);
+        stash.classList.toggle('opacity-0', collapsed);
+        stash.classList.toggle('opacity-100', !collapsed);
+        if (chevron) chevron.classList.toggle('rotate-180', collapsed);
+        if (collapsed) stash.setAttribute('inert', '');
+        else stash.removeAttribute('inert');
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        apply(btn.getAttribute('aria-expanded') === 'true');
+      });
+    });
+
+    // 2) 胶囊导航切换
+    const ON = ['bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900'];
+    const OFF = ['text-slate-700', 'hover:bg-slate-900/8', 'dark:text-white/75', 'dark:hover:bg-white/10'];
+    $$('[role="navigation"] [data-link]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        $$('[role="navigation"] [data-link]').forEach((other) => {
+          const on = other === btn;
+          ON.forEach((c) => other.classList.toggle(c, on));
+          OFF.forEach((c) => other.classList.toggle(c, !on));
+          if (on) other.setAttribute('aria-current', 'page');
+          else other.removeAttribute('aria-current');
+        });
+      });
     });
   }
 

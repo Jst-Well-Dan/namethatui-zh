@@ -1084,7 +1084,10 @@
   }
 
   window.NTUI_DEMOS = {
-    render(term) {
+    render(term, opts) {
+      // 上游快照 demo（tools/port-demo.mjs 生成）：详情页优先用它
+      const up = window.NTUI_UP && window.NTUI_UP[term.slug];
+      if (up && opts && opts.surface === 'detail') return `<div class="ntui-up">${up}</div>`;
       const key = term.slug.split('/')[1];
       const fn = D[key] || (window.NTUI_DEMO_EXTRA || {})[key];
       try {

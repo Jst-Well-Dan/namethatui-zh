@@ -32,6 +32,8 @@ assets/
   app.js                路由、搜索、筛选、命令面板、查词、复制
   demos.js              80+ 个定制 demo 渲染器（含通用示意图兜底）
   demos-extra.js        补充 demo（macOS 控件、日历、遮罩等）
+  upstream-demos.js     上游 demo 快照（自动生成，101 条全量）
+  upstream-demo.css     快照 demo 用到的 Tailwind 规则，全部作用域到 .ntui-up（自动生成）
   motion.css            从上游抽取的动效真值（时序曲线 + 命名 keyframes），自动生成
 data/terms-1..7.js      生成的词条数据（window.NTUI_TERMS）
 data/motion.json        上游动效原始数值（曲线、时长、keyframes 来源）
@@ -41,6 +43,7 @@ content/
 build.py                合并 content/*.json + _ref.json → data/terms-*.js
 tools/qa-shot.mjs       用 CDP 精确设定视口截图
 tools/demo-audit.mjs     demo 漂移审计：我们自绘的 vs 上游的，分五档
+tools/port-demo.mjs      把上游 demo 的 DOM 快照 + 用到的 CSS 规则搬成本地 demo
 tools/extract-motion.mjs 从上游抽动效真值 → assets/motion.css + data/motion.json
 tools/qa-test.mjs       交互冒烟测试（搜索、面板、详情、查词、移动端溢出、全路由）
 ```
@@ -204,10 +207,67 @@ LLM_API_KEY=sk-xxx node tools/upstream-sync.mjs --only web/foo # 只处理指定
 
 - **定制 demo**：`assets/demos*.js` 里手写，能真实交互（切标签、开手风琴、弹 Toast、拖对比条、切换开关、拖动滑块……）。
 - **示意图兜底**：没有定制 demo 的词条，按 `kind` 用解剖部件名生成一张线框示意，保证卡片不空、信息不假。
+- **上游快照**：`assets/upstream-demos.js` 里存原站 demo 的渲染后 DOM，详情页优先用它（像素级接近，静态不可交互）。
+
+### 上游快照（像素级复刻，已全量 101 条）
+
+原站的图例（渐变头图 + 骨架行 + 四色块 + 悬浮胶囊 + 编号徽章 + 题注）是成套的视觉语言，自绘很难追平。
+所以给它留了一条快照通道：
+
+```bash
+node tools/port-demo.mjs web/floating-pill-bar   # 加/更新一条
+node tools/port-demo.mjs --all                   # 全量 101 条（CSS 约 205KB）
+node tools/port-demo.mjs web/toast --dry         # 只试跑，不写文件
+```
+
+脚本干三件事：
+
+1. 从 `.cache/upstream/<platform>__<slug>.html` 里切出 `.demo-mat` 整块 DOM，还原 class 里的 `&amp;`，去掉 `data-link` 这类只对原站有效的钩子；
+2. 把 `aria-label="Part N: …"` 的编号徽章映射到附近的 `ntui-ring` 目标上，加 `data-part="N"`（接我们已有的解剖悬停高亮）和 `data-goto="N"`（点徽章就闪一下右侧条目）；
+3. 从上游 310KB 的编译 CSS 里白名单出这批 demo 用到的规则，选择器全部加 `.ntui-up` 前缀后写进 `assets/upstream-demo.css`。
+
+几个必须知道的坑（都已在脚本里处理）：
+
+- **样式表顺序**：`upstream-demo.css` 必须在 `style.css` **之前**引入，否则上游的 `*{outline-color:var(--ring)}` 会盖掉 `.part-ring`。
+- **`--tw-*` 默认值**：上游把 translate/scale 的初值放在一段 `@supports` 探测里，条件不满足就整块失效（胶囊导航会不居中）。脚本直接丢掉那段条件。
+- **根 token 块**在压缩文件的末尾，且选择器里有 `\'` 转义引号，解析器要按「未被转义的引号」才开字符串，否则后 20KB 全吞掉。
+- **选择器里的逗号**：`shadow-[0_6px_18px_-6px_rgba(15,23,42,0.35),0_1px_3px_rgba(15,23,42,0.08)]` 这种任意值类名内部带逗号，用 `split(',')` 拆选择器列表会把它从中间劈开 → 生成非法选择器 → 浏览器整条丢弃。**症状**：悬浮胶囊没有阴影、看起来像"错位"，折叠动画也变成瞬变（`transition-[width,margin,opacity]` 同批丢失）。现在用 `splitSelector()` 只在括号/中括号/转义之外的顶层逗号处拆。
+- **增量安全**：每次重跑会读回已有条目，CSS 按全部已移植条目重算，不会把上一批冲掉。
+- **站内 CSS 撞名**：上游快照用的是 Tailwind 工具类（`.grid`、`.flex`、`.ease-out`…），我们站点样式里同名的单类选择器会**漏进 demo 里**，而且不会报错。曾经 `.grid { grid-template-columns: repeat(3, 1fr) }`（首页卡片栅格）把图标 `span.grid.size-7` 切成 3 个 0px 列，14px 图标居中成 -7px，三个图标整体左移——看着就是"错位"。**站内一律不要用 `.grid` / `.flex` / `.block` 这类工具类同名**（现用 `.cards-grid`）。
+- **自检（三道）**：① 上游 CSS 里存在的类名必须出现在产物理；② 快照里的类名不能与我们站点 CSS 的单类选择器撞名；③ 快照 HTML 用到的类在产物 CSS 里必须有规则。任一不满足就警告 + 退出码 1。以后加交互或升级上游，先看这三行输出（`lucide-*` 图标标记、四个运行时类、上游自己写残的 `bg-[radial-gradient(...` 在允许清单里）。
+
+### 快照 demo 的交互（照抄原站）
+
+快照本身是静态 DOM，但原站的两个行为用 `app.js` 的 `bindUpDemo()` 原样还原了（只作用于 `.ntui-up` 里的 `[data-toggle]` / `[data-link]`）：
+
+| 行为 | 触发 | 变化 |
+| --- | --- | --- |
+| 折叠工具栏 | 点蓝色按钮 | 图标组 `w-[88px] mr-1 opacity-100` → `w-0 mr-0 opacity-0` + `inert`；箭头加 `rotate-180`；`aria-expanded` true↔false；`aria-label` Collapse↔Expand；宽 130px → 38px，200ms ease-out |
+| 切换导航 | 点 Docs/Blog/Pricing | 选中项加 `bg-slate-900 text-white dark:bg-white dark:text-slate-900` + `aria-current="page"`，其余退回 `text-slate-700 + hover:bg-slate-900/8`，150ms 换色 |
+
+两条约定，写代码时别破坏：
+
+- 快照里 `data-toggle` / `data-link` / `aria-current` **不能删**——`port-demo.mjs` 已不再剥这些钩子，`bindUpDemo()` 靠它们定位。
+- 交互后才出现的状态类（`w-0` / `mr-0` / `opacity-0` / `rotate-180`）静态快照里没有，靠 `port-demo.mjs` 的 `STATE_CLASSES` 白名单带进 CSS；新增交互要同步往这个数组里加类名。
+- 动画走的是快照自带的 `transition-[width,margin,opacity] duration-200 ease-out` 与 `motion-reduce:transition-none`，`prefers-reduced-motion` 下自动降级，不用另写。
+
+当前状态：**101 条全部走快照**（CSS 207KB / gzip 25KB，JS 704KB / gzip 75KB），但只作用于**详情页**；首页卡片仍是自绘小图（快照的原尺寸 340px 塞不进卡片，10.5px 文字缩放后看不清）。
+
+全量验收结论（2026-12-11）：
+
+| 检查 | 结果 |
+| --- | --- |
+| 结构对拍（逐元素比标签 + class 集合） | 101 条里 99 条完全一致；2 条差异均属运行时状态（`web/hover-effects` 的光束色块、`web/selection-toolbar` 的 `invisible`） |
+| 快照类名 ↔ 产物 CSS | 除 `lucide*` 图标标记与允许清单外无缺口 |
+| 抽检 6 条 × 明暗 8 张截图 | 版面、徽章、暗色卡面均正常 |
+| `qa-test.mjs` | `routes bad none`、`js errors none`、`glossary pop true` |
+
+已知差异（非 bug）：字体不同（我们 Inter Tight / 原站 geist + geistMono），所以文字宽度和依赖文字宽度的居中位置会有几像素差；画布宽度取决于各自栏宽（我们 627px，原站 585px），demo 内部布局不受影响。
+试点的几何已和原站逐项对齐：卡片 252×180、卡片间距 16、胶囊导航垂直居中、工具栏 `right: calc(50% - 65px)`、题注 10.5px mono。
 
 ### 复刻层级（重要）
 
-这个项目的 demo **不是**从原站搬的，是照着「解剖部件名 + 中文释义」重画的。复刻分三层，目前只对齐了第一层：
+这个项目的 demo 默认是照着「解剖部件名 + 中文释义」重画的；需要像素级接近的词条走上面的快照通道。其余分三层，目前只对齐了第一层：
 
 | 层 | 内容 | 现状 | 目标 |
 | --- | --- | --- | --- |
